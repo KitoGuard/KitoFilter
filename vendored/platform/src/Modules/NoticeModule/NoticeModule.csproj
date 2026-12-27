@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Description>Product feature module AUTO-011/EVT-017 (notices) built on Platform.DuckSoup contract wiring (contracts-v1).</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Platform.DuckSoup\Platform.DuckSoup.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="deploy\plugin.json" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
+</Project>

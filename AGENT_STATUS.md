@@ -1,0 +1,120 @@
+# AGENT_STATUS.md — handoff for any AI agent continuing this project
+
+> Purpose: read this first, then `AGENT.md` (the binding spec, 4,728 lines — read fully before implementing anything new).
+> This file reflects state as of **2026-12-27** after milestone `platform/main @ 2ec616e`. Verify live state with the commands in §9 before trusting it.
+> Living status table: `reports/IMPLEMENTATION_TRACKER.md` — update it with every milestone you land.
+
+## 1. Mission (one paragraph)
+
+Build a cohesive vSRO 1.188 **Commercial Silkroad Premium Filter Platform** from four foundation repos only: packet-filter runtime (DuckSoup) + plugin ecosystem (plugins) + GameServer/ShardManager integration (vSRO-ServerAddon) + native client UI (SRO_DevKit) + a product-owned Filter DB kept separate from SRO_VT_ACCOUNT/SRO_VT_SHARD/SRO_VT_LOG + per-customer Management Panel + Central Admin Panel + installer/update/diagnostics tooling + native main menu/extra icons/DDJ assets. Feature work is normalized in a 196-row catalog; the §7 stop gate is SATISFIED — implement features end-to-end on unblocked rows, honestly, never faking builds/tests/DB runs.
+
+## 2. Hard rules (violations have already been explicitly rejected once)
+
+1. The four repos are the only foundation; never substitute OpenVSRO or unrelated forks.
+2. Full clones only; never push upstream; no credentials/secrets in logs or files.
+3. Do not overwrite/delete existing user files; do not invent specs — AGENT.md is the source of truth.
+4. Never fake builds/tests/DB executions. Document blockers; keep blocked components Windows-ready.
+5. Preserve each repo's own coding style; never force modernization; verify offsets/ABI, never guess.
+6. The client NEVER sends SQL. Actions = allowlisted action IDs + validated args, authorized server-side, audited.
+7. Original game DB is read-side/additive only; migrations are versioned with rollback; Filter DB separate.
+8. All work stays in this persistent workspace; commit milestones to local git branches.
+9. OpenVSRO archive (`research/OpenVSRO-native-intelligence`) is reference-only (license unverified) — never build/copy from it; never cite it as EXISTS without re-verification.
+10. Vendor SQL names (`vPLUS.*`, `_RefEventRegister`, `_UniqueMatchingAreas`) are behavior examples ONLY — never copy into game DB.
+
+## 3. Environment
+
+- Debian 12 bookworm; 2 vCPU; 3.8 GiB RAM; 20 GiB disk; git 2.39.5; python3 3.11.
+- .NET SDK 10.0.405 at `/home/user/.dotnet` — **always `export PATH=/home/user/.dotnet:$PATH` first**. If missing: `curl https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0 --install-dir /home/user/.dotnet`.
+- Absent (do NOT attempt to install): cmake, clang, ninja, msbuild, wine, git-lfs.
+
+## 4. Repository state (verify with `git -C <path> log --oneline -1`)
+
+| Path | Branch @ HEAD | Remote (provenance) | Notes |
+|---|---|---|---|
+| `workspace/ducksoup` | main @ 0919317 | https://github.com/ducksoup-sro/ducksoup.git | net10.0 filter core; 5 projects; v2.2.0-RELEASE; DBAD; baseline build 0 err / 717 warn |
+| `workspace/plugins` | main @ c4fd142 | https://github.com/ducksoup-sro/plugins.git | IPLimit/ReplaceCaptcha/ClientlessLogin/WebApiPlugin/ExampleEvent real; AutoNotice + DatabaseCommands = empty stubs; pins legacy NuGet (2.4.0/2.3.0/2.2.2 = B-4 drift, intentionally untouched) |
+| `workspace/vSRO-ServerAddon` | master @ 5474aa6 | https://github.com/JellyBitz/vSRO-ServerAddon.git | tags 1.0.0.0–1.0.5.0; GameServer/ShardManager/ClientPatch vcxproj (Win32); `_ExeGameServer` action queue (1=add item, 2=gold delta, 3=Hwan level); MIT |
+| `workspace/sro_devkit` | devel @ 3766fcf | https://gitlab.com/florian0/sro_devkit.git | CMake+CPM (dxsdk9b-minimal, imgui v1.67); Wine+VS2005 CI; ~30 hard-coded 1.188 addresses (see `docs/audit/SRO_DEVKIT_FULL_REPOSITORY_AUDIT.md`) |
+| `workspace/platform` | main @ **2ec616e** | none — local-only by design, NEVER push | product tree (2 commits, clean); contracts + migration framework + DuckSoup wiring + local NuGet feed |
+| `workspace/research/OpenVSRO-native-intelligence` | 47fe999f | sparse-cloned from github.com/meyoten24-dotcom/OpenVSRO | 56-file reference archive + `PROVENANCE.md`; B-5 |
+
+## 5. What is DONE (do not redo)
+
+1. **AGENT.md read end-to-end** (all 4,728 lines). Gates honored.
+2. **Audits**: `Documentation/Engineering/REPOSITORY_AUDIT.md` (blockers B-1…B-7), `Documentation/Database/DATABASE_AUDIT.md` (270 VSRO188 read-side EF entities; write-on-read `DatabaseHelper.GetSettingOrDefault`), `Documentation/Architecture/CLIENT_SERVER_PACKET_FLOW.md` (opcode cross-check + §2.4 client ID composition: `id | 0x7000 REQ / 0xB000 ACK`), `Documentation/Research/FEATURE_COVERAGE_GAP_ANALYSIS.md`.
+3. **§21 SRO_DevKit audit**: 7 deliverables in `docs/audit/` + `docs/architecture/` (full audit, source map with line-verified patch table §2.1, client-resources inventory (8 files, all traced), native UI workflow (traditional + 2DT paths), build/toolchain (B-1 exact), integration strategy, feature↔resource matrix). Deepening pass: message-map internals (`SOURCE_CODE_MAP` §7), branch/history survey + risk signals (`FULL_REPOSITORY_AUDIT` §10).
+4. **§6 Feature Catalog**: `Documentation/Features/FEATURE_CATALOG.md` — **196 features** (SEC 20 · NET 14 · RULE 20 · JOB 12 · SOC 12 · ITEM 20 · EVT 18 · PLAYER 18 · CLIENT 16 · ADMIN 16 · AUTO 12 · DATA 10 · DIAG 8), IDs verified unique, per-row evidence/sides/activation/tests; legal/proof gates encoded on rows ITEM-010, EVT-010/011 (gambling-like), SEC-014 (VM/proxy), ITEM-013 (custom scrolls), AUTO-006 (DB triggers).
+5. **§7 Dependency Matrices**: `Documentation/Architecture/FEATURE_SIDE_DEPENDENCY_MATRIX.md` — 23-dimension coverage matrix + all 8 companion matrices with E/P/N/—/?/B + citations. **Stop gate: SATISFIED.**
+6. **Vendor research**: `Documentation/Research/COMMERCIAL_FILTER_RESEARCH_SOURCES.md` — §3.2 re-check table: MaxiGuard/VSROPlus/vSroMax VENDOR_DOCUMENTED/CLAIM dated 2026-12-27; X9/SROFort/Umbrella/wFilter/Venom7x/2025-bundle/SROProt still `PENDING_RECHECK`.
+7. **Milestone 1** (`platform` @ 974fd41): `Platform.Contracts` contracts-v1 (`ActivationMode` 12 values, `ComponentOwner`, `FeatureDomain`, `FeatureId` regex, `SettingDescriptor/SettingSnapshot`, `ActionContract`, `ActionRequestStatus`); `Platform.Database` fail-closed migration framework (GO-split + SHA-256 journal); migration `0001_initial_filter_db.sql` + rollback; registry `Documentation/Database/DATABASE_MIGRATIONS.md` (0001 = DESIGNED).
+8. **Milestone 2** (`platform` @ 2ec616e): `src/Platform.DuckSoup/` — `FeatureModuleBase` (implements DuckSoup `IPlugin` exactly), `FeatureRegistry`, `SettingResolver` (truthful snapshot semantics), `ActionRequestTracker` (status machine, idempotency dedupe, retry→dead-letter), `PlatformModuleCommand`; `src/Modules/NoticeModule/` (AUTO-011/EVT-017 v1 — broadcast deferred, logged honestly); `feed/` + `nuget.config` local NuGet feed (DuckSoup.* 2.2.0-RELEASE packed from audited checkout → **B-4 resolved for product modules**); deploy instructions in `platform/README.md`.
+9. **Opcode cross-check**: `audit/tools/opcode_crosscheck.py` → `audit/opcode_crosscheck_2026-12-27.json` (DuckSoup 423 / catalog 461 / matched 177). Run it before assigning ANY new opcode.
+
+## 6. Blockers (documented — do NOT retry in this sandbox)
+
+| ID | Blocker | Consequence |
+|---|---|---|
+| B-1 | No MSVC / Wine+VS2005 | DevKit_DLL and ServerAddon cannot compile here; source-level work only; repro plan in `docs/audit/SRO_DEVKIT_BUILD_AND_TOOLCHAIN.md` §5 |
+| B-2 | No MSSQL / customer DBs | Migration 0001 not executed; DuckSoup core won't start (plugin live-load unverifiable); Filter DB persistence bridge design-only |
+| B-3 | No client/server binaries | No runtime packet/ABI verification, no client UI E2E |
+| B-4 | PARTIAL | Product modules on local feed (fixed); legacy plugins keep historical pins |
+| B-5 | OpenVSRO license unverified | Reference-only archive |
+| B-6 | DBAD commercial-redistribution review (ducksoup, sro_devkit) | Legal gate before shipping |
+| B-7 | Vulnerable transitive `System.Security.Cryptography.Pkcs` 9.0.4 | NU1902/NU1903 warnings during restore are EXPECTED — not build errors |
+
+## 7. Next unblocked steps (prioritized — pick top-down)
+
+1. **Filter DB persistence bridge** (design now; execution activates when B-2 clears): add an `IPersistence` seam to `SettingResolver`/`ActionRequestTracker` (platform/src/Platform.DuckSoup/) that writes `filter.SettingValue` / `filter.ActionRequest` via `Platform.Database`; keep in-memory fallback + honest logging. Map to catalog rows ADMIN-001/002/015, RULE-007, AUTO-004.
+2. **NoticeModule broadcast path**: study `PacketLibrary.VSRO188.Gateway` typed packets (SERVER_GLOBAL_CHAT family) + `IServerManager.RegisterModuleHandler<T>` pattern in `ducksoup/`; broadcast still needs no new opcode if an existing typed packet fits — run the collision check before anything new. (Catalog: AUTO-011/EVT-017.)
+3. **The 16 remaining §15 documents do not exist yet — zero skeleton files** (verified by `find Documentation -type f`: only the 8 completed docs exist). `Documentation/{Testing,Release}/` are empty directories ready for `TEST_PLAN.md` / `INSTALLER_UPDATER_ROLLBACK.md` / `RELEASE_CHECKLIST.md`; the rest are created inside existing `Documentation/{Architecture,Engineering,Research}/` dirs: COMMERCIAL_FILTER_FEATURE_COMPARISON, PRODUCT_ARCHITECTURE, NATIVE_CLIENT_UI_ARCHITECTURE, WEB_INTERFACE_INTEGRATION, RUNTIME_CONFIGURATION_ACTIVATION, CUSTOMER_AND_CENTRAL_PANEL_BOUNDARIES, CODING_STANDARDS, REPOSITORY_STYLE_AUDIT, SILKROAD_NATIVE_COMPATIBILITY_RULES, SRO_DEVKIT_EXTENSION_RULES, DUCKSOUP_EXTENSION_RULES, DUCKSOUP_PLUGIN_DEVELOPMENT_RULES, SERVER_ADDON_DEVELOPMENT_RULES. Most can be generated from evidence already in the tree.
+4. **Vendor re-checks** for the 7 remaining products (§15.15; web_search + dated rows into `COMMERCIAL_FILTER_RESEARCH_SOURCES.md` §3.2).
+5. **CMP/CAP API contract design** (ADMIN-009 RBAC, ADMIN-016 customer/license; contracts-v1 extension) — design + tests only, no live panels.
+6. **DevKit ProductDLL skeleton** (source-level; per `docs/architecture/DEVKIT_INTEGRATION_STRATEGY.md` §3: new CMake target + FIXTURE-guarded classes; build stays B-1).
+7. **Real implementations for the two plugin stubs** (`plugins/AutoNotice`, `plugins/DatabaseCommands` — currently empty) following the IPLimit reference style.
+
+## 8. Gotchas (learned the hard way — trust these)
+
+- .NET 10 solutions here are **`platform.slnx`** (XML format). Building "platform.sln" fails MSB1009. Always `dotnet test platform.slnx -c Release`.
+- **Workspace has both `Documentation/` and an empty stray lowercase `documentation/` dir.** The real §15 tree is `Documentation/` (capital D). Ignore/never populate `documentation/`; do not "clean it up" without asking — user files are protected.
+- Workspace also has a `docs/` tree (lowercase) for §21 DevKit deliverables — distinct from `Documentation/` (§15). Both are intentional.
+- `build/` is an empty scratch dir (build logs were never persisted there).
+- `Platform.Contracts.ActivationMode` members are **SCREAMING_CASE** (`IMMEDIATE`, `FILTER_RESTART`, `NEXT_LOGIN`, …).
+- DuckSoup's `ServerType` enum lives in namespace **`API`** (`API/Globals.cs`), not `API.Server`.
+- DuckSoup plugin API facts: `IPlugin` = Name/Version/Author/ServerType + `OnEnable()/OnServerStart(IAsyncServer)/RegisterCommands()/IDisposable`; plugins load from `plugins/<Name>/plugin.json` (`{"MainLibrary": "...", "AutoStart": true}`); typed packet hooks via `IServerManager.RegisterModuleHandler<T>(ServerType, Func<T,ISession,Task<Packet>>)`; commands dispatch on `args[0]` with `ExecuteHelpCommand()` fallback; core output style is Serilog `Log.Information`.
+- `get_process_output` `wait_timeout` max is 180 (600 rejected). Use `wait_for: "log"` + `wait_pattern` for dev servers.
+- bash stdout truncates ~15KB per call — read big files with `read_file` or `sed` ranges; **verify file copies with `ls`** (one `cp` silently failed once).
+- `audit/opcode_crosscheck_2026-12-27.json` + `research/.../inventory/opcodes_gm_smc.json`: `enum_opcodes` is a dict keyed `"0X%04X"` hex strings (not a list).
+- Git identity: commit with `git -c user.name="platform-agent" -c user.email="agent@localhost" commit ...` (matches existing platform history).
+- Expect NU1902/NU1903 restore warnings (B-7) — harmless, tracked.
+- Statuses/honesty: feature statuses only move RESEARCH→DESIGNED→READY→IN_PROGRESS→IMPLEMENTED→TESTED with real evidence per side (§15.16: a visible control alone is not completion).
+
+## 9. Verification commands (run before trusting §4/§5)
+
+```bash
+export PATH=/home/user/.dotnet:$PATH
+cd /home/user/workspace/platform && dotnet test platform.slnx -c Release   # expect: 25/25 + 29/29 = 54/54 passed
+git -C /home/user/workspace/platform log --oneline -3                      # expect: 2ec616e, 974fd41
+git -C /home/user/workspace/ducksoup status --short                        # expect: clean (all four repo clones clean)
+cd /home/user/workspace/ducksoup && dotnet build DuckSoup.sln -c Release   # expect: 0 errors (717 warnings is the recorded baseline)
+python3 /home/user/workspace/audit/tools/opcode_crosscheck.py              # standalone; prints one-line summary "DS=423 OV=461 matched=177 ds_only=246 ov_only=284" (JSON only via --json OUT)
+```
+
+## 10. Key file map
+
+| Path | What it is |
+|---|---|
+| `AGENT.md` | Binding spec (4,728 lines) — read fully before new work |
+| `reports/IMPLEMENTATION_TRACKER.md` | Living status table — update every milestone |
+| `Documentation/Features/FEATURE_CATALOG.md` | 196-feature catalog (§6 deliverable) |
+| `Documentation/Architecture/FEATURE_SIDE_DEPENDENCY_MATRIX.md` | Matrices (§7 deliverable) + stop-gate statement |
+| `Documentation/Research/COMMERCIAL_FILTER_RESEARCH_SOURCES.md` | Vendor register + re-check table §3.2 |
+| `Documentation/Engineering/REPOSITORY_AUDIT.md` | Blockers B-1…B-7 with evidence |
+| `Documentation/Database/{DATABASE_AUDIT,DATABASE_MIGRATIONS}.md` | DB landscape; migration registry (0001 = DESIGNED) |
+| `docs/audit/SRO_DEVKIT_*.md`, `docs/architecture/{DEVKIT_INTEGRATION_STRATEGY,FEATURE_TO_CLIENT_RESOURCE_MATRIX}.md` | §21 deliverables |
+| `platform/src/Platform.Contracts/Contracts.cs` | contracts-v1 (single source of feature/action/setting types) |
+| `platform/src/Platform.DuckSoup/` | plugin-lifecycle wiring (FeatureModuleBase et al.) |
+| `platform/src/Modules/NoticeModule/` | first product feature module + `deploy/plugin.json` |
+| `platform/feed/` + `platform/nuget.config` | local NuGet feed (2.2.0-RELEASE + contracts 0.1.0-alpha1) |
+| `platform/migrations/0001_initial_filter_db.sql` (+ `.rollback.sql`) | Filter DB schema (DESIGNED, not executed) |
+| `audit/tools/opcode_crosscheck.py` + `audit/opcode_crosscheck_2026-12-27.json` | reproducible opcode audit |
+| `Documentation/Architecture/CLIENT_SERVER_PACKET_FLOW.md` §2.4 | client opcode composition + new-packet rules |

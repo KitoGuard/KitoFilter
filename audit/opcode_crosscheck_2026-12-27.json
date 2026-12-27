@@ -1,0 +1,2500 @@
+{
+ "generated_utc": "2026-12-27T22:37:37.569548Z",
+ "ducksoup_source": "/home/user/workspace/ducksoup/PacketLibrary",
+ "catalog_source": "/home/user/workspace/research/OpenVSRO-native-intelligence/inventory/opcodes_gm_smc.json",
+ "ducksoup_opcode_count": 423,
+ "catalog_opcode_count": 461,
+ "matched_count": 177,
+ "ducksoup_only_count": 246,
+ "catalog_only_count": 284,
+ "matched": {
+  "0x0FFC": {
+   "ducksoup": [
+    "SERVER_OnFFC"
+   ],
+   "catalog_symbols": [
+    "MSG_SERVER_NOTICE"
+   ]
+  },
+  "0x1001": {
+   "ducksoup": [
+    "SERVER_DOWNLOAD_FILE_CHUNK"
+   ],
+   "catalog_symbols": [
+    "CLIENT_MSG_SESSION_CREATED",
+    "SESSION_EVENT_CONNECTED",
+    "SOCK_OP_FILE_DATA"
+   ]
+  },
+  "0x2001": {
+   "ducksoup": [
+    "SERVER_GLOBAL_MODULE_IDENTIFICATION"
+   ],
+   "catalog_symbols": [
+    "CLIENT_MSG_IDENTITY"
+   ]
+  },
+  "0x2002": {
+   "ducksoup": [
+    "CLIENT_GLOBAL_MODULE_KEEP_ALIVE"
+   ],
+   "catalog_symbols": [
+    "CLIENT_MSG_KEEP_ALIVE"
+   ]
+  },
+  "0x2113": {
+   "ducksoup": [
+    "CLIENT_XTRAP_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "AGENT_MSG_XTRAP"
+   ]
+  },
+  "0x2322": {
+   "ducksoup": [
+    "SERVER_GATEWAY_LOGIN_IBUV_CHALLENGE"
+   ],
+   "catalog_symbols": [
+    "GATEWAY_MSG_CONFIRM_CODE",
+    "IBUV_MSG_IMAGE_TO_USER"
+   ]
+  },
+  "0x3012": {
+   "ducksoup": [
+    "CLIENT_GAME_READY"
+   ],
+   "catalog_symbols": [
+    "GS_MSG_READY_TO_PLAY"
+   ]
+  },
+  "0x306E": {
+   "ducksoup": [
+    "CLIENT_JOIN_FORMED_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_MATCH_JOIN_ANSWER"
+   ]
+  },
+  "0x3080": {
+   "ducksoup": [
+    "CLIENT_GAME_INVITE",
+    "SERVER_On3080"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ANSWER_3080"
+   ]
+  },
+  "0x3303": {
+   "ducksoup": [
+    "CLIENT_COMMUNITY_FRIEND_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_FRIEND_REQUEST_REPLY"
+   ]
+  },
+  "0x347F": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_MATCHING_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_MATCH_JOIN_REPLY"
+   ]
+  },
+  "0x34A9": {
+   "ducksoup": [
+    "CLIENT_MAGICOPTION_GRANT"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GRANT_MAGIC_ATTRIBUTE"
+   ]
+  },
+  "0x34B1": {
+   "ducksoup": [
+    "SERVER_On34B1"
+   ],
+   "catalog_symbols": [
+    "OP_FLAGWORLD_NOTICE"
+   ]
+  },
+  "0x34B5": {
+   "ducksoup": [
+    "SERVER_On34b5"
+   ],
+   "catalog_symbols": [
+    "GS_MSG_RESET_CLIENT"
+   ]
+  },
+  "0x34B6": {
+   "ducksoup": [
+    "CLIENT_TELEPORTDATA"
+   ],
+   "catalog_symbols": [
+    "GS_MSG_RESET_CLIENT_ACK"
+   ]
+  },
+  "0x3809": {
+   "ducksoup": [
+    "SERVER_ENVIRONMENT_WEATHER_UPDATE"
+   ],
+   "catalog_symbols": [
+    "MSG_SHARD_WEATHER"
+   ]
+  },
+  "0x3864": {
+   "ducksoup": [
+    "SERVER_PARTY_UPDATE"
+   ],
+   "catalog_symbols": [
+    "MSG_PARTY_NOTIFY"
+   ]
+  },
+  "0x38F5": {
+   "ducksoup": [
+    "SERVER_On38F5"
+   ],
+   "catalog_symbols": [
+    "GUILD_MSG_NOTIFY",
+    "GUILD_MSG_NOTIFY_WORLD1"
+   ]
+  },
+  "0x3908": {
+   "ducksoup": [
+    "SERVER_On3908"
+   ],
+   "catalog_symbols": [
+    "MSG_VOTE_NOTIFY"
+   ]
+  },
+  "0x3B07": {
+   "ducksoup": [
+    "SERVER_On3B07"
+   ],
+   "catalog_symbols": [
+    "MSG_MESSENGER_NOTIFY"
+   ]
+  },
+  "0x5000": {
+   "ducksoup": [
+    "CLIENT_GLOBAL_HANDSHAKE_RESPONSE",
+    "SERVER_GLOBAL_HANDSHAKE_SETUP_CHALLENGE"
+   ],
+   "catalog_symbols": [
+    "SOCK_OP_HANDSHAKE"
+   ]
+  },
+  "0x6004": {
+   "ducksoup": [
+    "CLIENT_DOWNLOAD_FILE_REQUEST"
+   ],
+   "catalog_symbols": [
+    "FILETRANS_OPCODE_REQ"
+   ]
+  },
+  "0x6008": {
+   "ducksoup": [
+    "CLIENT_GLOBAL_FORWARD_REQUEST"
+   ],
+   "catalog_symbols": [
+    "SERVER_MSG_RELAY_REQ"
+   ]
+  },
+  "0x600D": {
+   "ducksoup": [
+    "CLIENT_GLOBAL_MASSIVE_MESSAGE",
+    "SERVER_GLOBAL_MASSIVE_MESSAGE"
+   ],
+   "catalog_symbols": [
+    "CLIENT_MSG_MASSIVE",
+    "MASSIVE_MSG_OPCODE"
+   ]
+  },
+  "0x6104": {
+   "ducksoup": [
+    "CLIENT_GATEWAY_NOTICE_REQUEST"
+   ],
+   "catalog_symbols": [
+    "GATEWAY_MSG_NOTICE_REQ"
+   ]
+  },
+  "0x6106": {
+   "ducksoup": [
+    "CLIENT_GATEWAY_SHARD_LIST_PING_REQUEST"
+   ],
+   "catalog_symbols": [
+    "GATEWAY_MSG_FARM_MANAGER_REQ",
+    "GATEWAY_MSG_SHARD_LIST_PING_REQ"
+   ]
+  },
+  "0x6323": {
+   "ducksoup": [
+    "CLIENT_GATEWAY_LOGIN_IBUV_CONFIRM_REQUEST"
+   ],
+   "catalog_symbols": [
+    "GATEWAY_MSG_IBUV_ANSWER_REQ",
+    "GATEWAY_MSG_STRING_REQ"
+   ]
+  },
+  "0x7001": {
+   "ducksoup": [
+    "CLIENT_CHARACTER_SELECTION_JOIN_REQUEST"
+   ],
+   "catalog_symbols": [
+    "MSG_ECHO",
+    "OPCODE_JOIN",
+    "SHARD_MSG_SELECT_CHAR_REQ"
+   ]
+  },
+  "0x7005": {
+   "ducksoup": [
+    "CLIENT_LOGOUT_REQUEST"
+   ],
+   "catalog_symbols": [
+    "GS_MSG_LOGOUT_LOBBY_ACK",
+    "OPCODE_RESTART",
+    "SC_OP_FACULTY_REQ",
+    "SHARD_MSG_LOGOUT_GS_REQ"
+   ]
+  },
+  "0x7006": {
+   "ducksoup": [
+    "CLIENT_LOGOUT_CANCEL_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_RESTART_CANCEL",
+    "SC_OP_LAUNCH_REQ"
+   ]
+  },
+  "0x7007": {
+   "ducksoup": [
+    "CLIENT_CHARACTER_SELECTION_ACTION_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_CHARACTER",
+    "SC_OP_SHUTDOWN_REQ",
+    "SHARD_MSG_CHAR_LOBBY_REQ"
+   ]
+  },
+  "0x7010": {
+   "ducksoup": [
+    "CLIENT_OPERATOR_COMMAND"
+   ],
+   "catalog_symbols": [
+    "SC_OP_CHANGE_SHARD_DATA_REQ"
+   ]
+  },
+  "0x7031": {
+   "ducksoup": [
+    "CLIENT_GUILD_RECALL"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_7031"
+   ]
+  },
+  "0x7034": {
+   "ducksoup": [
+    "CLIENT_INVENTORY_OPERATION"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ITEM_OPERATION"
+   ]
+  },
+  "0x7046": {
+   "ducksoup": [
+    "CLIENT_OPEN_NPC"
+   ],
+   "catalog_symbols": [
+    "OPCODE_NPC_CLOSE"
+   ]
+  },
+  "0x704F": {
+   "ducksoup": [
+    "CLIENT_SIT"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_704F"
+   ]
+  },
+  "0x705A": {
+   "ducksoup": [
+    "CLIENT_TELEPORT_USE_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TELEPORT"
+   ]
+  },
+  "0x705B": {
+   "ducksoup": [
+    "CLIENT_TELEPORT_CANCEL_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TELEPORT_CANCEL"
+   ]
+  },
+  "0x705D": {
+   "ducksoup": [
+    "CLIENT_SIEGE_RETURN"
+   ],
+   "catalog_symbols": [
+    "OPCODE_FORTRESS_RETURN"
+   ]
+  },
+  "0x705E": {
+   "ducksoup": [
+    "CLIENT_SIEGE_ACTION"
+   ],
+   "catalog_symbols": [
+    "OPCODE_UI_EVENT"
+   ]
+  },
+  "0x7060": {
+   "ducksoup": [
+    "CLIENT_PARTY_CREATE_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_CREATE"
+   ]
+  },
+  "0x7061": {
+   "ducksoup": [
+    "CLIENT_PARTY_LEAVE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_LEAVE"
+   ]
+  },
+  "0x7062": {
+   "ducksoup": [
+    "CLIENT_PARTY_INVITE_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_INVITE"
+   ]
+  },
+  "0x7063": {
+   "ducksoup": [
+    "CLIENT_PARTY_KICK_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_BAN"
+   ]
+  },
+  "0x7069": {
+   "ducksoup": [
+    "CLIENT_PARTY_MATCHING_FORM_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_MATCH_REGISTER"
+   ]
+  },
+  "0x706A": {
+   "ducksoup": [
+    "CLIENT_PARTY_MATCHING_CHANGE_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_MATCH_UPDATE"
+   ]
+  },
+  "0x706B": {
+   "ducksoup": [
+    "CLIENT_PARTY_MATCHING_DELETE_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_MATCH_DELETE"
+   ]
+  },
+  "0x706C": {
+   "ducksoup": [
+    "CLIENT_PARTY_MATCHING_LIST_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_MATCH_LIST"
+   ]
+  },
+  "0x706D": {
+   "ducksoup": [
+    "CLIENT_PARTY_MATCHING_JOIN_REQUEST",
+    "SERVER_PARTY_MATCHING_PLAYER_JOIN_REQUEST"
+   ],
+   "catalog_symbols": [
+    "MSG_PARTY_MATCH_JOIN_REQ",
+    "OPCODE_PARTY_MATCH_JOIN"
+   ]
+  },
+  "0x7074": {
+   "ducksoup": [
+    "CLIENT_CHARACTER_ACTION_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ITEM_ACTION"
+   ]
+  },
+  "0x7081": {
+   "ducksoup": [
+    "CLIENT_EXCHANGE_START_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_EXCHANGE_REQUEST"
+   ]
+  },
+  "0x7082": {
+   "ducksoup": [
+    "CLIENT_EXCHANGE_CONFIRM"
+   ],
+   "catalog_symbols": [
+    "OPCODE_EXCHANGE_LOCK"
+   ]
+  },
+  "0x7083": {
+   "ducksoup": [
+    "CLIENT_EXCHANGE_APPROVE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_EXCHANGE_AGREE"
+   ]
+  },
+  "0x7084": {
+   "ducksoup": [
+    "CLIENT_EXCHANGE_CANCEL"
+   ],
+   "catalog_symbols": [
+    "OPCODE_EXCHANGE_CANCEL"
+   ]
+  },
+  "0x70A1": {
+   "ducksoup": [
+    "CLIENT_SKILL_LEARN"
+   ],
+   "catalog_symbols": [
+    "OPCODE_SKILL_LEARN"
+   ]
+  },
+  "0x70A2": {
+   "ducksoup": [
+    "CLIENT_SKILL_MASTERY_LEARN_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_MASTERY_LEVEL_UP"
+   ]
+  },
+  "0x70A7": {
+   "ducksoup": [
+    "CLIENT_PLAYER_BERSERK"
+   ],
+   "catalog_symbols": [
+    "OPCODE_HWAN_RELEASE"
+   ]
+  },
+  "0x70B1": {
+   "ducksoup": [
+    "CLIENT_STALL_CREATE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_STALL_OPEN"
+   ]
+  },
+  "0x70B2": {
+   "ducksoup": [
+    "CLIENT_STALL_DESTROY"
+   ],
+   "catalog_symbols": [
+    "OPCODE_STALL_CLOSE"
+   ]
+  },
+  "0x70B3": {
+   "ducksoup": [
+    "CLIENT_STALL_TALK"
+   ],
+   "catalog_symbols": [
+    "OPCODE_STALL_VISIT"
+   ]
+  },
+  "0x70B4": {
+   "ducksoup": [
+    "CLIENT_STALL_BUY"
+   ],
+   "catalog_symbols": [
+    "OPCODE_STALL_BUY"
+   ]
+  },
+  "0x70B5": {
+   "ducksoup": [
+    "CLIENT_STALL_LEAVE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_STALL_LEAVE"
+   ]
+  },
+  "0x70BA": {
+   "ducksoup": [
+    "CLIENT_STALL_UPDATE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_STALL_UPDATE"
+   ]
+  },
+  "0x70C6": {
+   "ducksoup": [
+    "CLIENT_COS_TERMINATE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_COS_CLEAN"
+   ]
+  },
+  "0x70C7": {
+   "ducksoup": [
+    "CLIENT_COS_008A7AC0"
+   ],
+   "catalog_symbols": [
+    "OPCODE_NPC_70C7"
+   ]
+  },
+  "0x70CB": {
+   "ducksoup": [
+    "CLIENT_COS_UPDATE_RIDESTATE_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_70CB"
+   ]
+  },
+  "0x70D8": {
+   "ducksoup": [
+    "CLIENT_QUEST_DINGDONG"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_70D8"
+   ]
+  },
+  "0x70D9": {
+   "ducksoup": [
+    "CLIENT_QUEST_ABANDON"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_70D9"
+   ]
+  },
+  "0x70DB": {
+   "ducksoup": [
+    "CLIENT_QUEST_GATHER_CANCEL"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_70DB"
+   ]
+  },
+  "0x70E1": {
+   "ducksoup": [
+    "CLIENT_JOB_JOIN"
+   ],
+   "catalog_symbols": [
+    "OPCODE_JOB_JOIN"
+   ]
+  },
+  "0x70E2": {
+   "ducksoup": [
+    "CLIENT_JOB_LEAVE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_JOB_WITHDRAW"
+   ]
+  },
+  "0x70E3": {
+   "ducksoup": [
+    "CLIENT_JOB_ALIAS"
+   ],
+   "catalog_symbols": [
+    "OPCODE_JOB_ALIAS"
+   ]
+  },
+  "0x70E4": {
+   "ducksoup": [
+    "CLIENT_JOB_RANKING"
+   ],
+   "catalog_symbols": [
+    "OPCODE_JOB_RANK"
+   ]
+  },
+  "0x70E5": {
+   "ducksoup": [
+    "CLIENT_JOB_OUTCOME"
+   ],
+   "catalog_symbols": [
+    "OPCODE_JOB_OUTCOME"
+   ]
+  },
+  "0x70E6": {
+   "ducksoup": [
+    "CLIENT_JOB_PREV_INFO"
+   ],
+   "catalog_symbols": [
+    "OPCODE_JOB_INFO_OLD"
+   ]
+  },
+  "0x70EA": {
+   "ducksoup": [
+    "CLIENT_GUIDE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUIDE_SHOWN_MASK"
+   ]
+  },
+  "0x70F0": {
+   "ducksoup": [
+    "CLIENT_GUILD_CREATE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_CREATE"
+   ]
+  },
+  "0x70F1": {
+   "ducksoup": [
+    "CLIENT_GUILD_DISBAND"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_DISBAND"
+   ]
+  },
+  "0x70F2": {
+   "ducksoup": [
+    "CLIENT_GUILD_LEAVE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_LEAVE"
+   ]
+  },
+  "0x70F3": {
+   "ducksoup": [
+    "CLIENT_GUILD_INVITE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_INVITE"
+   ]
+  },
+  "0x70F4": {
+   "ducksoup": [
+    "CLIENT_GUILD_KICK"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_EXPEL"
+   ]
+  },
+  "0x70F9": {
+   "ducksoup": [
+    "CLIENT_GUILD_UPDATE_NOTICE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_NOTICE"
+   ]
+  },
+  "0x70FA": {
+   "ducksoup": [
+    "CLIENT_GUILD_PROMOTE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_70FA"
+   ]
+  },
+  "0x70FB": {
+   "ducksoup": [
+    "CLIENT_GUILD_UNION_INVITE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ALLIANCE_INVITE"
+   ]
+  },
+  "0x70FC": {
+   "ducksoup": [
+    "CLIENT_GUILD_UNION_LEAVE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ALLIANCE_LEAVE"
+   ]
+  },
+  "0x70FD": {
+   "ducksoup": [
+    "CLIENT_GUILD_UNION_KICK"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ALLIANCE_EXPEL"
+   ]
+  },
+  "0x70FF": {
+   "ducksoup": [
+    "CLIENT_GUILD_UPDATE_SIEGEAUTH"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_70FF"
+   ]
+  },
+  "0x7103": {
+   "ducksoup": [
+    "CLIENT_GUILD_TRANSFER"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_MASTER_RELEASE"
+   ]
+  },
+  "0x7105": {
+   "ducksoup": [
+    "CLIENT_GUILD_ELECTION_START"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_MASTER_LEAVE"
+   ]
+  },
+  "0x7106": {
+   "ducksoup": [
+    "CLIENT_GUILD_ELECTION_PARTICIPATE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_MASTER_RELEASE_VOTE"
+   ]
+  },
+  "0x7107": {
+   "ducksoup": [
+    "CLIENT_GUILD_ELECTION_VOTE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_7107"
+   ]
+  },
+  "0x7110": {
+   "ducksoup": [
+    "CLIENT_GUILD_WAR_START",
+    "SERVER_On7110"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_WAR_REQUEST"
+   ]
+  },
+  "0x7112": {
+   "ducksoup": [
+    "CLIENT_GUILD_WAR_END"
+   ],
+   "catalog_symbols": [
+    "OPCODE_END_GUILD_WAR"
+   ]
+  },
+  "0x7113": {
+   "ducksoup": [
+    "CLIENT_GUILD_00881F80"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_WAR_COMP_ACCEPT"
+   ]
+  },
+  "0x7114": {
+   "ducksoup": [
+    "CLIENT_GUILD_WAR_REWARD"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_WAR_COMPENSATION"
+   ]
+  },
+  "0x7116": {
+   "ducksoup": [
+    "CLIENT_COS_UNSUMMON"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_7116"
+   ]
+  },
+  "0x7121": {
+   "ducksoup": [
+    "CLIENT_SILK_008A1360"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ITEM_MALL_STOCK"
+   ]
+  },
+  "0x7150": {
+   "ducksoup": [
+    "CLIENT_ALCHEMY_REINFORCE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REINFORCE"
+   ]
+  },
+  "0x7151": {
+   "ducksoup": [
+    "CLIENT_ALCHEMY_ENCHANT"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REINFORCE_STONE"
+   ]
+  },
+  "0x7155": {
+   "ducksoup": [
+    "CLIENT_ALCHEMY_MANUFACTURE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ALCHEMY_PROCESS"
+   ]
+  },
+  "0x7157": {
+   "ducksoup": [
+    "CLIENT_ALCHEMY_DISMANTLE_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_DISMANTLE"
+   ]
+  },
+  "0x715F": {
+   "ducksoup": [
+    "CLIENT_TIMEJOB_USAGE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REVERSE_RETURN"
+   ]
+  },
+  "0x7160": {
+   "ducksoup": [
+    "CLIENT_STALL_UNKNOWN3"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ITEM_STATE"
+   ]
+  },
+  "0x716A": {
+   "ducksoup": [
+    "CLIENT_ALCHEMY_SOCKET"
+   ],
+   "catalog_symbols": [
+    "OPCODE_SOCKET"
+   ]
+  },
+  "0x7202": {
+   "ducksoup": [
+    "CLIENT_SKILL_WITHDRAW"
+   ],
+   "catalog_symbols": [
+    "OPCODE_SKILL_WITHDRAW",
+    "SC_OP_REFRESH_ARTICLE_REQ"
+   ]
+  },
+  "0x7203": {
+   "ducksoup": [
+    "CLIENT_SKILL_MASTERY_WITHDRAW"
+   ],
+   "catalog_symbols": [
+    "CAS_OP_RELAY_TO_BODY",
+    "OPCODE_MASTERY_WITHDRAW",
+    "OP_RELAY_TO_BODY",
+    "SR_NOTICE_OP_RELAY_REQ"
+   ]
+  },
+  "0x7250": {
+   "ducksoup": [
+    "CLIENT_GUILD_STORAGE_OPEN"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_STORAGE_OPEN"
+   ]
+  },
+  "0x7251": {
+   "ducksoup": [
+    "CLIENT_GUILD_STORAGE_CLOSE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_STORAGE_CLOSE"
+   ]
+  },
+  "0x7252": {
+   "ducksoup": [
+    "CLIENT_GUILD_STORAGE_LIST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_STORAGE_CONTENTS"
+   ]
+  },
+  "0x7256": {
+   "ducksoup": [
+    "CLIENT_GUILD_UPDATE_NICKNAME"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_NICKNAME"
+   ]
+  },
+  "0x7258": {
+   "ducksoup": [
+    "CLIENT_GUILD_DONATE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_7258"
+   ]
+  },
+  "0x725A": {
+   "ducksoup": [
+    "CLIENT_GUILD_MERCENARY_TERMINATE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_725A"
+   ]
+  },
+  "0x7302": {
+   "ducksoup": [
+    "CLIENT_COMMUNITY_FRIEND_ADD",
+    "SERVER_On7302"
+   ],
+   "catalog_symbols": [
+    "MSG_FRIEND_ADD_REQ",
+    "OPCODE_FRIEND_REQUEST"
+   ]
+  },
+  "0x7304": {
+   "ducksoup": [
+    "CLIENT_COMMUNITY_FRIEND_DELETE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_DELETE_FRIEND",
+    "SEC_OP_ADD_ASSIGN_REQ"
+   ]
+  },
+  "0x7308": {
+   "ducksoup": [
+    "CLIENT_COMMUNITY_MEMO_OPEN"
+   ],
+   "catalog_symbols": [
+    "OPCODE_LETTER_READ",
+    "SC_OP_SHUTDOWN_SAVE_REQ"
+   ]
+  },
+  "0x7309": {
+   "ducksoup": [
+    "CLIENT_COMMUNITY_MEMO_SEND"
+   ],
+   "catalog_symbols": [
+    "OPCODE_LETTER_SEND"
+   ]
+  },
+  "0x730A": {
+   "ducksoup": [
+    "CLIENT_COMMUNITY_MEMO_DELETE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_LETTER_DELETE"
+   ]
+  },
+  "0x730B": {
+   "ducksoup": [
+    "CLIENT_COMMUNITY_MEMO_LIST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_LETTER_LIST"
+   ]
+  },
+  "0x730C": {
+   "ducksoup": [
+    "CLIENT_COMMUNITY_MEMO_SEND_GROUP"
+   ],
+   "catalog_symbols": [
+    "OPCODE_MULTI_LETTER_SEND"
+   ]
+  },
+  "0x730D": {
+   "ducksoup": [
+    "CLIENT_COMMUNITY_BLOCK"
+   ],
+   "catalog_symbols": [
+    "OPCODE_CHAT_BLOCK"
+   ]
+  },
+  "0x7402": {
+   "ducksoup": [
+    "CLIENT_QUESTMARK"
+   ],
+   "catalog_symbols": [
+    "SEC_OP_DELETE_USER_REQ"
+   ]
+  },
+  "0x7420": {
+   "ducksoup": [
+    "CLIENT_COS_UPDATE_SETTINGS"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_7420"
+   ]
+  },
+  "0x7450": {
+   "ducksoup": [
+    "CLIENT_CHARACTER_SELECTION_RENAME_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_RENAME",
+    "SHARD_MSG_RENAME_REQ"
+   ]
+  },
+  "0x7470": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_CREATE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TC_OPEN"
+   ]
+  },
+  "0x7471": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_DISBAND"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TC_DISSOLVE"
+   ]
+  },
+  "0x7472": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_008997A0"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TC_PROPOSAL"
+   ]
+  },
+  "0x7473": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_KICK"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TC_BAN"
+   ]
+  },
+  "0x7474": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_LEAVE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TC_LEAVE"
+   ]
+  },
+  "0x7475": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_GRADE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TC_GRADUATE"
+   ]
+  },
+  "0x7476": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_008998F0"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TC_FORCE_GRADUATION"
+   ]
+  },
+  "0x7477": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_UPDATE_COMMENT"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TC_NOTICE"
+   ]
+  },
+  "0x7478": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_HONOR_RANK"
+   ],
+   "catalog_symbols": [
+    "OPCODE_TC_RANKING"
+   ]
+  },
+  "0x747A": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_MATCHING_REGISTER"
+   ],
+   "catalog_symbols": [
+    "OPCODE_MENTOR_MATCH_REGISTER"
+   ]
+  },
+  "0x747B": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_MATCHING_CHANGE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_MENTOR_MATCH_UPDATE"
+   ]
+  },
+  "0x747C": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_MATCHING_DELETE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_MENTOR_MATCH_DELETE"
+   ]
+  },
+  "0x747D": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_MATCHING_LIST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_MENTOR_MATCH_LIST"
+   ]
+  },
+  "0x747E": {
+   "ducksoup": [
+    "CLIENT_ACADEMY_MATCHING_JOIN"
+   ],
+   "catalog_symbols": [
+    "MSG_TRAINING_CAMP_APPLY_REQ",
+    "OPCODE_MENTOR_MATCH_JOIN"
+   ]
+  },
+  "0x74D3": {
+   "ducksoup": [
+    "CLIENT_BARENA_REQUEST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ARENA_JOIN"
+   ]
+  },
+  "0x74D4": {
+   "ducksoup": [
+    "CLIENT_JOB_EXPORT_DETAIL"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REQUEST_74D4"
+   ]
+  },
+  "0x74DF": {
+   "ducksoup": [
+    "CLIENT_TAP_INFO"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REPUTATION_74DF"
+   ]
+  },
+  "0x74E0": {
+   "ducksoup": [
+    "CLIENT_TAP_UPDATE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_SHRINE_STATE"
+   ]
+  },
+  "0x7501": {
+   "ducksoup": [
+    "CLIENT_GUILD_GP_HISTORY"
+   ],
+   "catalog_symbols": [
+    "OPCODE_GUILD_GP_HISTORY"
+   ]
+  },
+  "0x7506": {
+   "ducksoup": [
+    "CLIENT_CONSIGNMENT_DETAIL"
+   ],
+   "catalog_symbols": [
+    "OPCODE_ITEM_DETAILS"
+   ]
+  },
+  "0x7507": {
+   "ducksoup": [
+    "CLIENT_CONSIGNMENT_CLOSE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_OPEN_MARKET_CLOSE"
+   ]
+  },
+  "0x7508": {
+   "ducksoup": [
+    "CLIENT_CONSIGNMENT_REGISTER"
+   ],
+   "catalog_symbols": [
+    "OPCODE_REGISTER"
+   ]
+  },
+  "0x7509": {
+   "ducksoup": [
+    "CLIENT_CONSIGNMENT_UNREGISTER"
+   ],
+   "catalog_symbols": [
+    "OPCODE_CANCEL"
+   ]
+  },
+  "0x750A": {
+   "ducksoup": [
+    "CLIENT_CONSIGNMENT_BUY"
+   ],
+   "catalog_symbols": [
+    "OPCODE_OPEN_MARKET_BUY"
+   ]
+  },
+  "0x750B": {
+   "ducksoup": [
+    "CLIENT_CONSIGNMENT_SETTLE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_SETTLE"
+   ]
+  },
+  "0x750C": {
+   "ducksoup": [
+    "CLIENT_CONSIGNMENT_SEARCH"
+   ],
+   "catalog_symbols": [
+    "OPCODE_OPEN_MARKET_SEARCH"
+   ]
+  },
+  "0x7515": {
+   "ducksoup": [
+    "CLIENT_QUEST_REWAD_SELECT"
+   ],
+   "catalog_symbols": [
+    "OPCODE_QUEST_REWARD_SELECTION"
+   ]
+  },
+  "0x7516": {
+   "ducksoup": [
+    "CLIENT_FRPVP_UPDATE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_FREE_PVP_CAPE"
+   ]
+  },
+  "0x7519": {
+   "ducksoup": [
+    "CLIENT_FGW_RECALL_LIST"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_SUMMON_BY_NPC"
+   ]
+  },
+  "0x751A": {
+   "ducksoup": [
+    "CLIENT_FGW_RECALL_MEMBER"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_SUMMON"
+   ]
+  },
+  "0x751C": {
+   "ducksoup": [
+    "CLIENT_FGW_RECALL_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_PARTY_SUMMON_REPLY"
+   ]
+  },
+  "0x751D": {
+   "ducksoup": [
+    "CLIENT_FGW_EXIT"
+   ],
+   "catalog_symbols": [
+    "OPCODE_DUNGEON_EXIT"
+   ]
+  },
+  "0x9000": {
+   "ducksoup": [
+    "CLIENT_GLOBAL_HANDSHAKE_ACCEPT"
+   ],
+   "catalog_symbols": [
+    "SOCK_OP_HANDSHAKE_ACCEPT"
+   ]
+  },
+  "0xA004": {
+   "ducksoup": [
+    "SERVER_DOWNLOAD_FILE_COMPLETE"
+   ],
+   "catalog_symbols": [
+    "CLIENT_MSG_FILE_ACK",
+    "FILETRANS_OPCODE_ACK"
+   ]
+  },
+  "0xA008": {
+   "ducksoup": [
+    "SERVER_GLOBAL_FORWARD_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "SERVER_MSG_RELAY_ACK"
+   ]
+  },
+  "0xA101": {
+   "ducksoup": [
+    "SERVER_GATEWAY_SHARD_LIST_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "GATEWAY_MSG_SHARD_LIST_ACK"
+   ]
+  },
+  "0xA102": {
+   "ducksoup": [
+    "SERVER_GATEWAY_LOGIN_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "GATEWAY_MSG_LOGIN_ACK"
+   ]
+  },
+  "0xA103": {
+   "ducksoup": [
+    "SERVER_AUTH_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "AGENT_MSG_LOGIN_ACK"
+   ]
+  },
+  "0xA104": {
+   "ducksoup": [
+    "SERVER_GATEWAY_NOTICE_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "GATEWAY_MSG_NOTICE_ACK"
+   ]
+  },
+  "0xA323": {
+   "ducksoup": [
+    "SERVER_GATEWAY_LOGIN_IBUV_CONFIRM_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "GATEWAY_MSG_CONFIRM_CODE_ACK",
+    "GATEWAY_MSG_IBUV_ANSWER_ACK"
+   ]
+  },
+  "0xB001": {
+   "ducksoup": [
+    "SERVER_CHARACTER_SELECTION_JOIN_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "GS_MSG_CHAR_DATA_BEGIN",
+    "OPCODE_JOIN_ACK",
+    "SHARD_MSG_SELECT_CHAR_ACK"
+   ]
+  },
+  "0xB005": {
+   "ducksoup": [
+    "SERVER_LOGOUT_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "SC_OP_FACULTY_ACK"
+   ]
+  },
+  "0xB006": {
+   "ducksoup": [
+    "SERVER_LOGOUT_CANCEL_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "SC_OP_LAUNCH_ACK"
+   ]
+  },
+  "0xB007": {
+   "ducksoup": [
+    "SERVER_CHARACTER_SELECTION_ACTION_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_CHARACTER_ACK",
+    "SC_OP_SHUTDOWN_ACK",
+    "SHARD_MSG_CHAR_LOBBY_ACK"
+   ]
+  },
+  "0xB010": {
+   "ducksoup": [
+    "SERVER_OnB010"
+   ],
+   "catalog_symbols": [
+    "SC_OP_CHANGE_SHARD_DATA_ACK"
+   ]
+  },
+  "0xB0A1": {
+   "ducksoup": [
+    "SERVER_OnB0A1"
+   ],
+   "catalog_symbols": [
+    "wOpcode"
+   ]
+  },
+  "0xB0A2": {
+   "ducksoup": [
+    "SERVER_SKILL_MASTERY_LEARN_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "wOpcode"
+   ]
+  },
+  "0xB202": {
+   "ducksoup": [
+    "SERVER_OnB202"
+   ],
+   "catalog_symbols": [
+    "SC_OP_REFRESH_ARTICLE_ACK",
+    "wOpcode"
+   ]
+  },
+  "0xB203": {
+   "ducksoup": [
+    "SERVER_OnB203"
+   ],
+   "catalog_symbols": [
+    "CAS_OP_RELAYED",
+    "OP_RELAY_ACK",
+    "wOpcode"
+   ]
+  },
+  "0xB302": {
+   "ducksoup": [
+    "SERVER_OnB302"
+   ],
+   "catalog_symbols": [
+    "SEC_OP_ADD_GROUP_ACK"
+   ]
+  },
+  "0xB304": {
+   "ducksoup": [
+    "SERVER_OnB304"
+   ],
+   "catalog_symbols": [
+    "SEC_OP_ADD_ASSIGN_ACK"
+   ]
+  },
+  "0xB308": {
+   "ducksoup": [
+    "SERVER_OnB308"
+   ],
+   "catalog_symbols": [
+    "SC_OP_SHUTDOWN_SAVE_ACK"
+   ]
+  },
+  "0xB402": {
+   "ducksoup": [
+    "SERVER_OnB402"
+   ],
+   "catalog_symbols": [
+    "SEC_OP_DELETE_USER_ACK"
+   ]
+  },
+  "0xB450": {
+   "ducksoup": [
+    "SERVER_CHARACTER_SELECTION_RENAME_RESPONSE"
+   ],
+   "catalog_symbols": [
+    "OPCODE_RENAME_ACK",
+    "SHARD_MSG_RENAME_ACK"
+   ]
+  }
+ },
+ "ducksoup_only": {
+  "0x0000": [
+   "PacketTemplate"
+  ],
+  "0x0FFD": [
+   "SERVER_OnFFD"
+  ],
+  "0x1420": [
+   "CLIENT_UNKNOWN"
+  ],
+  "0x2000": [
+   "SERVER_On2000"
+  ],
+  "0x2114": [
+   "CLIENT_ICON_REQUEST"
+  ],
+  "0x2116": [
+   "SERVER_GATEWAY_LOGIN_PIN_REQUEST"
+  ],
+  "0x300A": [
+   "SERVER_LOGOUT_SUCCESS"
+  ],
+  "0x300C": [
+   "SERVER_On300c"
+  ],
+  "0x3011": [
+   "SERVER_On3011"
+  ],
+  "0x3015": [
+   "SERVER_ENTITY_SPAWN"
+  ],
+  "0x3016": [
+   "SERVER_ENTITY_DESPAWN"
+  ],
+  "0x3017": [
+   "SERVER_ENTITY_GROUPSPAWN_BEGIN"
+  ],
+  "0x3018": [
+   "SERVER_ENTITY_GROUPSPAWN_END"
+  ],
+  "0x3019": [
+   "SERVER_ENTITY_GROUPSPAWN_DATA"
+  ],
+  "0x3020": [
+   "SERVER_ENVIRONMENT_CELESTIAL_POSITION"
+  ],
+  "0x3026": [
+   "SERVER_CHAT_UPDATE"
+  ],
+  "0x3027": [
+   "SERVER_ENVIRONMENT_CELESTIAL_UPDATE"
+  ],
+  "0x3028": [
+   "SERVER_ENTITY_POSITION_UPDATE",
+   "SERVER_On3028"
+  ],
+  "0x302D": [
+   "SERVER_CHAT_RESTRICT"
+  ],
+  "0x3036": [
+   "SERVER_On3036"
+  ],
+  "0x3038": [
+   "SERVER_On3038"
+  ],
+  "0x3039": [
+   "SERVER_On3039"
+  ],
+  "0x303D": [
+   "SERVER_On303D"
+  ],
+  "0x3040": [
+   "SERVER_On3040"
+  ],
+  "0x3041": [
+   "SERVER_INVENTORY_ENTITY_EQUIP_TIMER_START"
+  ],
+  "0x3042": [
+   "SERVER_INVENTORY_ENTITY_EQUIP_TIMER_STOP"
+  ],
+  "0x3047": [
+   "SERVER_On3047"
+  ],
+  "0x3048": [
+   "SERVER_On3048"
+  ],
+  "0x3049": [
+   "SERVER_On3049"
+  ],
+  "0x304D": [
+   "SERVER_On304D"
+  ],
+  "0x304E": [
+   "SERVER_CHARACTER_INFO_UPDATE"
+  ],
+  "0x3052": [
+   "SERVER_On3052"
+  ],
+  "0x3053": [
+   "CLIENT_GETUP"
+  ],
+  "0x3054": [
+   "SERVER_On3054"
+  ],
+  "0x3055": [
+   "SERVER_On3055"
+  ],
+  "0x3056": [
+   "SERVER_CHARACTER_EXP_UPDATE",
+   "SERVER_On3056"
+  ],
+  "0x3057": [
+   "SERVER_On3057"
+  ],
+  "0x3058": [
+   "SERVER_On3058"
+  ],
+  "0x305C": [
+   "SERVER_On305C"
+  ],
+  "0x3065": [
+   "SERVER_PARTY_CREATE_FROM_MATCHING"
+  ],
+  "0x3068": [
+   "SERVER_PARTY_DISTRIBUTION"
+  ],
+  "0x3076": [
+   "SERVER_On3076"
+  ],
+  "0x3078": [
+   "SERVER_On3078"
+  ],
+  "0x3085": [
+   "SERVER_On3085"
+  ],
+  "0x3086": [
+   "SERVER_On3086"
+  ],
+  "0x3087": [
+   "SERVER_On3087"
+  ],
+  "0x3088": [
+   "SERVER_On3088"
+  ],
+  "0x3089": [
+   "SERVER_On3089"
+  ],
+  "0x308C": [
+   "SERVER_On308C"
+  ],
+  "0x3091": [
+   "CLIENT_EMOTE",
+   "SERVER_On3091"
+  ],
+  "0x3092": [
+   "SERVER_On3092"
+  ],
+  "0x30A6": [
+   "SERVER_On30A6"
+  ],
+  "0x30B7": [
+   "SERVER_On30B7"
+  ],
+  "0x30B8": [
+   "SERVER_On30B8"
+  ],
+  "0x30B9": [
+   "SERVER_On30B9"
+  ],
+  "0x30BB": [
+   "SERVER_On30BB"
+  ],
+  "0x30BF": [
+   "SERVER_ENTITY_STATE_UPDATE"
+  ],
+  "0x30C1": [
+   "SERVER_On30C1"
+  ],
+  "0x30C2": [
+   "SERVER_On30C2"
+  ],
+  "0x30C3": [
+   "SERVER_On30C3"
+  ],
+  "0x30C4": [
+   "CLIENT_UNKNOWN2"
+  ],
+  "0x30C8": [
+   "SERVER_COS_INFO"
+  ],
+  "0x30C9": [
+   "SERVER_COS_UPDATE"
+  ],
+  "0x30CA": [
+   "SERVER_On30CA"
+  ],
+  "0x30CD": [
+   "SERVER_On30cd"
+  ],
+  "0x30CE": [
+   "SERVER_On30ce"
+  ],
+  "0x30CF": [
+   "SERVER_On30CF"
+  ],
+  "0x30D0": [
+   "SERVER_On30D0"
+  ],
+  "0x30D1": [
+   "SERVER_On30D1"
+  ],
+  "0x30D2": [
+   "SERVER_On30D2"
+  ],
+  "0x30D3": [
+   "SERVER_On30d3"
+  ],
+  "0x30D4": [
+   "CLIENT_QUEST_TALK",
+   "SERVER_On30D4"
+  ],
+  "0x30D5": [
+   "SERVER_On30D5"
+  ],
+  "0x30D6": [
+   "SERVER_On30D6"
+  ],
+  "0x30D7": [
+   "SERVER_On30D7"
+  ],
+  "0x30DC": [
+   "SERVER_On30DC"
+  ],
+  "0x30DF": [
+   "SERVER_On30df"
+  ],
+  "0x30E0": [
+   "SERVER_On30E0"
+  ],
+  "0x30E6": [
+   "SERVER_JOB_UPDATE_EXP"
+  ],
+  "0x30E7": [
+   "SERVER_On30E7"
+  ],
+  "0x30E8": [
+   "SERVER_On30E8"
+  ],
+  "0x30EB": [
+   "SERVER_On30EB"
+  ],
+  "0x30EC": [
+   "SERVER_On30EC"
+  ],
+  "0x30EF": [
+   "SERVER_On30EF"
+  ],
+  "0x30FF": [
+   "SERVER_On30FF"
+  ],
+  "0x3100": [
+   "SERVER_On3100"
+  ],
+  "0x3101": [
+   "SERVER_On3101"
+  ],
+  "0x3102": [
+   "SERVER_On3102"
+  ],
+  "0x3109": [
+   "SERVER_On3109"
+  ],
+  "0x3153": [
+   "SERVER_On3153"
+  ],
+  "0x3154": [
+   "SERVER_On3154"
+  ],
+  "0x3156": [
+   "SERVER_On3156"
+  ],
+  "0x31E6": [
+   "SERVER_On31E6"
+  ],
+  "0x3200": [
+   "SERVER_On3200"
+  ],
+  "0x3201": [
+   "SERVER_On3201"
+  ],
+  "0x3204": [
+   "SERVER_On3204"
+  ],
+  "0x3206": [
+   "SERVER_On3206"
+  ],
+  "0x3207": [
+   "SERVER_On3207"
+  ],
+  "0x3305": [
+   "SERVER_On3305"
+  ],
+  "0x330F": [
+   "SERVER_On330F"
+  ],
+  "0x3405": [
+   "SERVER_On3405"
+  ],
+  "0x34A5": [
+   "SERVER_CHARACTER_DATA_BEGIN"
+  ],
+  "0x34A6": [
+   "SERVER_CHARACTER_DATA_END"
+  ],
+  "0x34B3": [
+   "SERVER_On34B3"
+  ],
+  "0x34B4": [
+   "SERVER_On34B4"
+  ],
+  "0x34BA": [
+   "SERVER_On34BA"
+  ],
+  "0x34BF": [
+   "CLIENT_SCROLL_DISABLE"
+  ],
+  "0x34C5": [
+   "CLIENT_INGAME_SUCCESS"
+  ],
+  "0x3514": [
+   "SERVER_On3514"
+  ],
+  "0x35B6": [
+   "CLIENT_GAME_RESET_COMPLETE"
+  ],
+  "0x3865": [
+   "SERVER_PARTY_CREATED"
+  ],
+  "0x3CA2": [
+   "SERVER_On3CA2"
+  ],
+  "0x6003": [
+   "CLIENT_GLOBAL_CERTIFICATION_REQUEST"
+  ],
+  "0x6314": [
+   "CLIENT_CAS_CLIENT"
+  ],
+  "0x6316": [
+   "CLIENT_CAS_SERVER_RESPONSE"
+  ],
+  "0x7021": [
+   "CLIENT_ENTITY_MOVEMENT_REQUEST"
+  ],
+  "0x7023": [
+   "CLIENT_START_PK"
+  ],
+  "0x7024": [
+   "CLIENT_ANGLE_MOVE"
+  ],
+  "0x7025": [
+   "CLIENT_CHAT_REQUEST"
+  ],
+  "0x703C": [
+   "CLIENT_INVENTORY_STORAGE_OPEN"
+  ],
+  "0x703E": [
+   "CLIENT_INVENTORY_ITEM_REPAIR"
+  ],
+  "0x703F": [
+   "CLIENT_INVENTORY_00880A70"
+  ],
+  "0x7045": [
+   "CLIENT_SELECT_OBJECT"
+  ],
+  "0x704B": [
+   "CLIENT_CLOSE_NPC"
+  ],
+  "0x704C": [
+   "CLIENT_INVENTORY_ITEM_USE"
+  ],
+  "0x7050": [
+   "CLIENT_PLAYER_UPDATE_STR"
+  ],
+  "0x7051": [
+   "CLIENT_PLAYER_UPDATE_INT"
+  ],
+  "0x7059": [
+   "CLIENT_TELEPORT_DESIGNATE_REQUEST"
+  ],
+  "0x70C5": [
+   "CLIENT_COS_COMMAND"
+  ],
+  "0x7104": [
+   "CLIENT_GUILD_UPDATE_PERMISSION"
+  ],
+  "0x7117": [
+   "CLIENT_COS_NAME"
+  ],
+  "0x7118": [
+   "CLIENT_SILK_GACHA_PLAY"
+  ],
+  "0x7119": [
+   "CLIENT_SILK_GACHA_EXCHANGE"
+  ],
+  "0x711A": [
+   "CLIENT_SILK_HISTORY"
+  ],
+  "0x7158": [
+   "CLIENT_CONFIG_UPDATE"
+  ],
+  "0x7168": [
+   "CLIENT_NPC_BUYPACK"
+  ],
+  "0x7259": [
+   "CLIENT_GUILD_MERCENARY_ATTR"
+  ],
+  "0x7310": [
+   "CLIENT_FRIEND_GROUP"
+  ],
+  "0x7311": [
+   "CLIENT_FRIEND_GROUP_REMOVE"
+  ],
+  "0x7312": [
+   "CLIENT_FRIEND_GROUP_MANAGE_FRIEND"
+  ],
+  "0x7483": [
+   "CLIENT_ACADEMY_0089B7B0"
+  ],
+  "0x74B2": [
+   "CLIENT_FLAGWAR_REGISTER"
+  ],
+  "0x7505": [
+   "CLIENT_CHAT_ITEM"
+  ],
+  "0x750E": [
+   "CLIENT_CONSIGNMENT_LIST"
+  ],
+  "0x7557": [
+   "CLIENT_ITEM_STORAGE_BOX"
+  ],
+  "0x7559": [
+   "CLIENT_ITEM_BOX_LOG"
+  ],
+  "0x7565": [
+   "CLIENT_ITEM_MALL_WEB"
+  ],
+  "0x7611": [
+   "CLIENT_SAVE_INFO"
+  ],
+  "0x9001": [
+   "CLIENT_HWID_PACKET"
+  ],
+  "0xA003": [
+   "SERVER_GLOBAL_CERTIFICATION_RESPONSE"
+  ],
+  "0xA107": [
+   "SERVER_GATEWAY_PING_LIST_RESPONSE",
+   "SERVER_GATEWAY_SHARD_LIST_PING_RESPONSE"
+  ],
+  "0xA117": [
+   "SERVER_GATEWAY_LOGIN_PIN_RESPONSE"
+  ],
+  "0xB021": [
+   "SERVER_MOVEMENT_RESPONSE"
+  ],
+  "0xB023": [
+   "SERVER_OnB023"
+  ],
+  "0xB024": [
+   "SERVER_OnB024"
+  ],
+  "0xB025": [
+   "SERVER_CHAT_RESPONSE"
+  ],
+  "0xB034": [
+   "SERVER_OnB034"
+  ],
+  "0xB03C": [
+   "SERVER_Onb03c"
+  ],
+  "0xB03E": [
+   "SERVER_OnB03E"
+  ],
+  "0xB03F": [
+   "SERVER_OnB03F"
+  ],
+  "0xB045": [
+   "SERVER_ACTION_SELECT_RESPONSE"
+  ],
+  "0xB046": [
+   "SERVER_OnB046"
+  ],
+  "0xB04B": [
+   "SERVER_OnB04B"
+  ],
+  "0xB04C": [
+   "SERVER_OnB04C"
+  ],
+  "0xB04F": [
+   "SERVER_OnB04F"
+  ],
+  "0xB050": [
+   "SERVER_OnB050"
+  ],
+  "0xB051": [
+   "SERVER_OnB051"
+  ],
+  "0xB059": [
+   "SERVER_TELEPORT_DESIGNATE_RESPONSE"
+  ],
+  "0xB05A": [
+   "SERVER_TELEPORT_USE_RESPONSE"
+  ],
+  "0xB05B": [
+   "SERVER_OnB05B"
+  ],
+  "0xB05E": [
+   "SERVER_OnB05E"
+  ],
+  "0xB060": [
+   "SERVER_PARTY_CREATE_RESPONSE"
+  ],
+  "0xB062": [
+   "SERVER_PARTY_INVITE_RESPONSE"
+  ],
+  "0xB067": [
+   "SERVER_PARTY_JOIN_RESPONSE"
+  ],
+  "0xB069": [
+   "SERVER_PARTY_MATCHING_FORM_RESPONSE"
+  ],
+  "0xB06A": [
+   "SERVER_PARTY_MATCHING_CHANGE_RESPONSE"
+  ],
+  "0xB06B": [
+   "SERVER_PARTY_MATCHING_DELETE_RESPONSE"
+  ],
+  "0xB06C": [
+   "SERVER_PARTY_MATCHING_LIST_RESPONSE"
+  ],
+  "0xB06D": [
+   "SERVER_PARTY_MATCHING_JOIN_RESPONSE"
+  ],
+  "0xB070": [
+   "SERVER_OnB070"
+  ],
+  "0xB071": [
+   "SERVER_OnB071"
+  ],
+  "0xB072": [
+   "SERVER_OnB072"
+  ],
+  "0xB074": [
+   "SERVER_OnB074"
+  ],
+  "0xB081": [
+   "SERVER_OnB081"
+  ],
+  "0xB082": [
+   "SERVER_OnB082"
+  ],
+  "0xB083": [
+   "SERVER_OnB083"
+  ],
+  "0xB084": [
+   "SERVER_OnB084"
+  ],
+  "0xB0A7": [
+   "SERVER_OnB0A7"
+  ],
+  "0xB0B1": [
+   "SERVER_OnB0B1"
+  ],
+  "0xB0B2": [
+   "SERVER_OnB0B2"
+  ],
+  "0xB0B3": [
+   "SERVER_OnB0B3"
+  ],
+  "0xB0B4": [
+   "SERVER_OnB0B4"
+  ],
+  "0xB0B5": [
+   "SERVER_OnB0B5"
+  ],
+  "0xB0BA": [
+   "SERVER_OnB0BA"
+  ],
+  "0xB0BC": [
+   "SERVER_OnB0BC"
+  ],
+  "0xB0BD": [
+   "SERVER_OnB0BD"
+  ],
+  "0xB0BE": [
+   "SERVER_OnB0BE"
+  ],
+  "0xB0C0": [
+   "SERVER_OnB0C0"
+  ],
+  "0xB0C5": [
+   "SERVER_OnB0C5"
+  ],
+  "0xB0C6": [
+   "SERVER_OnB0C6"
+  ],
+  "0xB0C7": [
+   "SERVER_OnB0C7"
+  ],
+  "0xB0CB": [
+   "SERVER_COS_UPDATE_RIDESTATE_RESPONSE"
+  ],
+  "0xB0D8": [
+   "SERVER_OnB0D8"
+  ],
+  "0xB0D9": [
+   "SERVER_OnB0D9"
+  ],
+  "0xB0E1": [
+   "SERVER_OnB0E1"
+  ],
+  "0xB0E2": [
+   "SERVER_OnB0E2"
+  ],
+  "0xB0E3": [
+   "SERVER_OnB0E3"
+  ],
+  "0xB0E4": [
+   "SERVER_OnB0E4"
+  ],
+  "0xB0E5": [
+   "SERVER_OnB0E5"
+  ],
+  "0xB0E6": [
+   "SERVER_OnB0E6"
+  ],
+  "0xB0EA": [
+   "SERVER_OnB0EA"
+  ],
+  "0xB0ED": [
+   "SERVER_OnB0ED"
+  ],
+  "0xB0F0": [
+   "SERVER_OnB0F0"
+  ],
+  "0xB0F1": [
+   "SERVER_OnB0F1"
+  ],
+  "0xB0F2": [
+   "SERVER_OnB0F2"
+  ],
+  "0xB0F3": [
+   "SERVER_OnB0F3"
+  ],
+  "0xB0F4": [
+   "SERVER_OnB0F4"
+  ],
+  "0xB0F6": [
+   "SERVER_OnB0F6"
+  ],
+  "0xB0F8": [
+   "SERVER_OnB0F8"
+  ],
+  "0xB0F9": [
+   "SERVER_OnB0F9"
+  ],
+  "0xB0FA": [
+   "SERVER_OnB0FA"
+  ],
+  "0xB0FB": [
+   "SERVER_OnB0FB"
+  ],
+  "0xB0FC": [
+   "SERVER_OnB0FC"
+  ],
+  "0xB0FD": [
+   "SERVER_OnB0FD"
+  ],
+  "0xB103": [
+   "SERVER_OnB103"
+  ],
+  "0xB104": [
+   "SERVER_OnB104"
+  ],
+  "0xB105": [
+   "SERVER_OnB105"
+  ],
+  "0xB106": [
+   "SERVER_OnB106"
+  ],
+  "0xB107": [
+   "SERVER_OnB107"
+  ],
+  "0xB110": [
+   "SERVER_OnB110"
+  ],
+  "0xB112": [
+   "SERVER_OnB112"
+  ],
+  "0xB113": [
+   "SERVER_OnB113"
+  ],
+  "0xB114": [
+   "SERVER_OnB114"
+  ],
+  "0xB116": [
+   "SERVER_OnB116"
+  ],
+  "0xB117": [
+   "SERVER_OnB117"
+  ],
+  "0xB150": [
+   "SERVER_OnB150"
+  ],
+  "0xB151": [
+   "SERVER_OnB151"
+  ],
+  "0xB155": [
+   "SERVER_OnB155"
+  ],
+  "0xB157": [
+   "SERVER_ALCHEMY_DISMANTLE_RESPONSE"
+  ],
+  "0xB16A": [
+   "SERVER_OnB16A"
+  ],
+  "0xB309": [
+   "SERVER_OnB309"
+  ],
+  "0xB30A": [
+   "SERVER_OnB30A"
+  ],
+  "0xB30B": [
+   "SERVER_OnB30B"
+  ],
+  "0xB420": [
+   "SERVER_OnB420"
+  ],
+  "0xB501": [
+   "SERVER_OnB501"
+  ],
+  "0xB515": [
+   "SERVER_OnB515"
+  ]
+ },
+ "catalog_only": [
+  "0x0002",
+  "0x0100",
+  "0x0C05",
+  "0x0C06",
+  "0x0C07",
+  "0x0C0A",
+  "0x0C10",
+  "0x0C11",
+  "0x0C12",
+  "0x0C13",
+  "0x0C14",
+  "0x0C15",
+  "0x0C16",
+  "0x0C17",
+  "0x0C18",
+  "0x0C19",
+  "0x0C1A",
+  "0x0C1B",
+  "0x0C1C",
+  "0x0FF1",
+  "0x0FF2",
+  "0x0FF3",
+  "0x1000",
+  "0x1002",
+  "0x1003",
+  "0x1004",
+  "0x1005",
+  "0x1006",
+  "0x13F2",
+  "0x2005",
+  "0x2007",
+  "0x200E",
+  "0x200F",
+  "0x2012",
+  "0x2013",
+  "0x2206",
+  "0x2209",
+  "0x220A",
+  "0x220E",
+  "0x220F",
+  "0x231F",
+  "0x2320",
+  "0x2327",
+  "0x2F01",
+  "0x2F02",
+  "0x2F03",
+  "0x3122",
+  "0x3306",
+  "0x3414",
+  "0x3415",
+  "0x3417",
+  "0x34BB",
+  "0x34D2",
+  "0x34F2",
+  "0x34FE",
+  "0x3510",
+  "0x3542",
+  "0x380E",
+  "0x3833",
+  "0x385F",
+  "0x386F",
+  "0x3C01",
+  "0x3C06",
+  "0x3C15",
+  "0x3C80",
+  "0x3CC3",
+  "0x3CE8",
+  "0x3D02",
+  "0x4000",
+  "0x4001",
+  "0x4002",
+  "0x4004",
+  "0x4007",
+  "0x4008",
+  "0x4009",
+  "0x400A",
+  "0x400B",
+  "0x400C",
+  "0x4010",
+  "0x4014",
+  "0x4019",
+  "0x401A",
+  "0x401B",
+  "0x4020",
+  "0x5409",
+  "0x5426",
+  "0x6009",
+  "0x6011",
+  "0x6100",
+  "0x6101",
+  "0x6102",
+  "0x6103",
+  "0x6105",
+  "0x6111",
+  "0x6112",
+  "0x6200",
+  "0x6201",
+  "0x6202",
+  "0x6203",
+  "0x6204",
+  "0x6205",
+  "0x6207",
+  "0x6208",
+  "0x620B",
+  "0x620C",
+  "0x620D",
+  "0x620E",
+  "0x620F",
+  "0x6210",
+  "0x6301",
+  "0x6302",
+  "0x6304",
+  "0x6305",
+  "0x6306",
+  "0x6307",
+  "0x6308",
+  "0x6310",
+  "0x6312",
+  "0x6315",
+  "0x6318",
+  "0x6319",
+  "0x631A",
+  "0x631C",
+  "0x6321",
+  "0x6900",
+  "0x6902",
+  "0x6903",
+  "0x6904",
+  "0x6905",
+  "0x7002",
+  "0x7003",
+  "0x7004",
+  "0x7008",
+  "0x7009",
+  "0x7011",
+  "0x7012",
+  "0x70ED",
+  "0x7200",
+  "0x7201",
+  "0x7205",
+  "0x7206",
+  "0x7207",
+  "0x7208",
+  "0x7209",
+  "0x7300",
+  "0x7301",
+  "0x7305",
+  "0x7307",
+  "0x7400",
+  "0x7401",
+  "0x7403",
+  "0x7405",
+  "0x7407",
+  "0x7408",
+  "0x7411",
+  "0x7412",
+  "0x7413",
+  "0x7416",
+  "0x7418",
+  "0x7419",
+  "0x741A",
+  "0x741B",
+  "0x7461",
+  "0x7462",
+  "0x7463",
+  "0x74B7",
+  "0x74D1",
+  "0x7802",
+  "0x7803",
+  "0x7804",
+  "0x78F7",
+  "0x78FE",
+  "0x791F",
+  "0x7C00",
+  "0x7C85",
+  "0x7D1B",
+  "0x7FFF",
+  "0x8000",
+  "0x8001",
+  "0x8002",
+  "0x8004",
+  "0x8005",
+  "0x8007",
+  "0x8008",
+  "0x8009",
+  "0x800A",
+  "0x800C",
+  "0x800E",
+  "0x8010",
+  "0x8014",
+  "0x8018",
+  "0x8019",
+  "0x801A",
+  "0x801B",
+  "0x801F",
+  "0x8020",
+  "0x8022",
+  "0x8023",
+  "0x8074",
+  "0x8075",
+  "0x8076",
+  "0x8077",
+  "0x807A",
+  "0xA009",
+  "0xA100",
+  "0xA106",
+  "0xA111",
+  "0xA112",
+  "0xA200",
+  "0xA201",
+  "0xA202",
+  "0xA203",
+  "0xA204",
+  "0xA205",
+  "0xA207",
+  "0xA208",
+  "0xA20C",
+  "0xA20D",
+  "0xA20E",
+  "0xA20F",
+  "0xA210",
+  "0xA301",
+  "0xA302",
+  "0xA304",
+  "0xA305",
+  "0xA306",
+  "0xA307",
+  "0xA309",
+  "0xA310",
+  "0xA312",
+  "0xA318",
+  "0xA31C",
+  "0xA321",
+  "0xA900",
+  "0xA902",
+  "0xA904",
+  "0xA905",
+  "0xB002",
+  "0xB003",
+  "0xB004",
+  "0xB008",
+  "0xB009",
+  "0xB011",
+  "0xB012",
+  "0xB200",
+  "0xB201",
+  "0xB205",
+  "0xB206",
+  "0xB207",
+  "0xB208",
+  "0xB209",
+  "0xB250",
+  "0xB251",
+  "0xB300",
+  "0xB301",
+  "0xB303",
+  "0xB305",
+  "0xB307",
+  "0xB400",
+  "0xB401",
+  "0xB403",
+  "0xB406",
+  "0xB407",
+  "0xB408",
+  "0xB411",
+  "0xB412",
+  "0xB413",
+  "0xB416",
+  "0xB418",
+  "0xB419",
+  "0xB41A",
+  "0xB41B",
+  "0xB41D",
+  "0xB483",
+  "0xB4B0",
+  "0xB4D0",
+  "0xB808",
+  "0xB866",
+  "0xB8F7",
+  "0xB91F",
+  "0xBB06",
+  "0xBC10",
+  "0xBC14",
+  "0xBC80"
+ ]
+}

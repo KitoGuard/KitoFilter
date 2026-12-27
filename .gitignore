@@ -1,0 +1,19 @@
+# Live git clones (full histories live here + at upstreams; snapshots under vendored/)
+/ducksoup/
+/plugins/
+/vSRO-ServerAddon/
+/sro_devkit/
+/platform/
+/research/
+
+# Stray empty dir — intentionally not populated
+/documentation/
+
+# Scratch
+/build/
+.upload-staging/
+
+# Editor/OS noise
+*.swp
+.DS_Store
+Thumbs.db

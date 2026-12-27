@@ -1,0 +1,29 @@
+# IMPLEMENTATION_TRACKER.md
+> AGENT.md §23.8 — honest statuses only. Updated: 2026-12-27 (UTC)
+
+| Milestone / artifact | Status | Evidence |
+|---|---|---|
+| Workspace bootstrap: 4 repos cloned + provenance | DONE | `REPOSITORY_AUDIT.md` §2 (commits, tags, branches, clean trees) |
+| AGENT.md read (4,728 lines) + persisted to workspace root | DONE | `workspace/AGENT.md` |
+| .NET 10.0.405 SDK installed | DONE | `/home/user/.dotnet` |
+| Baseline builds: DuckSoup.sln, plugins.sln | DONE (0 errors; 717/40 warnings) | build logs quoted in `REPOSITORY_AUDIT.md` §3/§4 |
+| OpenVSRO native-intelligence archive downloaded + registered | DONE | `research/OpenVSRO-native-intelligence/` + `COMMERCIAL_FILTER_RESEARCH_SOURCES.md` §3.1 |
+| Opcode cross-check (DuckSoup 423 vs catalog 461 → 177 matched) | DONE | `audit/tools/opcode_crosscheck.py`, `audit/opcode_crosscheck_2026-12-27.json`, `CLIENT_SERVER_PACKET_FLOW.md` §2 |
+| Research sources register | DONE (v1) | `Documentation/Research/COMMERCIAL_FILTER_RESEARCH_SOURCES.md` |
+| Gap analysis v1 | DONE (draft) | `Documentation/Research/FEATURE_COVERAGE_GAP_ANALYSIS.md` |
+| Repository audit v1 | DONE (v1) | `Documentation/Engineering/REPOSITORY_AUDIT.md` |
+| DB audit v1 | DONE (draft) | `Documentation/Database/DATABASE_AUDIT.md` |
+| Packet-flow audit v1 | DONE (draft) | `Documentation/Architecture/CLIENT_SERVER_PACKET_FLOW.md` |
+| Vendor source re-check (§15.15) | PENDING | `COMMERCIAL_FILTER_RESEARCH_SOURCES.md` §3.2 |
+| Platform.Contracts wired into DuckSoup plugin lifecycle (FeatureModuleBase/IPlugin, FeatureRegistry, SettingResolver, ActionRequestTracker, PlatformModuleCommand; NoticeModule AUTO-011/EVT-017; local feed kills B-4 for product modules; 54/54 tests) | DONE (live core load gated B-2) | `platform/src/Platform.DuckSoup/`, `platform/src/Modules/NoticeModule/`, `platform/feed/`, `platform/README.md` |
+| Feature Catalog §6 (196 features / 13 domains, per-row evidence+sides+activation+tests; §15.12 checklist fully split) | DONE | `Documentation/Features/FEATURE_CATALOG.md` |
+| Dependency Matrices §7 (main 23-dimension coverage + all 8 companion matrices, E/P/N/—/?/B with citations) | DONE | `Documentation/Architecture/FEATURE_SIDE_DEPENDENCY_MATRIX.md` |
+| SRO_DevKit §21 deepening pass (patch table line-verified incl. 0x0084c9bf fix; message-map internals; hook mechanics; branch/history survey + risk signals; client opcode composition cross-checked vs DuckSoup) | DONE | `docs/audit/SRO_DEVKIT_FULL_REPOSITORY_AUDIT.md` §10, `SRO_DEVKIT_SOURCE_CODE_MAP.md` §2.1/§7, `CLIENT_SERVER_PACKET_FLOW.md` §2.4 |
+| SRO_DevKit deep §21 audit (7 deliverables) | DONE (source-level; build/runtime BLOCKED B-1) | `docs/audit/SRO_DEVKIT_{FULL_REPOSITORY_AUDIT,SOURCE_CODE_MAP,CLIENT_RESOURCES_INVENTORY,NATIVE_UI_WORKFLOW,BUILD_AND_TOOLCHAIN}.md`, `docs/architecture/{DEVKIT_INTEGRATION_STRATEGY,FEATURE_TO_CLIENT_RESOURCE_MATRIX}.md` |
+| Feature Catalog (§6) + 8 matrices (§7) | PENDING (gated on vendor re-check + audits) | — |
+| Product Filter DB schema + migration framework (§13.3) | DONE → see rows below | `DATABASE_AUDIT.md` §6 |
+| Vendor source re-check (§15.15, primary 3) | DONE (partial: MaxiGuard/VSROPlus/vSroMax verified live 2026-12-27; X9/SROFort/Umbrella/wFilter/Venom7x/bundle/SROProt still PENDING) | `COMMERCIAL_FILTER_RESEARCH_SOURCES.md` §3.2 |
+| Platform integration tree + shared contracts (contracts-v1) | DONE (built, committed 974fd41) | `platform/`, `Platform.Contracts` |
+| Filter DB migration framework + 0001 schema | IMPLEMENTED (25/25 tests pass; DB execution BLOCKED on B-2) | `platform/`, `Documentation/Database/DATABASE_MIGRATIONS.md` |
+| DevKit/ServerAddon builds | BLOCKED (B-1: no MSVC/Wine/VS2005) | `REPOSITORY_AUDIT.md` §7 |
+| Live DB / client / server runtime verification | BLOCKED (B-2, B-3) | `REPOSITORY_AUDIT.md` §7 |
