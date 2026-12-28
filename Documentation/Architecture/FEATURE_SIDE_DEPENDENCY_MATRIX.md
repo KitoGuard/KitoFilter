@@ -2,7 +2,7 @@
 
 > Baseline 2026-12-27. Companion to `Documentation/Features/FEATURE_CATALOG.md` (196 features). Cell legend (§7): `E` verified existing, `P` partial, `N` new work, `—` not required (reason in Notes), `?` unknown, `B` blocked. Every `E`/`P` carries a citation. Section numbers here are the 8 §7 matrices + the main coverage matrix.
 
-## 1. Main Feature Dependency Matrix — infrastructure coverage (23 dimensions)
+## 1. Main Feature Dependency Matrix — infrastructure coverage (24 dimensions; all §7 requirements)
 
 | # | Dimension | State | Evidence for E/P | Depends on | Consumer catalog IDs (representative) |
 |---|---|---|---|---|---|
@@ -21,7 +21,7 @@
 | 13 | Media.pk2 | N | Merge tooling not yet selected/built; example layout verified in `CLIENT_RESOURCES_INVENTORY.md` | 12,14,15 | CLIENT-*, PLAYER-* |
 | 14 | TextData | P | Example rows verified (`textuisystem.txt` UIIT_ format); product keys N | — | PLAYER-*, CLIENT-* |
 | 15 | DDJ | P | Stock DDJ reuse verified in examples (`sys_button.ddj`, `int_window_`, `com_bg_tile_b.ddj`); new-art generation tooling N | — | CLIENT-001, PLAYER-* |
-| 16 | Customer Management Panel | N | Not started; boundaries per AGENT.md §3.3/`CUSTOMER_AND_CENTRAL_PANEL_BOUNDARIES.md` (§15 artifact, to be authored) | 8,18 | ADMIN-*, SEC-* |
+| 16 | Customer Management Panel | N | No frontend; boundaries are already recorded in `CUSTOMER_AND_CENTRAL_PANEL_BOUNDARIES.md` | 8,18 | ADMIN-*, SEC-* |
 | 17 | Central Admin Panel | N | Not started; boundaries per AGENT.md §3.4 | 8,18 | ADMIN-016 |
 | 18 | API/control contracts | P | `Platform.Contracts` contracts-v1 E (FeatureId regex, SettingDescriptor/Snapshot, ActionContract, ActivationMode — `platform/src/Platform.Contracts/Contracts.cs`, 25/25 tests) | — | all |
 | 19 | SignalR/realtime transport | ? | Decision pending; Watson (HTTP) dep exists in DuckSoup; SignalR not yet referenced in any repo → justified separately when selected | 1,16,17 | ADMIN-005/012/014, SEC-020, NET-009 |
@@ -29,7 +29,7 @@
 | 21 | Analytics/logging | P | `filter.AuditRecord`+2 indexes E (migration 0001); log pipeline N | 8 | DATA-004/005/006, ADMIN-010 |
 | 22 | Permissions/audit | P | `ActionRequest` status machine 0–6 + idempotency E (migration 0001); RBAC model N | 8 | ADMIN-007/009/010, SEC-016 |
 | 23 | Installer/updater | N | Not started; §15 artifacts `RELEASE_CHECKLIST.md`/`INSTALLER_UPDATER_ROLLBACK.md` are skeleton only | 1,3,16 | DIAG-006/007, NET-002/007 |
-| 24 | Tests | P | platform 25/25 E; DuckSoup/plugins baseline builds E; feature-level tests N; VC80 STL tests exist upstream (not runnable here) | all | all |
+| 24 | Tests | P | platform 74/74 baseline; DuckSoup/plugins baseline builds E; feature-level tests N; VC80 STL tests exist upstream (not runnable here) | all | all |
 
 ## 2. Matrix 1 — Feature dependency graph (layered; arrows = "required by")
 
@@ -57,9 +57,9 @@ Hard dependencies called out in catalog rows: every `MP`/`CA`-marked row depends
 | Infrastructure | State | Evidence | Consumed by |
 |---|---|---|---|
 | FeatureId validation + domains (contracts-v1) | E | `platform/src/Platform.Contracts/Contracts.cs` regex `^(SEC\|NET\|...) - \d{3,}$`; 13 prefixes = §15.13 | catalog, panels, all features |
-| Setting pipeline (Saved/Effective/PendingActivation/LastApplyResult) | E (designed) | migration 0001 `filter.SettingValue`; `SettingSnapshot.IsEffective` contract; AGENT.md §10 | ADMIN-001/002/015, RULE-007 |
-| ActionRequest lifecycle (Pending→Authorized→Executing→Succeeded/Failed/Rejected/DeadLettered) | E (designed) | migration 0001 status CHECK 0–6 + UNIQUE IdempotencyKey | ITEM-001/002, ADMIN-007/008, AUTO-004, DIAG-008 |
-| Audit pipeline | E (designed) | `filter.AuditRecord` + 2 indexes | SEC-020, ADMIN-010, DATA-006, EVT-018 |
+| Setting pipeline (Saved/Effective/PendingActivation/LastApplyResult) | P (SQL source; live DB B-2) | migration 0001 `filter.SettingValue`; `SettingSnapshot.IsEffective` contract; AGENT.md §10 | ADMIN-001/002/015, RULE-007 |
+| ActionRequest lifecycle (Pending→Authorized→Executing→Succeeded/Failed/Rejected/DeadLettered) | P (SQL source; live DB B-2) | migration 0001 status CHECK 0–6 + UNIQUE IdempotencyKey | ITEM-001/002, ADMIN-007/008, AUTO-004, DIAG-008 |
+| Audit pipeline | P (SQL source; live DB B-2) | `filter.AuditRecord` + 2 indexes | SEC-020, ADMIN-010, DATA-006, EVT-018 |
 | Migration framework (fail-closed journal, SHA-256 checksums, rollback) | E | `platform/src/Platform.Database/{MigrationFramework,SqlServerMigrationExecutor}.cs`; 25/25 tests; B-2 for live run | 0001+, all DB work |
 | Opcode registry + collision check | P | cross-check tool `audit/tools/opcode_crosscheck.py` + JSON; §2.4 composition rule | NET-013, PLAYER-002/012, CLIENT-002 |
 | Region/scope resolver | N | VSRO188 world/region entities (read-side E) as source data | RULE-005/019, EVT-014, SEC-008 |
@@ -67,12 +67,12 @@ Hard dependencies called out in catalog rows: every `MP`/`CA`-marked row depends
 | Scheduler | P | Quartz dep E; store N | EVT-001, AUTO-001/007/010 |
 | Hook registry | N | verified hook targets where applicable (DevKit `Util.cpp`; ServerAddon actions) | AUTO-003, ITEM-020 |
 | Policy/ban store | N | F tables planned | SEC-006/015 |
-| Customer/license store | E (designed) | `filter.Customer`, `filter.LicenseRef` (SHA-256 hash only) | ADMIN-016, SEC-017 |
+| Customer/license store | P (SQL source; live DB B-2) | `filter.Customer`, `filter.LicenseRef` (SHA-256 hash only) | ADMIN-016, SEC-017 |
 | Realtime transport | ? | decision pending (NET-009) | ADMIN-005/012/014, SEC-020 |
 | RBAC | N | JWT dep E in DuckSoup | ADMIN-009, SEC-016 |
 | Config versioning/rollback | N | over SettingDefinition/Value | ADMIN-003 |
 | Installer/updater | N | §15 Release skeletons | DIAG-006/007 |
-| Test harness | P | xUnit 25/25 E; VSRO fixtures N | all |
+| Test harness | P | xUnit 74/74 baseline; VSRO fixtures N | all |
 
 ## 4. Matrix 3 — Build/runtime dependency matrix
 
@@ -80,7 +80,7 @@ Hard dependencies called out in catalog rows: every `MP`/`CA`-marked row depends
 |---|---|---|---|---|---|
 | DuckSoup core (`DuckSoup.sln`) | dotnet 10.0.405 | NetCoreServer/Quartz/Watson/JWT/McMaster | E build 0 err/717 warn | service exe | FR (filter restart) |
 | Plugins (`plugins.sln`) | dotnet 10.0.405 | NuGet DuckSoup.API 2.4.0-RELEASE | E build 0 err/40 warn; **B-4 drift vs core 2.2.0** | plugin DLLs | FR |
-| platform (`platform.slnx` — **not `.sln`**) | dotnet 10.0.405 | none external | E build 0/0; **25/25 tests** | contracts+DB libs | DM |
+| platform (`platform.slnx` — **not `.sln`**) | dotnet 10.0.405 | audited DuckSoup 2.2.0 local feed + SqlClient/xUnit | E baseline tests; **74/74 baseline tests (25 contracts/DB + 49 lifecycle/runtime)** | contracts+DB libs | DM |
 | DevKit_DLL | VS2005 VC80 x86 /MT (Wine CI) | dxsdk9b-minimal v1 (SHA256-pinned), imgui v1.67 | **B blocked** (B-1) | injectable DLL | UPD |
 | ServerAddon GS/SM/ClientPatch | MSVC Win32 vcxproj | — | **B blocked** (B-1) | GS/SM addons | GR/SM |
 | CMP / CAP | — (new) | contracts-v1 | N | web apps | INF |
@@ -130,12 +130,12 @@ Hard dependencies called out in catalog rows: every `MP`/`CA`-marked row depends
 
 | Object | DB | State | Evidence | Consumers |
 |---|---|---|---|---|
-| `platform.__SchemaMigration` journal | F | E (designed) | migration 0001 + runner tests | all F work |
-| `filter.FeatureDefinition/FeatureRuntimeState` | F | E (designed) | 0001 | ADMIN-001/002 |
-| `filter.SettingDefinition/SettingValue` | F | E (designed) | 0001 | ADMIN-003/015, RULE-007 |
-| `filter.AuditRecord` (+2 idx) | F | E (designed) | 0001 | DATA-006, ADMIN-010 |
-| `filter.ActionRequest` | F | E (designed) | 0001 | ITEM-001/002, AUTO-004 |
-| `filter.PluginMetadata/Customer/LicenseRef` | F | E (designed) | 0001 | ADMIN-016 |
+| `platform.__SchemaMigration` journal | F | P (SQL source; live DB B-2) | migration 0001 + runner tests | all F work |
+| `filter.FeatureDefinition/FeatureRuntimeState` | F | P (SQL source; live DB B-2) | 0001 | ADMIN-001/002 |
+| `filter.SettingDefinition/SettingValue` | F | P (SQL source; live DB B-2) | 0001 | ADMIN-003/015, RULE-007 |
+| `filter.AuditRecord` (+2 idx) | F | P (SQL source; live DB B-2) | 0001 | DATA-006, ADMIN-010 |
+| `filter.ActionRequest` | F | P (SQL source; live DB B-2) | 0001 | ITEM-001/002, AUTO-004 |
+| `filter.PluginMetadata/Customer/LicenseRef` | F | P (SQL source; live DB B-2) | 0001 | ADMIN-016 |
 | Ban/policy/schedule/cooldown/achievement stores | F | N | planned migrations (additive, rollback-paired) | SEC-015, EVT-001, RULE-007, PLAYER-006 |
 | VSRO188 read-side entities (270) | G | E | DuckContext (`DATABASE_AUDIT.md` §2) | RULE/JOB/SOC/ADMIN read paths |
 | `_ExeGameServer` action queue | G | E | ServerAddon (actions 1/2/3 verified) | ITEM-001/002, ADMIN-007 |
@@ -176,6 +176,14 @@ Hard dependencies called out in catalog rows: every `MP`/`CA`-marked row depends
 ## 10. Consistency checks and gate statement
 
 1. Every catalog row's required sides trace to a matrix row above; every matrix row cites evidence for E/P; `—` cells carry reasons (vendor SQL objects; pure-filter rows without client surface).
-2. Blocked items are confined to: B-1 (client/GS builds), B-2 (live DB execution), B-3 (binaries), B-4 (NuGet drift), B-6 (DBAD redistribution review). No matrix cell is claimed working without evidence.
+2. Active blocker register (see current repository audit): B-5 reference licensing/absent archive and B-7 vulnerable dependency also apply. Other blockers include: B-1 (client/GS builds), B-2 (live DB execution), B-3 (binaries), B-4 (NuGet drift), B-6 (DBAD redistribution review). No matrix cell is claimed working without evidence.
 3. The 8 §7 matrices are all present: dependency graph (§2), shared infrastructure (§3), build/runtime (§4), DevKit capability (§5), packet/message-flow (§6), database object (§7), client UI/resource (§8), panel screen-to-feature (§9).
 4. **Stop-gate status**: repository audits ✓; DB/packet/client/assets audits ✓; Feature Catalog ✓ (196 rows); matrices ✓; feasibility review = encoded in per-row gates; migration/rollback plan ✓ (`DATABASE_MIGRATIONS.md`); build/test plan ✓ (`BUILD_AND_TOOLCHAIN.md` §5, tracker). Feature coding may proceed on rows whose sides are unblocked (filter/plugins/platform/contracts); client/GS-live rows remain gated on B-1/B-2/B-3.
+
+## 11. Execution refresh and prerequisite ordering (2026-12-28)
+
+Fresh baselines: 74/74 platform tests, DuckSoup 0 errors/717 warnings, legacy plugins 0 errors/40 warnings; logs/TRX under `reports/evidence/`. Source mappings/DDL are P, not live verified DB objects. Historical deep DevKit audit and the audit/catalog/matrix stop gate remain satisfied.
+
+**Immediate dependency chain:** migration atomicity/read-only planning + settings saved/effective acknowledgment + concurrent action tracking → ADMIN-009 authenticated memberships/RBAC/tenant contracts + audit/health → additive product Filter DB security/licensing migrations → real DuckSoup control adapter → isolated CMP/CAP operations/UI. ADMIN-016 issuance remains CAP-only. Player mutation remains GS-authoritative and blocked, not silently substituted with SQL or browser success.
+
+Native step (§13.5/6) cannot be built/loaded without B-1/B-3; original queue cannot safely promise exactly-once game mutations. Continue independent control-plane work after documenting those gates. No new client opcode/address is assigned until collision and pinned-binary checks pass.

@@ -1,0 +1,128 @@
+{
+  "retrievedAtUtc": "2026-12-28",
+  "purpose": "Research only; no source/asset downloads, incorporation, runtime dependencies, or new feature IDs.",
+  "primarySources": [
+    {
+      "vendor": "X9 Filter Guard",
+      "url": "https://www.x9filter.online/2026/06/vsro-control-panel-x9filter.html",
+      "directFetch": "success",
+      "evidenceMethod": "full fetched text",
+      "confidence": "VENDOR_DOCUMENTED",
+      "sourceDate": null,
+      "dateNote": "URL path contains 2026/06; exact article publication/update not exposed.",
+      "supportedVersion": "vSRO (trial author); exact revision not exposed",
+      "secondaryUrl": "https://forum.ragezone.com/threads/release-x9filter-guard-trial-version-1-0-20-player.1267324/",
+      "secondarySearchId": 1,
+      "secondaryDate": "2026-06-22",
+      "unresolved": [
+        "exact revision",
+        "premium tier matrix",
+        "current changelog",
+        "per-setting activation proof"
+      ]
+    },
+    {
+      "vendor": "SROFort",
+      "url": "https://srofort.com/",
+      "directFetch": "success",
+      "evidenceMethod": "full fetched text",
+      "confidence": "SECURITY_SERVICE",
+      "sourceDate": null,
+      "supportedVersion": null,
+      "unresolved": [
+        "exact revision",
+        "tier matrix",
+        "publication/update date",
+        "current support status"
+      ],
+      "dependencyAllowed": false
+    },
+    {
+      "vendor": "Umbrella Guard",
+      "url": "https://www.elitepvpers.com/forum/silkroad-online-trading/5378454-umbrella-guard-vsro-188-advanced-filter-lifetime-license-30-auto-events.html",
+      "directFetch": "HTTP 403",
+      "evidenceMethod": "forum index search extract only",
+      "secondaryUrl": "https://www.elitepvpers.com/forum/silkroad-online-trading/index2.html",
+      "secondarySearchId": 1,
+      "confidence": "COMMUNITY_LISTING",
+      "status": "PARTIAL; BLOCKED_RECHECK primary listing",
+      "sourceDate": "2026-09-20 (index metadata)",
+      "supportedVersion": "vSRO 188 in indexed title only",
+      "unresolved": [
+        "primary listing",
+        "30-event enumeration",
+        "current release",
+        "shipped versus planned"
+      ]
+    },
+    {
+      "vendor": "wFilter v3",
+      "url": "https://www.elitepvpers.com/forum/silkroad-online-trading/5245250-wfilter-v3-full-source-code-vsro-188-version.html",
+      "directFetch": "HTTP 403",
+      "evidenceMethod": "original-thread search extract",
+      "searchId": 1,
+      "confidence": "HISTORICAL / COMMUNITY_LISTING",
+      "sourceDate": "2024-08-10 (indexed first post)",
+      "dateNote": "Baseline called October 2024; first-post 08/10/2024 and reply 09/16/2024 establish month/day. AGENT.md preserved.",
+      "supportedVersion": "vSRO 188 seller claim",
+      "unresolved": [
+        "direct access",
+        "current support",
+        "source rights"
+      ]
+    },
+    {
+      "vendor": "Venom7x",
+      "url": "https://www.elitepvpers.com/forum/silkroad-online-trading/4928566-vsro-gui-filter-gs-addon-selling.html",
+      "directFetch": "HTTP 403",
+      "evidenceMethod": "original-thread search extract",
+      "searchId": 1,
+      "confidence": "HISTORICAL / COMMUNITY_LISTING",
+      "sourceDate": "2021-07-15 (indexed first post)",
+      "supportedVersion": null,
+      "incompleteClaims": [
+        "Unique Rank procedures not written",
+        "live unique list errors; refresh/DB workaround"
+      ],
+      "unresolved": [
+        "direct access",
+        "exact revision",
+        "current support",
+        "license"
+      ]
+    },
+    {
+      "vendor": "2025 vSRO source bundle",
+      "url": "https://www.elitepvpers.com/forum/silkroad-online-trading/5312563-vsro-full-sources.html",
+      "directFetch": "HTTP 403",
+      "evidenceMethod": "original-thread search extract",
+      "searchId": 1,
+      "confidence": "COMMUNITY_LISTING",
+      "sourceDate": "2025-08-05 (indexed first post)",
+      "supportedVersion": "vSRO 188 seller claim",
+      "unresolved": [
+        "ownership/resale rights",
+        "license",
+        "composition",
+        "current support"
+      ]
+    },
+    {
+      "vendor": "SROProt",
+      "url": "https://www.elitepvpers.com/forum/silkroad-online-trading/3806202-sroprot-advanced-silkroad-packet-filter.html",
+      "directFetch": "HTTP 403",
+      "evidenceMethod": "indirect historical third-party comparison search extract",
+      "secondaryUrl": "https://www.elitepvpers.com/forum/silkroad-online-trading/4014189-dollar-guard-exploit-protection-advanced-packet-filter.html",
+      "secondarySearchId": 2,
+      "confidence": "HISTORICAL / indirect COMMUNITY_LISTING",
+      "status": "PARTIAL; BLOCKED_RECHECK primary listing",
+      "sourceDate": null,
+      "supportedVersion": "vSRO v188 in indirect quotation only",
+      "unresolved": [
+        "original primary listing",
+        "original publication date",
+        "current support"
+      ]
+    }
+  ]
+}

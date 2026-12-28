@@ -1,7 +1,7 @@
 # REPOSITORY_AUDIT.md
 
 > Required by `AGENT.md` §4.1 (repository and build audit) and §23.2 (workspace baseline).
-> Audit date: **2026-12-27 (UTC)**. Workspace: `/home/user/workspace` (persistent).
+> Historical audit: **2026-12-27 (UTC)**. Current verification: **2026-12-28 (UTC)** at `/home/user/repo`. The current-state addendum below supersedes historical environment/repository claims.
 > Evidence policy: every claim below cites the checkout path, command, or observed output. Nothing marked `EXISTS` is inferred from README text alone.
 
 ---
@@ -13,11 +13,11 @@
 | OS | Debian GNU/Linux 12 (bookworm), kernel 6.1.190+, x86_64 |
 | CPU / RAM / Disk | 2 vCPU / 3.8 GiB RAM / 20 GiB free on `/` |
 | Git | 2.39.5 (`git lfs` **absent**; no LFS pointers present in any checkout — verified via `git check-attr filter` = 0 hits) |
-| Compilers | GCC/G++ 12.2.0; **MSVC absent**; **Clang absent**; CMake/Ninja absent (not yet needed — see §7 blockers) |
+| Compilers | GCC/G++ 12.2.0; **MSVC absent**; **Clang absent**; historically CMake/Ninja absent; current CMake is `/usr/bin/cmake`, Ninja remains absent (see current addendum) |
 | .NET SDK | **10.0.405** installed at `/home/user/.dotnet` via `dot.net/v1/dotnet-install.sh` (needed by DuckSoup/plugins; `net10.0` per csproj files) |
 | Other | Python 3.11.18, Node v22.23.5, OpenJDK 21 (not relevant to the four repos) |
 
-## 2. Repository state (all cloned with full history; no submodules; no LFS)
+## 2. Historical foundation provenance (current export contains tracked snapshots, not independent histories)
 
 | Repo | Remote | Branch @ commit | Files | Size | License (checkout text) |
 |---|---|---|---|---|---|
@@ -51,7 +51,7 @@ Branch/tag fetch: all remotes fetched with `git fetch --all --tags`. Tags: ducks
 - Framework layout: `source/libs/{JMX_Library/{BSLib,GFX/{GFX3DFunction,FM,GFXMainFrame},SROInterfaceLib},ClientNet,ClientLib,NavMesh,SimpleViewer,MathHelpers,TypeId}` + `source/DevKit_DLL` (incl. imgui tool windows + examples `IFflorian0`, `NIFKyuubi09`) + `source/support` + `source/tests`.
 - Toolchain (verified from repo, not assumed): CMake ≥3.19 via `CMakePresets.json` (presets `default`, `no-imgui`); CPM downloads `dxsdk9b-minimal` (DirectX 9 headers/libs) and `imgui v1.67`; **CI (`.gitlab-ci.yml`) builds inside Docker with Wine + Visual Studio 2005** (`xvfb-run wine cmd /c helpers/ninja-build.cmd`); `cmake/DevKit.cmake` enforces static CRT (`/MD`→`/MT`) and reads MSVC env `INCLUDE`. Official getting-started docs target VS2005 explicitly.
 - Code style: `.clang-format` (LLVM-based, checked in), `CONTRIBUTING.md`, `docs/code-style.md` present — must be honored before any DevKit edit (AGENT.md §11.2).
-- `client-resources/` inventory (complete, 8 files): `feature/quickstart/CPSQuickStart.ini`; `feature/old_underbar/Media/interface/underbar/{ub_new_mainbar2.ddj, ub_window_02.ddj}` + `Media/res_ui/nifundermenubar.2dt`; `examples/nifkyuubi09/Media/res_ui/nifkyuubi09.2dt`; `examples/ifflorian0/Media/resinfo/{ifflorian0.txt, ginterface.txt}` + `server_dep/silkroad/textdata/textuisystem.txt`. Detailed §21 audit deliverables (`docs/audit/SRO_DEVKIT_*.md`) remain **pending** their dedicated deep pass.
+- `client-resources/` inventory (complete, 8 files): `feature/quickstart/CPSQuickStart.ini`; `feature/old_underbar/Media/interface/underbar/{ub_new_mainbar2.ddj, ub_window_02.ddj}` + `Media/res_ui/nifundermenubar.2dt`; `examples/nifkyuubi09/Media/res_ui/nifkyuubi09.2dt`; `examples/ifflorian0/Media/resinfo/{ifflorian0.txt, ginterface.txt}` + `server_dep/silkroad/textdata/textuisystem.txt`. The dedicated §21 deep audit was completed historically; seven physical deliverables exist under `docs/audit/` and `docs/architecture/`. Native build/runtime acceptance is still blocked.
 - **Blocker (exact):** no Windows/MSVC/Wine/VS2005 toolchain in this Linux sandbox. Per repo docs the supported build is VS2005 ×86 targeting the original client binary; a MinGW/GCC build would violate the MSVC ABI compatibility requirement (AGENT.md §11.1 — do not fake compatibility). DevKit work continues source-level (class maps, resource workflow, style-compliant code) with build verification deferred to a compatible Windows environment.
 
 ## 6. vSRO-ServerAddon — audit (build BLOCKED in this environment)
@@ -79,8 +79,35 @@ Branch/tag fetch: all remotes fetched with `git fetch --all --tags`. Tags: ducks
 
 ## 9. Next audit steps (tracked)
 
-- [ ] Deep SRO_DevKit §21 audit deliverables (`docs/audit/SRO_DEVKIT_*.md`, `docs/architecture/DEVKIT_INTEGRATION_STRATEGY.md`).
-- [ ] Live-source verification pass of `_ExeGameServer` polling loop (thread, interval, transaction scope, error handling) in `AppManager.cpp` (partially read; to be completed with the §21/§4.2 passes).
+- [x] Deep SRO_DevKit §21 audit deliverables (`docs/audit/SRO_DEVKIT_*.md`, `docs/architecture/DEVKIT_INTEGRATION_STRATEGY.md`).
+- [x] Source verification of `_ExeGameServer` polling loop (`AppManager.cpp:570–1006`), re-read 2026-12-28: 60s initial delay, SELECT of UNKNOWN results, per-row native mutation, separate result UPDATE, 100ms polling; no transactional claim/lease or duplicate-safe mutation. **Live acceptance remains B-2/B-3; do not expose this raw queue to panels.**
 - [ ] NuGet audit + fix for B-7.
 - [x] B-4 package flow decided: product-owned local feed (`platform/feed`, nuget.config) for product modules; legacy plugin pins left as-is (documented drift).
 - [ ] Staging environment for B-1/B-2/B-3 (Windows VM spec + MSSQL + client/server binaries) — request/identify inputs.
+
+## 10. Current checkout and executed evidence — 2026-12-28
+
+- Repository: `/home/user/repo`; branch `arena/aec9fceaf2cf4841b8d6082f540f8f99-A`; starting HEAD and remote main `200b47df0ee31791a1bcb15d41492f9480a03a0e`. Origin `https://github.com/KitoGuard/KitoFilter.git`. No pushes in this execution.
+- Remote AGENT at that commit was downloaded in full and byte-compared to the fully read local file: SHA-256 `22b6e2d19513502535e3a604bd8a23f6392d142541a09eca7ffb2d2d0040174a`, 189,821 bytes, 4,729 physical lines (4,728 newlines). Original unchanged. Evidence: `reports/evidence/2026-12-28-{origin-main,spec-sha256}.txt`.
+- All four foundations are tracked source snapshots imported at `3c016a3`, pinned as in §2, **not separately cloned git histories in this export**. Tracked file counts: DuckSoup 956; plugins 60; SRO_DevKit 628; ServerAddon 65. OpenVSRO archive is absent; historical reference JSON remains evidence only and cannot be re-executed without its input.
+- Current OS Debian 13 (trixie), x86_64 kernel 6.1.190+, 2 CPUs, 3.8 GiB RAM; .NET SDK 10.0.405. `cl`, `msbuild`, `wine`, `clang`, `ninja`, `sqlcmd`, `docker` absent; CMake present. Native MSVC/VC80 compatibility cannot be replaced by Linux GCC.
+
+| Executed command (cwd relative to repo) | Result | Physical evidence |
+|---|---|---|
+| `dotnet test platform.slnx -c Release` (`platform`) | 25 + 49 = **74 passed**, 0 failed, 0 skipped | `reports/evidence/2026-12-28-baseline-tests.log`, `baseline-tests/*.trx` |
+| `dotnet build DuckSoup.sln -c Release` (`ducksoup`) | **0 errors, 717 warnings**, exit 0 | `reports/evidence/2026-12-28-ducksoup-build.log` |
+| `dotnet build plugins.sln -c Release` (`plugins`) | **0 errors, 40 warnings**, exit 0 | `reports/evidence/2026-12-28-plugins-build.log` |
+| `dotnet --info` | SDK 10.0.405 verified | `reports/evidence/2026-12-28-dotnet-info.log` |
+
+Seven secondary vendor references rechecked with exact retrieval limitations (2 full fetches, 3 original-listing search extracts, 2 partial references). Evidence: research source register §3.2.1 and `audit/vendor_recheck_2026-12-28.json`. The 196 catalog IDs remain stable.
+
+### Correctness/security findings before new integration
+
+1. `MigrationRunner`/`SqlServerMigrationExecutor`: each GO batch committed independently and journal writes used separate connections. Contrary to old comments, migration+journal was **not atomic**. `PlanAsync` created the journal despite a no-write claim. Existing unit tests did not cover transaction isolation. Harden before extending SQL.
+2. `0001` rollback omitted `filter.AuditRecord` and removed the journal before the runner's journal deletion; it was not runnable as documented. Keep forward-script checksum immutable; repair rollback and test source coverage before staging.
+3. `SettingResolver`: save implied effective; NoticeModule providers used `EffectiveValue ?? SavedValue`, consuming deferred values. Replace with independent owner-acknowledged effective state and stale-ack protection before panel controls.
+4. `ActionRequestTracker.TryAuthorize` was only an external state transition, **not RBAC/authentication**; keys global/volatile; concurrent execution and configurable retry bound require fixes. Never treat it as a panel authorization boundary.
+5. Existing WebApiPlugin and core JWT are substrate only: no product tenant/membership enforcement. CMP cannot issue licenses; CAP cannot mutate game players. New control contracts require real negative tests.
+6. Both builds and product restore confirm B-7 (`Pkcs 9.0.4`, NU1902/NU1903). Investigate patched dependency overrides without hiding audit warnings; baseline feed hashes must not be overwritten.
+
+The historical §§4–7/15 stop gate is satisfied at source/report level and is preserved. The above findings are correctness prerequisites in §13.2/3, not a reason to repeat completed audits. No native/live DB/client feature is promoted on source evidence.

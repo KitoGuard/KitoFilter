@@ -1,5 +1,5 @@
 # IMPLEMENTATION_TRACKER.md
-> AGENT.md §23.8 — honest statuses only. Updated: 2026-12-27 (UTC)
+> AGENT.md §23.8 — honest statuses only. Updated: 2026-12-28 (UTC); historical milestones retained, current evidence below
 
 | Milestone / artifact | Status | Evidence |
 |---|---|---|
@@ -14,7 +14,7 @@
 | Repository audit v1 | DONE (v1) | `Documentation/Engineering/REPOSITORY_AUDIT.md` |
 | DB audit v1 | DONE (draft) | `Documentation/Database/DATABASE_AUDIT.md` |
 | Packet-flow audit v1 | DONE (draft) | `Documentation/Architecture/CLIENT_SERVER_PACKET_FLOW.md` |
-| Vendor source re-check (§15.15) | PENDING | `COMMERCIAL_FILTER_RESEARCH_SOURCES.md` §3.2 |
+| Vendor source re-check (§15.15) | Historical initial pending row, superseded by current ledger | `COMMERCIAL_FILTER_RESEARCH_SOURCES.md` §3.2 |
 | GitHub export: full project trees uploaded @ 3c016a3 and pushed (2026-12-28, user-directed; platform history still local-only; research/ excluded B-5) | DONE | `ducksoup/ plugins/ vSRO-ServerAddon/ sro_devkit/ platform/` in KitoFilter |
 | GitHub export: root repo main @ 993df1e pushed to subscribe2tnen-cell/KitoFilter.git (2026-12-27; PAT revocation pending user) | DONE | remote `origin/main` verified via ls-remote |
 | §15 documentation completed: 16 missing artifacts written from in-tree evidence; 23/23 present | DONE (upkeep: 7 vendor re-checks + §15.3-I enumeration + web-interface investigation) | `Documentation/{Research,Architecture,Engineering,Testing,Release}/` |
@@ -25,10 +25,24 @@
 | Dependency Matrices §7 (main 23-dimension coverage + all 8 companion matrices, E/P/N/—/?/B with citations) | DONE | `Documentation/Architecture/FEATURE_SIDE_DEPENDENCY_MATRIX.md` |
 | SRO_DevKit §21 deepening pass (patch table line-verified incl. 0x0084c9bf fix; message-map internals; hook mechanics; branch/history survey + risk signals; client opcode composition cross-checked vs DuckSoup) | DONE | `docs/audit/SRO_DEVKIT_FULL_REPOSITORY_AUDIT.md` §10, `SRO_DEVKIT_SOURCE_CODE_MAP.md` §2.1/§7, `CLIENT_SERVER_PACKET_FLOW.md` §2.4 |
 | SRO_DevKit deep §21 audit (7 deliverables) | DONE (source-level; build/runtime BLOCKED B-1) | `docs/audit/SRO_DEVKIT_{FULL_REPOSITORY_AUDIT,SOURCE_CODE_MAP,CLIENT_RESOURCES_INVENTORY,NATIVE_UI_WORKFLOW,BUILD_AND_TOOLCHAIN}.md`, `docs/architecture/{DEVKIT_INTEGRATION_STRATEGY,FEATURE_TO_CLIENT_RESOURCE_MATRIX}.md` |
-| Feature Catalog (§6) + 8 matrices (§7) | PENDING (gated on vendor re-check + audits) | — |
+| Feature Catalog (§6) + 8 matrices (§7) | DONE (historical duplicate pending row corrected) | Physical catalog/matrices; stop gate preserved |
 | Product Filter DB schema + migration framework (§13.3) | DONE → see rows below | `DATABASE_AUDIT.md` §6 |
 | Vendor source re-check (§15.15, primary 3) | DONE (partial: MaxiGuard/VSROPlus/vSroMax verified live 2026-12-27; X9/SROFort/Umbrella/wFilter/Venom7x/bundle/SROProt still PENDING) | `COMMERCIAL_FILTER_RESEARCH_SOURCES.md` §3.2 |
 | Platform integration tree + shared contracts (contracts-v1) | DONE (built, committed 974fd41) | `platform/`, `Platform.Contracts` |
 | Filter DB migration framework + 0001 schema | IMPLEMENTED (25/25 tests pass; DB execution BLOCKED on B-2) | `platform/`, `Documentation/Database/DATABASE_MIGRATIONS.md` |
 | DevKit/ServerAddon builds | BLOCKED (B-1: no MSVC/Wine/VS2005) | `REPOSITORY_AUDIT.md` §7 |
 | Live DB / client / server runtime verification | BLOCKED (B-2, B-3) | `REPOSITORY_AUDIT.md` §7 |
+
+## Current execution — 2026-12-28
+
+| Milestone | Status / honest scope | Evidence |
+|---|---|---|
+| Git/spec/four foundations verified | VERIFIED starting HEAD `200b47d`, Arena branch, snapshot foundations | `REPOSITORY_AUDIT.md` §10 + evidence files |
+| Current baseline rerun | TESTED 74/74; core/plugins BUILT 0 errors, 717/40 warnings | `reports/evidence/2026-12-28-*.log`, baseline TRX |
+| Secondary vendor recheck | RESEARCH refreshed: 2 full, 3 indexed original extracts, 2 partial | research §3.2.1 + JSON ledger; no proprietary downloads |
+| Audit/catalog/matrix upkeep | source/report gate preserved; stale rows corrected | required `Documentation/` reports |
+| Migration atomicity/read-only plan/rollback + settings truth + action concurrency | IN_PROGRESS, not implemented at start | discovered seams in audit §10 |
+| ADMIN-009 RBAC/tenant + ADMIN-016 boundaries | DESIGNED, not implemented at start | panel boundaries; no existing product membership auth |
+| Native/GS/client/SQL runtime | BLOCKED B-1/B-2/B-3 | no substitute binary/ABI or DB success claimed |
+
+No commits or pushes made before this refresh. Upstream foundation licenses/ABI and the 0001 forward checksum remain preserved.

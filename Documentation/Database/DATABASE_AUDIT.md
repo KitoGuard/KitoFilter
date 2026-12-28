@@ -1,7 +1,7 @@
 # DATABASE_AUDIT.md
 
 > Required by `AGENT.md` §4.4 (database audit) and §15 (deliverables).
-> Status: **DRAFT v1 (2026-12-27)** — everything below is verified **from source only** (`SOURCE_EXTRACTED`) because no live SQL Server is available in this environment (`REPOSITORY_AUDIT.md` blocker B-2). Anything not verifiable from the checkouts is labeled `ASSUMPTION`/`UNKNOWN`.
+> Status: **SOURCE AUDIT (2026-12-27, refreshed 2026-12-28)** — everything below is verified **from source only** (`SOURCE_EXTRACTED`) because no live SQL Server is available in this environment (`REPOSITORY_AUDIT.md` blocker B-2). Anything not verifiable from the checkouts is labeled `ASSUMPTION`/`UNKNOWN`.
 
 ---
 
@@ -64,3 +64,13 @@ From `research/OpenVSRO-native-intelligence/09-DATABASE-OBJECT-CATALOG.md` (retr
 1. **Product Filter DB schema** (AGENT.md §3.2/§13.3): additive versioned migrations (separate context/DB), covering feature registry/state, activation modes, audit, tenants/licensing references, action queue + idempotency, plugin metadata. Deliverable: `DATABASE_MIGRATIONS.md` + SQL/EF artifacts.
 2. **Migration framework**: versioned, forward-only migrations with documented rollback; tested against an isolated staging MSSQL (blocked on B-2 until environment provided — will design + unit-test migration metadata in the meantime).
 3. **Live/staging DB verification checklist** to convert §4 `REFERENCE_DERIVED` rows into verified inventory when access exists.
+
+## 7. Current Filter DB and safety seams (2026-12-28)
+
+The separate product Filter DB **is present in source**, not missing: `platform/migrations/0001_initial_filter_db.sql` defines `platform.__SchemaMigration` and the product tables (`FeatureDefinition`, `FeatureRuntimeState`, `SettingDefinition`, `SettingValue`, `AuditRecord`, `ActionRequest`, `PluginMetadata`, `Customer`, `LicenseRef` — nine filter tables plus the journal). Exact columns/PK/FK/checks/indexes are in that immutable forward script and the registry `DATABASE_MIGRATIONS.md`. No live schema inventory, permissions, jobs, procedures, backups, or runtime DB execution is available (B-2).
+
+`Platform.Database/FilterDbPersistence.cs` supplies static parameterized setting/action writes, compile- and parameter-builder-tested only. `IsAvailable` currently means configured, **not proven reachable**. The legacy async sinks were nondeterministically ordered and could regress persisted state; panel durability must not be inferred from an in-memory save.
+
+Pre-extension findings: multi-batch migrations and journal were not atomic; planning wrote DDL; 0001 rollback omitted `filter.AuditRecord` and dropped the journal prematurely. Fix these with transaction-scoped executor tests before new additive migrations. Never edit 0001 forward SQL/checksum. Original game DB mappings (270 entities) are source mappings, **not a verified customer schema**. Historical OpenVSRO reference is unavailable in this export and remains reference-only.
+
+`AppManager.cpp:570–1006` raw game queue has no transactional claim or authoritative deduplication; mutates native objects before a separate result update. A crash between those steps can replay a grant. No live item/currency grant is exposed through this queue until B-1/B-2/B-3 and a native duplicate-safe protocol are satisfied.

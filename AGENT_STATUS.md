@@ -1,7 +1,7 @@
 # AGENT_STATUS.md — handoff for any AI agent continuing this project
 
 > Purpose: read this first, then `AGENT.md` (the binding spec, 4,728 lines — read fully before implementing anything new).
-> This file reflects state as of **2026-12-27** after milestone `platform/main @ 2ec616e`. Verify live state with the commands in §9 before trusting it.
+> Historical handoff is retained below. **2026-12-28 current checkout is `/home/user/repo`**, starting HEAD `200b47d`, Arena branch; source trees are tracked snapshots, not nested clones. Current evidence/status: `reports/IMPLEMENTATION_TRACKER.md` and `Documentation/Engineering/REPOSITORY_AUDIT.md` §10. No source changes were made before the baseline/report refresh.
 > Living status table: `reports/IMPLEMENTATION_TRACKER.md` — update it with every milestone you land.
 
 ## 1. Mission (one paragraph)
@@ -98,18 +98,19 @@ Build a cohesive vSRO 1.188 **Commercial Silkroad Premium Filter Platform** from
 - Internal test hooks need `[assembly: InternalsVisibleTo("Platform.DuckSoup.Tests")]` (src/Platform.DuckSoup/AssemblyInfo.cs).
 - GitHub push auth: fine-grained PAT pasted in chat (2026-12-27) → temp `/home/user/.git-credentials` → `credential.helper store` → push → **file deleted + helper unset**. Tokens in chat transcripts must be revoked by the user; never store tokens in workspace files.
 - Git identity: commit with `git -c user.name="platform-agent" -c user.email="agent@localhost" commit ...` (matches existing platform history).
-- Expect NU1902/NU1903 restore warnings (B-7) — harmless, tracked.
+- Expect NU1902/NU1903 restore warnings (B-7) — real security blocker B-7, tracked; passing tests do not make these harmless.
 - Statuses/honesty: feature statuses only move RESEARCH→DESIGNED→READY→IN_PROGRESS→IMPLEMENTED→TESTED with real evidence per side (§15.16: a visible control alone is not completion).
 
 ## 9. Verification commands (run before trusting §4/§5)
 
 ```bash
 export PATH=/home/user/.dotnet:$PATH
-cd /home/user/workspace/platform && dotnet test platform.slnx -c Release   # expect: 25/25 + 49/49 = 74/74 passed
-git -C /home/user/workspace/platform log --oneline -3                      # expect: 2ec616e, 974fd41
-git -C /home/user/workspace/ducksoup status --short                        # expect: clean (all four repo clones clean)
-cd /home/user/workspace/ducksoup && dotnet build DuckSoup.sln -c Release   # expect: 0 errors (717 warnings is the recorded baseline)
-python3 /home/user/workspace/audit/tools/opcode_crosscheck.py              # standalone; prints one-line summary "DS=423 OV=461 matched=177 ds_only=246 ov_only=284" (JSON only via --json OUT)
+cd /home/user/repo/platform && dotnet test platform.slnx -c Release   # expect: 25/25 + 49/49 = 74/74 passed
+git -C /home/user/repo log --oneline -3                      # expect: 2ec616e, 974fd41
+git -C /home/user/repo status --short                        # expect: clean (all four repo clones clean)
+cd /home/user/repo/ducksoup && dotnet build DuckSoup.sln -c Release   # expect: 0 errors (717 warnings is the recorded baseline)
+# Historical only: OpenVSRO input absent in this export; do not run the old hard-coded-path tool
+# python3 /home/user/repo/audit/tools/opcode_crosscheck.py              # standalone; prints one-line summary "DS=423 OV=461 matched=177 ds_only=246 ov_only=284" (JSON only via --json OUT)
 ```
 
 ## 10. Key file map
