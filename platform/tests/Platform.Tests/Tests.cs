@@ -79,37 +79,56 @@ public class MigrationCatalogTests : IDisposable
         => Assert.Throws<MigrationException>(() => MigrationCatalog.LoadFromDirectory(Path.Combine(_dir, "nope")));
 }
 
+// Test-only transactional model. This is not SQL Server/DDL acceptance evidence.
 public class FakeExecutor : IMigrationExecutor
 {
     public List<string> ExecutedBatches { get; } = new();
     public Dictionary<int, string> Journal { get; } = new();
     public List<int> Removed { get; } = new();
     public bool FailOnMarker { get; set; }
-
-    public Task EnsureJournalTableAsync(CancellationToken ct = default) => Task.CompletedTask;
-
+    public bool FailJournal { get; set; }
+    public bool FailCommit { get; set; }
+    public int EnsureCalls { get; private set; }
+    public int Rollbacks { get; private set; }
+    public Task EnsureJournalTableAsync(CancellationToken ct = default) { EnsureCalls++; return Task.CompletedTask; }
     public Task<IReadOnlyDictionary<int, string>> GetAppliedAsync(CancellationToken ct = default)
         => Task.FromResult<IReadOnlyDictionary<int, string>>(new Dictionary<int, string>(Journal));
-
-    public Task ExecuteBatchAsync(string batch, CancellationToken ct = default)
+    public Task<IMigrationTransaction> BeginMigrationAsync(CancellationToken ct = default)
+        => Task.FromResult<IMigrationTransaction>(new Transaction(this));
+    private sealed class Transaction(FakeExecutor owner) : IMigrationTransaction
     {
-        if (FailOnMarker && batch.Contains("THROW_TEST", StringComparison.Ordinal))
-            throw new InvalidOperationException("simulated batch failure");
-        ExecutedBatches.Add(batch);
-        return Task.CompletedTask;
-    }
-
-    public Task RecordAppliedAsync(MigrationScript migration, long durationMs, CancellationToken ct = default)
-    {
-        Journal[migration.MigrationId] = migration.ChecksumSha256;
-        return Task.CompletedTask;
-    }
-
-    public Task RecordRemovedAsync(int migrationId, CancellationToken ct = default)
-    {
-        Journal.Remove(migrationId);
-        Removed.Add(migrationId);
-        return Task.CompletedTask;
+        private readonly List<string> _batches = new();
+        private readonly Dictionary<int, string> _journal = new(owner.Journal);
+        private readonly List<int> _removed = new();
+        private bool _committed;
+        public Task<IReadOnlyDictionary<int, string>> GetAppliedAsync(CancellationToken ct = default)
+            => Task.FromResult<IReadOnlyDictionary<int, string>>(new Dictionary<int, string>(_journal));
+        public Task ExecuteBatchAsync(string batch, CancellationToken ct = default)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (owner.FailOnMarker && batch.Contains("THROW_TEST", StringComparison.Ordinal))
+                throw new InvalidOperationException("simulated batch failure");
+            _batches.Add(batch);
+            return Task.CompletedTask;
+        }
+        public Task RecordAppliedAsync(MigrationScript migration, long durationMs, CancellationToken ct = default)
+        {
+            if (owner.FailJournal) throw new InvalidOperationException("simulated journal failure");
+            _journal.Add(migration.MigrationId, migration.ChecksumSha256);
+            return Task.CompletedTask;
+        }
+        public Task RecordRemovedAsync(int id, CancellationToken ct = default)
+        { _journal.Remove(id); _removed.Add(id); return Task.CompletedTask; }
+        public Task CommitAsync(CancellationToken ct = default)
+        {
+            if (owner.FailCommit) throw new InvalidOperationException("simulated commit failure");
+            owner.ExecutedBatches.AddRange(_batches);
+            owner.Journal.Clear(); foreach (var (id, sum) in _journal) owner.Journal.Add(id, sum);
+            owner.Removed.AddRange(_removed);
+            _committed = true;
+            return Task.CompletedTask;
+        }
+        public ValueTask DisposeAsync() { if (!_committed) owner.Rollbacks++; return ValueTask.CompletedTask; }
     }
 }
 
@@ -292,7 +311,7 @@ public class ContractsTests
         {
             SettingKey = "k",
             SavedValue = "4",
-            EffectiveValue = "4",
+            EffectiveValue = "4", HasRuntimeAcknowledgement = true,
         };
         Assert.True(snapshot.IsEffective);
 

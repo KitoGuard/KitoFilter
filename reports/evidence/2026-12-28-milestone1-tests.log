@@ -1,0 +1,20 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Platform.Contracts -> /home/user/repo/platform/src/Platform.Contracts/bin/Release/net10.0/Platform.Contracts.dll
+  Platform.Database -> /home/user/repo/platform/src/Platform.Database/bin/Release/net10.0/Platform.Database.dll
+  Platform.DuckSoup -> /home/user/repo/platform/src/Platform.DuckSoup/bin/Release/net10.0/Platform.DuckSoup.dll
+  Platform.Tests -> /home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/milestone1-tests/milestone1_net10.0_20261228171802.trx
+
+Passed!  - Failed:     0, Passed:    38, Skipped:     0, Total:    38, Duration: 150 ms - Platform.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  NoticeModule -> /home/user/repo/platform/src/Modules/NoticeModule/bin/Release/net10.0/NoticeModule.dll
+  Platform.DuckSoup.Tests -> /home/user/repo/platform/tests/Platform.DuckSoup.Tests/bin/Release/net10.0/Platform.DuckSoup.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.DuckSoup.Tests/bin/Release/net10.0/Platform.DuckSoup.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/milestone1-tests/milestone1_net10.0_20261228171804.trx
+
+Passed!  - Failed:     0, Passed:    67, Skipped:     0, Total:    67, Duration: 284 ms - Platform.DuckSoup.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

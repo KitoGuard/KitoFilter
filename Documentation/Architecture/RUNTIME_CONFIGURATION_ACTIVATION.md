@@ -56,3 +56,11 @@ Worked examples in the first product module (`platform/src/Modules/NoticeModule/
 ## 6. Update log
 
 - 2026-12-27: created; enum values, schema columns and resolver semantics verified against source at platform @ 88763d8.
+
+## Execution correction — 2026-12-28
+
+The prior resolver did not satisfy saved/effective truth despite passing old tests. It now keeps independent effective value/revision and `HasRuntimeAcknowledgement`; `IsEffective` also requires no pending boundary and matching saved/effective revision. Registration/save alone is **not** effective. Trusted owner acknowledgments include captured revision, value, owner and exact required boundary; stale/wrong-owner/wrong-boundary acknowledgments fail. Failed apply preserves prior effective value and pending state.
+
+NoticeModule acknowledges its immediate text provider (not delivery), consumes **effective only** on scheduler/gateway/action paths, and acknowledges a deferred interval only after actual owner scheduler startup/disable. Saving an interval in degraded mode cannot start a scheduler. A notice action succeeds only after submission to at least one session; no client-rendering claim. Version now `0.1.0-alpha3`, matching project metadata. Revision/bounds/JSON/concurrency/sink tests are included in the 105/105 milestone evidence.
+
+Panel authors must not call an acknowledgment API or infer DB durability from `TrySetValue`. The old `TryMarkApplied` shortcut is removed. Native/GS boundaries and live DB/host acceptance remain B-1/B-2/B-3.

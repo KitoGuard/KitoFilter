@@ -34,7 +34,7 @@ public sealed class NoticeModule : FeatureModuleBase
 
     public override string Name => "NoticeModule";
 
-    public override string Version => "0.1.0-alpha1";
+    public override string Version => "0.1.0-alpha3";
 
     public override string Author => "Silkroad Premium Filter Platform";
 
@@ -62,6 +62,7 @@ public sealed class NoticeModule : FeatureModuleBase
             DefaultValue = "Hello from NoticeModule",
             ActivationMode = ActivationMode.IMMEDIATE,
             Owner = ComponentOwner.DuckSoupPlugin,
+            MinLength = 0, MaxLength = 512,
             Description = "Notice text delivered by the NOTICE-SEND action when no explicit text is given.",
         });
 
@@ -73,7 +74,8 @@ public sealed class NoticeModule : FeatureModuleBase
             DefaultValue = "300",
             ActivationMode = ActivationMode.FILTER_RESTART,
             Owner = ComponentOwner.DuckSoupPlugin,
-            Description = "Broadcast interval for the deferred scheduler; changes need a filter restart.",
+            MinValue = 0, MaxValue = 86400,
+            Description = "Broadcast interval (0 disables); changes need a filter restart.",
         });
 
         Actions.TryRegisterContract(new ActionContract
@@ -90,15 +92,21 @@ public sealed class NoticeModule : FeatureModuleBase
 
         Actions.Handler = DeliverNoticeAsync;
 
-        _scheduler = new NoticeScheduler(
-            // effective NoticeText: deferred value wins, saved value is the fallback
+        Settings.ValueSaved -= AcknowledgeNoticeText;
+        Settings.ValueSaved += AcknowledgeNoticeText;
+        AcknowledgeNoticeText(new SettingChange(Settings.FindDescriptor(FeatureId, "NoticeText")!,
+            Settings.Resolve(FeatureId, "NoticeText")!.SavedValue, Settings.Resolve(FeatureId, "NoticeText")!.SavedRevision));
+        // One local value provider consumes NoticeText; acknowledgment is not packet delivery.
+        // Interval is acknowledged only after an actual scheduler startup/disable boundary.
+        _scheduler ??= new NoticeScheduler(
+            // Never consume a saved-but-pending value.
             () => Settings.Resolve(FeatureId, "NoticeText") is { } text
-                ? text.EffectiveValue ?? text.SavedValue
+                ? text.EffectiveValue
                 : null,
             // effective NoticeIntervalSeconds (<=0 = scheduler disabled)
             () => int.TryParse(
                 Settings.Resolve(FeatureId, "NoticeIntervalSeconds") is { } interval
-                    ? interval.EffectiveValue ?? interval.SavedValue
+                    ? interval.EffectiveValue
                     : null, out int seconds)
                 ? seconds
                 : 0,
@@ -113,7 +121,14 @@ public sealed class NoticeModule : FeatureModuleBase
             _serverManager = ServiceFactory.Load<IServerManager>(typeof(IServerManager));
             _sharedObjects = ServiceFactory.Load<ISharedObjects>(typeof(ISharedObjects));
             BroadcastImplementation = BroadcastToAgentSessionsAsync;
-            _scheduler!.Start();
+            var interval = Settings.Resolve(FeatureId, "NoticeIntervalSeconds")!;
+            if (int.TryParse(interval.SavedValue, out int seconds))
+            {
+                _scheduler!.StartWithInterval(seconds);
+                Settings.TryAcknowledge(FeatureId, "NoticeIntervalSeconds", interval.SavedRevision, interval.SavedValue,
+                    ComponentOwner.DuckSoupPlugin, ActivationMode.FILTER_RESTART,
+                    seconds > 0 ? "scheduler-started" : "scheduler-disabled", out _);
+            }
             _serverManager.RegisterModuleHandler<SERVER_GATEWAY_NOTICE_RESPONSE>(ServerType, GatewayNoticeHandler);
             Log.Information("[{0}] AUTO-011 live: in-game AgentSessions broadcast + scheduler + gateway login-screen notice injection armed",
                 Name);
@@ -123,6 +138,14 @@ public sealed class NoticeModule : FeatureModuleBase
             Log.Warning("[{0}] host services unavailable ({1}) — running degraded: NOTICE-SEND will report "
                         + "failure instead of pretending to deliver", Name, ex.Message);
         }
+    }
+
+    private void AcknowledgeNoticeText(SettingChange change)
+    {
+        if (change.Descriptor.FeatureId != FeatureId || change.Descriptor.SettingKey != "NoticeText") return;
+        // Every text consumer reads the resolver on use; publishing this provider value is immediate.
+        Settings.TryAcknowledge(FeatureId, "NoticeText", change.Revision, change.Value,
+            ComponentOwner.DuckSoupPlugin, ActivationMode.IMMEDIATE, "value-provider-active", out _);
     }
 
     private async Task<int> BroadcastToAgentSessionsAsync(string text)
@@ -170,7 +193,7 @@ public sealed class NoticeModule : FeatureModuleBase
     /// </summary>
     public static Packet InjectGatewayNotice(SERVER_GATEWAY_NOTICE_RESPONSE data, string? text)
     {
-        if (string.IsNullOrWhiteSpace(text)) return data;
+        if (string.IsNullOrWhiteSpace(text) || text.Length > 512 || data.Notices.Count >= byte.MaxValue) return data;
 
         data.Notices.Add(new Notice("KitoFilter", text, DateTime.Now));
         data.Count = (byte)data.Notices.Count;
@@ -180,7 +203,7 @@ public sealed class NoticeModule : FeatureModuleBase
     private Task<Packet> GatewayNoticeHandler(SERVER_GATEWAY_NOTICE_RESPONSE data, ISession session)
     {
         SettingSnapshot? snapshot = Settings.Resolve(FeatureId, "NoticeText");
-        string? text = snapshot?.EffectiveValue ?? snapshot?.SavedValue;
+        string? text = snapshot?.EffectiveValue;
         Packet result = InjectGatewayNotice(data, text);
         if (!ReferenceEquals(result, data))
             Log.Information("[{0}] gateway login-screen notice injected (total={1})", Name, data.Count);
@@ -189,6 +212,7 @@ public sealed class NoticeModule : FeatureModuleBase
 
     private async Task<bool> DeliverNoticeAsync(ActionRequestRecord record, CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         string? text = record.Args.Length > 0
             ? string.Join(' ', record.Args)
             : null;
@@ -196,10 +220,10 @@ public sealed class NoticeModule : FeatureModuleBase
         if (text is null)
         {
             SettingSnapshot? snapshot = Settings.Resolve(FeatureId, "NoticeText");
-            text = snapshot?.EffectiveValue ?? snapshot?.SavedValue;
+            text = snapshot?.EffectiveValue;
         }
 
-        if (string.IsNullOrWhiteSpace(text))
+        if (string.IsNullOrWhiteSpace(text) || text.Length > 512 || text.Any(c => char.IsControl(c) && c != '\n'))
         {
             Log.Warning("[{0}] NOTICE-SEND rejected: no text (args empty, NoticeText unset)", Name);
             return false;
@@ -214,7 +238,8 @@ public sealed class NoticeModule : FeatureModuleBase
 
         int delivered = await broadcast(text);
         Log.Information("[{0}] NOTICE-SEND executed: \"{1}\" delivered to {2} session(s)", Name, text, delivered);
-        return true;
+        // Success means a notice packet was submitted to at least one session, not rendered by a client.
+        return delivered > 0;
     }
 
     public override List<Command> RegisterCommands()
@@ -226,6 +251,7 @@ public sealed class NoticeModule : FeatureModuleBase
 
     protected override void OnDisposing()
     {
+        Settings.ValueSaved -= AcknowledgeNoticeText;
         if (_scheduler is not null)
         {
             _scheduler.StopAsync().GetAwaiter().GetResult(); // deterministic teardown inside Dispose

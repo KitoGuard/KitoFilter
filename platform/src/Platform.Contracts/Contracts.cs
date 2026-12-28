@@ -104,6 +104,10 @@ public sealed record SettingDescriptor
     public required ActivationMode ActivationMode { get; init; }
     public required ComponentOwner Owner { get; init; }
     public string? Description { get; init; }
+    public int? MinLength { get; init; }
+    public int? MaxLength { get; init; }
+    public int? MinValue { get; init; }
+    public int? MaxValue { get; init; }
 }
 
 /// <summary>Truthful runtime snapshot of one setting: never claim success because a SQL save succeeded.</summary>
@@ -115,7 +119,11 @@ public sealed record SettingSnapshot
     public ActivationMode PendingActivation { get; init; }
     public string? LastApplyResult { get; init; }          // null = never applied
     public DateTimeOffset? LastApplyAtUtc { get; init; }
-    public bool IsEffective => string.Equals(SavedValue, EffectiveValue, StringComparison.Ordinal);
+    public long SavedRevision { get; init; }
+    public long EffectiveRevision { get; init; }
+    public bool HasRuntimeAcknowledgement { get; init; }
+    public bool IsEffective => HasRuntimeAcknowledgement && PendingActivation == ActivationMode.IMMEDIATE
+        && SavedRevision == EffectiveRevision && string.Equals(SavedValue, EffectiveValue, StringComparison.Ordinal);
 }
 
 /// <summary>
@@ -148,3 +156,6 @@ public enum ActionRequestStatus : byte
     Rejected = 5,
     DeadLettered = 6,
 }
+
+/// <summary>Owner-side value/revision captured at save time; never a browser-authored acknowledgment.</summary>
+public sealed record SettingChange(SettingDescriptor Descriptor, string? Value, long Revision);

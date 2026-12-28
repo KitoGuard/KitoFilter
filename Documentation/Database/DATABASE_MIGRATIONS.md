@@ -43,3 +43,12 @@ Schema notes (all additive, product-owned only — never touches `SRO_VT_*` game
 - Product Filter DB: reverse-apply documented rollback scripts via `MigrationRunner.RollbackToAsync`.
 - Original game DBs: product migrations never alter them; rollback of original-DB objects is out of scope by design.
 - Runtime rollout: rollback of a *feature* additionally requires flipping `FeatureRuntimeState`/`SettingValue` effective state and honoring the setting's `ActivationMode` (see future `RUNTIME_CONFIGURATION_ACTIVATION.md`).
+
+## 5. Correctness milestone — 2026-12-28 (supersedes old framework semantics)
+
+- `IMigrationTransaction` now owns all GO batches plus journal changes on one SQL connection/transaction. SQL Server acquires a transaction-owned `sp_getapplock`, reads the journal again under that lock, and rolls back uncommitted work on failure/cancellation. Preflight checks all applied checksums and unknown journal versions. Planning is read-only (missing journal returns empty), not `EnsureJournalTable`.
+- 0001 **forward is unchanged**, SHA-256 `18443c3612acbc6543b0e2c8498d8fb93e29cd815baa540e7b01a006fd957167`. Its rollback now includes `filter.AuditRecord` and preserves the framework journal/schema until the runner removes the migration row atomically. Old rollback comments were not proof of executability.
+- New **0002_runtime_ack_revisions** adds saved/effective revisions and a runtime-acknowledgment flag to `filter.SettingValue`; old rows default to unacknowledged. Paired rollback removes only added metadata, preserving settings data. SQL source/compile reviewed, **not SQL Server executed** (B-2).
+- SQL runtime snapshot writers now carry revision/ack evidence, reject stale setting revisions and protect terminal action states/identity. In-process writes are serialized instead of nondeterministic fire-and-forget order. Still not a durable exactly-once native-game grant protocol.
+- Tested orchestration with a test-only transactional executor: failed later batch/journal/commit leaves no partial migration, prior committed migrations remain, rollback preflight/failure retains journal, plan has no DDL. These are unit tests, **not MSSQL transactional-DDL acceptance**.
+- Full current suite: **105/105** (38 contracts/DB + 67 runtime/module), 0 skipped; `reports/evidence/2026-12-28-milestone1-tests.log` + TRX.

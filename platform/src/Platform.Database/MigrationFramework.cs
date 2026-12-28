@@ -1,46 +1,42 @@
-// Platform.Database — forward-only, checksum-verified migration framework for the product Filter DB.
-// Design constraints from AGENT.md §3.2/§12: additive, versioned migrations; documented rollback;
-// never destructive toward original game data; fail-closed on checksum mismatch.
-
+// Product-owned Filter DB: immutable forward scripts and atomic per-migration transactions.
+// No changes to customer game databases. Live SQL Server acceptance remains gated on B-2.
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
 namespace Platform.Database;
 
-/// <summary>One versioned migration discovered from the migrations directory.</summary>
 public sealed record MigrationScript
 {
-    public required int MigrationId { get; init; }          // zero-padded 4-digit prefix, strictly increasing
+    public required int MigrationId { get; init; }
     public required string Name { get; init; }
     public required string ForwardSql { get; init; }
-    public string? RollbackSql { get; init; }               // best-effort; every rollback script must be tested (AGENT.md §14)
-    public required string ChecksumSha256 { get; init; }    // checksum of ForwardSql (whitespace-exact)
+    public string? RollbackSql { get; init; }
+    public required string ChecksumSha256 { get; init; }
     public required string SourcePath { get; init; }
 }
 
 public sealed record MigrationPlanItem(int MigrationId, string Name, string ChecksumSha256, bool AlreadyApplied);
 
-/// <summary>Abstraction over the target database so orchestration logic is unit-testable without SQL Server.</summary>
 public interface IMigrationExecutor
 {
-    /// <summary>Ensures the migration bookkeeping table exists (idempotent).</summary>
     Task EnsureJournalTableAsync(CancellationToken ct = default);
-
-    /// <summary>Applied migrations as (MigrationId -> Checksum) from the journal table.</summary>
+    /// <summary>Read-only. A missing journal is an empty journal, not permission to create one.</summary>
     Task<IReadOnlyDictionary<int, string>> GetAppliedAsync(CancellationToken ct = default);
-
-    /// <summary>Executes one batch inside the caller-managed transaction (GO-separated batches are sent separately).</summary>
-    Task ExecuteBatchAsync(string batch, CancellationToken ct = default);
-
-    /// <summary>Records a migration as applied inside the same transaction as its script.</summary>
-    Task RecordAppliedAsync(MigrationScript migration, long durationMs, CancellationToken ct = default);
-
-    /// <summary>Deletes the journal row (used only by documented rollback, in the same transaction).</summary>
-    Task RecordRemovedAsync(int migrationId, CancellationToken ct = default);
+    /// <summary>Acquires the database migration lock. Dispose without Commit must roll back.</summary>
+    Task<IMigrationTransaction> BeginMigrationAsync(CancellationToken ct = default);
 }
 
-/// <summary>Errors are fail-closed: any mismatch or execution failure aborts, no partial silent state.</summary>
+/// <summary>All GO batches and the journal change share this transaction and connection.</summary>
+public interface IMigrationTransaction : IAsyncDisposable
+{
+    Task<IReadOnlyDictionary<int, string>> GetAppliedAsync(CancellationToken ct = default);
+    Task ExecuteBatchAsync(string batch, CancellationToken ct = default);
+    Task RecordAppliedAsync(MigrationScript migration, long durationMs, CancellationToken ct = default);
+    Task RecordRemovedAsync(int migrationId, CancellationToken ct = default);
+    Task CommitAsync(CancellationToken ct = default);
+}
+
 public sealed class MigrationException : Exception
 {
     public MigrationException(string message) : base(message) { }
@@ -48,121 +44,118 @@ public sealed class MigrationException : Exception
 
 public static partial class SqlBatch
 {
-    // Split T-SQL on GO batch separators (client-side directive; SqlClient does not parse it).
     [GeneratedRegex(@"(?mi)^\s*GO\s*;?\s*$")]
     private static partial Regex GoRegex();
 
-    public static IReadOnlyList<string> SplitBatches(string sql)
-    {
-        var batches = GoRegex().Split(sql)
-            .Select(b => b.Trim('\r', '\n', ' ', '\t'))
-            .Where(b => b.Length > 0)
-            .ToList();
-        return batches;
-    }
+    // Migration scripts must put GO on a line by itself and not inside multiline literals/comments.
+    // These are reviewed local scripts, not an arbitrary SQL interpreter or client SQL channel.
+    public static IReadOnlyList<string> SplitBatches(string sql) => GoRegex().Split(sql)
+        .Select(b => b.Trim('\r', '\n', ' ', '\t')).Where(b => b.Length > 0).ToArray();
 
-    public static string Checksum(string sql)
-    {
-        var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(sql));
-        return Convert.ToHexString(bytes);
-    }
+    public static string Checksum(string sql) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sql)));
 }
 
 public sealed class MigrationRunner
 {
     private readonly IMigrationExecutor _executor;
+    public MigrationRunner(IMigrationExecutor executor) => _executor = executor ?? throw new ArgumentNullException(nameof(executor));
 
-    public MigrationRunner(IMigrationExecutor executor) => _executor = executor;
-
-    /// <summary>Dry-run: returns the ordered plan with applied flags. No changes are made.</summary>
     public async Task<IReadOnlyList<MigrationPlanItem>> PlanAsync(IReadOnlyList<MigrationScript> migrations, CancellationToken ct = default)
     {
-        ValidateOrdering(migrations);
-        await _executor.EnsureJournalTableAsync(ct);
+        ValidateScripts(migrations);
         var applied = await _executor.GetAppliedAsync(ct);
-        return migrations
-            .OrderBy(m => m.MigrationId)
-            .Select(m => new MigrationPlanItem(m.MigrationId, m.Name, m.ChecksumSha256, applied.ContainsKey(m.MigrationId)))
-            .ToList();
+        ValidateJournal(migrations, applied);
+        return migrations.OrderBy(m => m.MigrationId)
+            .Select(m => new MigrationPlanItem(m.MigrationId, m.Name, m.ChecksumSha256, applied.ContainsKey(m.MigrationId))).ToArray();
     }
 
-    /// <summary>Applies all pending migrations in order. Applied-with-matching-checksum migrations are skipped.</summary>
     public async Task<int> ApplyAsync(IReadOnlyList<MigrationScript> migrations, CancellationToken ct = default)
     {
-        ValidateOrdering(migrations);
+        ValidateScripts(migrations);
+        // Preflight all checksums before any migration is applied.
+        ValidateJournal(migrations, await _executor.GetAppliedAsync(ct));
         await _executor.EnsureJournalTableAsync(ct);
-        var applied = await _executor.GetAppliedAsync(ct);
-        var appliedCount = 0;
-
+        int count = 0;
         foreach (var migration in migrations.OrderBy(m => m.MigrationId))
         {
-            if (applied.TryGetValue(migration.MigrationId, out var appliedChecksum))
-            {
-                if (!string.Equals(appliedChecksum, migration.ChecksumSha256, StringComparison.OrdinalIgnoreCase))
-                    throw new MigrationException(
-                        $"Checksum mismatch for migration {migration.MigrationId} ({migration.Name}): " +
-                        $"journal={appliedChecksum} script={migration.ChecksumSha256}. " +
-                        $"Editing an applied migration is forbidden; add a new migration instead.");
-                continue; // already applied, identical content
-            }
-
-            var started = Environment.TickCount64;
+            ct.ThrowIfCancellationRequested();
+            await using var tx = await _executor.BeginMigrationAsync(ct);
+            // Re-read under the exclusive lock: two runners must not execute the same script.
+            var applied = await tx.GetAppliedAsync(ct);
+            ValidateJournal(migrations, applied);
+            if (applied.ContainsKey(migration.MigrationId)) continue;
+            long started = Environment.TickCount64;
             foreach (var batch in SqlBatch.SplitBatches(migration.ForwardSql))
-                await _executor.ExecuteBatchAsync(batch, ct);
-            await _executor.RecordAppliedAsync(migration, Environment.TickCount64 - started, ct);
-            appliedCount++;
+                await tx.ExecuteBatchAsync(batch, ct);
+            await tx.RecordAppliedAsync(migration, Environment.TickCount64 - started, ct);
+            await tx.CommitAsync(ct);
+            count++;
         }
-
-        return appliedCount;
+        return count;
     }
 
-    /// <summary>
-    /// Documented rollback (AGENT.md §3.2/§14): executes rollback scripts of applied migrations in reverse
-    /// order down to (and including) targetId, removing journal rows. Rollback scripts are best-effort and
-    /// must be tested against a staging DB before any production use.
-    /// </summary>
+    /// <summary>Inclusive target; all candidate rollback scripts are preflighted before changes.</summary>
     public async Task<int> RollbackToAsync(IReadOnlyList<MigrationScript> migrations, int targetId, CancellationToken ct = default)
     {
-        ValidateOrdering(migrations);
+        ValidateScripts(migrations);
+        if (targetId is < 1 or > 9999) throw new MigrationException("Rollback target must be 0001..9999.");
         var applied = await _executor.GetAppliedAsync(ct);
-
-        var candidates = migrations
-            .Where(m => m.MigrationId >= targetId && applied.ContainsKey(m.MigrationId))
-            .OrderByDescending(m => m.MigrationId)
-            .ToList();
-
-        var rolledBack = 0;
+        ValidateJournal(migrations, applied);
+        var candidates = migrations.Where(m => m.MigrationId >= targetId && applied.ContainsKey(m.MigrationId))
+            .OrderByDescending(m => m.MigrationId).ToArray();
+        foreach (var m in candidates)
+            if (string.IsNullOrWhiteSpace(m.RollbackSql))
+                throw new MigrationException($"Migration {m.MigrationId} ({m.Name}) has no rollback script.");
+        int count = 0;
         foreach (var migration in candidates)
         {
-            if (string.IsNullOrWhiteSpace(migration.RollbackSql))
-                throw new MigrationException($"Migration {migration.MigrationId} ({migration.Name}) has no rollback script.");
-            foreach (var batch in SqlBatch.SplitBatches(migration.RollbackSql))
-                await _executor.ExecuteBatchAsync(batch, ct);
-            await _executor.RecordRemovedAsync(migration.MigrationId, ct);
-            rolledBack++;
+            await using var tx = await _executor.BeginMigrationAsync(ct);
+            var current = await tx.GetAppliedAsync(ct);
+            ValidateJournal(migrations, current);
+            if (!current.ContainsKey(migration.MigrationId)) continue;
+            foreach (var batch in SqlBatch.SplitBatches(migration.RollbackSql!))
+                await tx.ExecuteBatchAsync(batch, ct);
+            // Rollback scripts must preserve the framework journal until this removal succeeds.
+            await tx.RecordRemovedAsync(migration.MigrationId, ct);
+            await tx.CommitAsync(ct);
+            count++;
         }
-        return rolledBack;
+        return count;
     }
 
-    private static void ValidateOrdering(IReadOnlyList<MigrationScript> migrations)
+    private static void ValidateScripts(IReadOnlyList<MigrationScript> migrations)
     {
         if (migrations.Select(m => m.MigrationId).Distinct().Count() != migrations.Count)
             throw new MigrationException("Duplicate MigrationId values are not allowed.");
-        if (migrations.Any(m => m.MigrationId < 1))
-            throw new MigrationException("MigrationId must be >= 1 (0001..9999).");
+        foreach (var m in migrations)
+        {
+            if (m.MigrationId is < 1 or > 9999) throw new MigrationException("MigrationId must be 0001..9999.");
+            if (string.IsNullOrWhiteSpace(m.Name) || m.Name.Length > 128 || string.IsNullOrWhiteSpace(m.ForwardSql))
+                throw new MigrationException("Migration name and forward SQL are required.");
+            if (!string.Equals(SqlBatch.Checksum(m.ForwardSql), m.ChecksumSha256, StringComparison.OrdinalIgnoreCase))
+                throw new MigrationException($"Script checksum does not match its content for migration {m.MigrationId}.");
+        }
+    }
+
+    private static void ValidateJournal(IReadOnlyList<MigrationScript> migrations, IReadOnlyDictionary<int, string> applied)
+    {
+        var scripts = migrations.ToDictionary(m => m.MigrationId);
+        foreach (var (id, checksum) in applied)
+        {
+            if (!scripts.TryGetValue(id, out var script))
+                throw new MigrationException($"Journal contains migration {id} not present in this catalog; use the matching release catalog.");
+            if (!string.Equals(checksum, script.ChecksumSha256, StringComparison.OrdinalIgnoreCase))
+                throw new MigrationException($"Checksum mismatch for migration {id} ({script.Name}). Editing an applied migration is forbidden; add a new migration.");
+        }
     }
 }
 
-/// <summary>Discovers migration scripts from a directory by naming convention: NNNN_name.sql (+ optional NNNN_name.rollback.sql).</summary>
 public static class MigrationCatalog
 {
     private static readonly Regex NameRegex = new(@"^(\d{4})_(.+)\.sql$", RegexOptions.Compiled);
-
     public static IReadOnlyList<MigrationScript> LoadFromDirectory(string directory)
     {
-        if (!Directory.Exists(directory))
-            throw new MigrationException($"Migrations directory does not exist: {directory}");
-
+        if (!Directory.Exists(directory)) throw new MigrationException($"Migrations directory does not exist: {directory}");
         var scripts = new List<MigrationScript>();
         foreach (var path in Directory.GetFiles(directory, "*.sql"))
         {
@@ -170,21 +163,15 @@ public static class MigrationCatalog
             if (fileName.EndsWith(".rollback.sql", StringComparison.OrdinalIgnoreCase)) continue;
             var match = NameRegex.Match(fileName);
             if (!match.Success) continue;
-
-            var forward = File.ReadAllText(path);
-            var rollbackPath = Path.Combine(directory, $"{match.Groups[1].Value}_{match.Groups[2].Value}.rollback.sql");
-            var rollback = File.Exists(rollbackPath) ? File.ReadAllText(rollbackPath) : null;
-
+            string forward = File.ReadAllText(path);
+            string rollbackPath = Path.Combine(directory, $"{match.Groups[1].Value}_{match.Groups[2].Value}.rollback.sql");
             scripts.Add(new MigrationScript
             {
-                MigrationId = int.Parse(match.Groups[1].Value),
-                Name = match.Groups[2].Value,
-                ForwardSql = forward,
-                RollbackSql = rollback,
-                ChecksumSha256 = SqlBatch.Checksum(forward),
-                SourcePath = path,
+                MigrationId = int.Parse(match.Groups[1].Value), Name = match.Groups[2].Value,
+                ForwardSql = forward, RollbackSql = File.Exists(rollbackPath) ? File.ReadAllText(rollbackPath) : null,
+                ChecksumSha256 = SqlBatch.Checksum(forward), SourcePath = path,
             });
         }
-        return scripts;
+        return scripts.OrderBy(m => m.MigrationId).ToArray();
     }
 }

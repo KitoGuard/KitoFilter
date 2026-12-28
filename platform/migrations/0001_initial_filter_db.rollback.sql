@@ -5,12 +5,13 @@
 
 IF OBJECT_ID(N'filter.LicenseRef', N'U') IS NOT NULL DROP TABLE filter.LicenseRef;
 IF OBJECT_ID(N'filter.Customer', N'U') IS NOT NULL DROP TABLE filter.Customer;
+IF OBJECT_ID(N'filter.AuditRecord', N'U') IS NOT NULL DROP TABLE filter.AuditRecord;
 IF OBJECT_ID(N'filter.PluginMetadata', N'U') IS NOT NULL DROP TABLE filter.PluginMetadata;
 IF OBJECT_ID(N'filter.ActionRequest', N'U') IS NOT NULL DROP TABLE filter.ActionRequest;
 IF OBJECT_ID(N'filter.SettingValue', N'U') IS NOT NULL DROP TABLE filter.SettingValue;
 IF OBJECT_ID(N'filter.SettingDefinition', N'U') IS NOT NULL DROP TABLE filter.SettingDefinition;
 IF OBJECT_ID(N'filter.FeatureRuntimeState', N'U') IS NOT NULL DROP TABLE filter.FeatureRuntimeState;
 IF OBJECT_ID(N'filter.FeatureDefinition', N'U') IS NOT NULL DROP TABLE filter.FeatureDefinition;
-IF OBJECT_ID(N'platform.__SchemaMigration', N'U') IS NOT NULL DROP TABLE platform.__SchemaMigration;
+-- Keep platform.__SchemaMigration for MigrationRunner to remove the 0001 journal row atomically.
 IF EXISTS (SELECT 1 FROM sys.schemas WHERE name = N'filter') DROP SCHEMA filter;
-IF EXISTS (SELECT 1 FROM sys.schemas WHERE name = N'platform') DROP SCHEMA platform;
+-- Empty platform schema/journal remain intentionally for a reversible reinstall.

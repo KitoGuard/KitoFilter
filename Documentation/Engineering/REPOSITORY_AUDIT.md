@@ -111,3 +111,11 @@ Seven secondary vendor references rechecked with exact retrieval limitations (2 
 6. Both builds and product restore confirm B-7 (`Pkcs 9.0.4`, NU1902/NU1903). Investigate patched dependency overrides without hiding audit warnings; baseline feed hashes must not be overwritten.
 
 The historical §§4–7/15 stop gate is satisfied at source/report level and is preserved. The above findings are correctness prerequisites in §13.2/3, not a reason to repeat completed audits. No native/live DB/client feature is promoted on source evidence.
+
+## 11. Tested correctness/security milestone — 2026-12-28
+
+Implementation: transaction-scoped migrations/read-only planning/rollback repair; saved/effective owner-revision acknowledgment and serialized sinks; concurrent action execution, immutable args, scoped local idempotency, configured retry bounds, executing-state snapshots; truthful notice consumption/delivery. **105 tests pass** (38 + 67); logs/TRX: `reports/evidence/milestone1-tests/` and dated log. 0002 adds only product metadata; 0001 forward unchanged. Live SQL/host/native/client acceptance still blocked.
+
+B-7 servicing: pin `Pkcs 9.0.21` in product runtime, DuckSoup Database, and legacy plugin targets. Primary advisories verified 2026-12-28: https://github.com/advisories/GHSA-2fmv-rv2c-59x7 and https://github.com/advisories/GHSA-846f-f764-76mx. A broader audit found vulnerable EF **design-time** XML/build-tool dependencies (26 findings across two projects), which ordinary restore had not reported. Those are serviced with XML 9.0.21 and MSBuild Tasks/Utilities 17.14.28 (private assets), preserving EF/API pins; sources: https://github.com/advisories/GHSA-c399-9853-6jmj and https://github.com/advisories/GHSA-w3q9-fxm7-j8fq.
+
+Final `dotnet list ... package --vulnerable --include-transitive --format json` reports **0 findings** in product, core and plugins (physical `*-vulnerabilities-{after,final}.json`). Existing feed archives remain historical and untouched; never redistribute old unpatched baseline output. B-7 is **mitigated for current resolved source builds**, release/clean-build recheck required, not a claim of live Windows security acceptance. Core security builds exited 0 (691 warnings on dependency rebuild; 297 on later incremental rebuild); plugins exited 0/8 warnings. Only a clean rebuild gives a comparable full warning count.

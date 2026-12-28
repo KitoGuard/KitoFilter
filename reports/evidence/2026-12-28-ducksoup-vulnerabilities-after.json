@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "parameters": "--vulnerable --include-transitive",
+  "sources": [
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "projects": [
+    {
+      "path": "/home/user/repo/ducksoup/DuckSoup/DuckSoup.csproj"
+    },
+    {
+      "path": "/home/user/repo/ducksoup/SilkroadSecurityAPI/SilkroadSecurityAPI.csproj"
+    },
+    {
+      "path": "/home/user/repo/ducksoup/PacketLibrary/PacketLibrary.csproj"
+    },
+    {
+      "path": "/home/user/repo/ducksoup/API/API.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "transitivePackages": [
+            {
+              "id": "Microsoft.Build.Tasks.Core",
+              "resolvedVersion": "17.14.8",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-w3q9-fxm7-j8fq"
+                }
+              ]
+            },
+            {
+              "id": "Microsoft.Build.Utilities.Core",
+              "resolvedVersion": "17.14.8",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-w3q9-fxm7-j8fq"
+                }
+              ]
+            },
+            {
+              "id": "System.Security.Cryptography.Xml",
+              "resolvedVersion": "9.0.0",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-37gx-xxp4-5rgx"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-w3x6-4m5h-cxqf"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-cvvh-rhrc-wg4q"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-g8r8-53c2-pm3f"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-23rf-6693-g89p"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-8q5v-6pqq-x66h"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-mmjf-rqrv-855v"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-6588-8gv4-xfgh"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-r955-8q5j-3h83"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-7hqp-7c5m-4vq6"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-c399-9853-6jmj"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/home/user/repo/ducksoup/Database/Database.csproj",
+      "frameworks": [
+        {
+          "framework": "net10.0",
+          "transitivePackages": [
+            {
+              "id": "Microsoft.Build.Tasks.Core",
+              "resolvedVersion": "17.14.8",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-w3q9-fxm7-j8fq"
+                }
+              ]
+            },
+            {
+              "id": "Microsoft.Build.Utilities.Core",
+              "resolvedVersion": "17.14.8",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-w3q9-fxm7-j8fq"
+                }
+              ]
+            },
+            {
+              "id": "System.Security.Cryptography.Xml",
+              "resolvedVersion": "9.0.0",
+              "vulnerabilities": [
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-37gx-xxp4-5rgx"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-w3x6-4m5h-cxqf"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-cvvh-rhrc-wg4q"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-g8r8-53c2-pm3f"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-23rf-6693-g89p"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-8q5v-6pqq-x66h"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-mmjf-rqrv-855v"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-6588-8gv4-xfgh"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-r955-8q5j-3h83"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-7hqp-7c5m-4vq6"
+                },
+                {
+                  "severity": "High",
+                  "advisoryurl": "https://github.com/advisories/GHSA-c399-9853-6jmj"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

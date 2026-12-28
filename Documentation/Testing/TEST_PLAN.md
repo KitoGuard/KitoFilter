@@ -55,3 +55,7 @@ dotnet test platform.slnx -c Release --nologo
 ## 5. Update log
 
 - 2026-12-27: created; suites/counts verified by executed runs (5× stable at 74/74, platform @ 88763d8).
+
+## 2026-12-28 executed milestone 1
+
+`dotnet test platform.slnx -c Release`: **105/105** (38 Platform.Tests, 67 Platform.DuckSoup.Tests), 0 skipped. Physical log/TRX under `reports/evidence/`. Adds migration transaction/journal/commit failure isolation and preflight/read-only-plan tests; saved/effective/revision/wrong-owner/wrong-boundary/invalid-value tests; local concurrent execution/retry/scoped-key/copied-args/ordered-sink tests; no-recipient/deferred-scheduler truth. Test doubles are explicitly test-only and never counted as SQL Server or native-game integration. B-1/B-2/B-3 still prevent live acceptance.

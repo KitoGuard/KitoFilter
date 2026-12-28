@@ -149,13 +149,13 @@ public class SettingResolverTests
     }
 
     [Fact]
-    public void Resolve_Default_IsEffective()
+    public void Resolve_Default_IsNotEffectiveUntilOwnerAcknowledges()
     {
         SettingSnapshot? snapshot = Create().Resolve("AUTO-001", "Interval");
         Assert.NotNull(snapshot);
         Assert.Equal("60", snapshot!.SavedValue);
-        Assert.Equal("60", snapshot.EffectiveValue);
-        Assert.True(snapshot.IsEffective);
+        Assert.Null(snapshot.EffectiveValue);
+        Assert.False(snapshot.IsEffective);
         Assert.Null(snapshot.LastApplyResult);
     }
 
@@ -190,7 +190,9 @@ public class SettingResolverTests
     {
         SettingResolver resolver = Create();
         resolver.TryRequestActivation("AUTO-001", "Interval", ActivationMode.NEXT_LOGIN, out _);
-        Assert.True(resolver.TryMarkApplied("AUTO-001", "Interval", "applied-by-owner"));
+        var pending = resolver.Resolve("AUTO-001", "Interval")!;
+        Assert.True(resolver.TryAcknowledge("AUTO-001", "Interval", pending.SavedRevision, pending.SavedValue,
+            ComponentOwner.DuckSoupPlugin, ActivationMode.NEXT_LOGIN, "applied-by-owner", out _));
 
         SettingSnapshot? snapshot = resolver.Resolve("AUTO-001", "Interval");
         Assert.True(snapshot!.IsEffective);
@@ -300,7 +302,7 @@ public class ActionRequestTrackerTests
 
         Assert.False(tracker.TryExecuteAsync(record.Id, CancellationToken.None).GetAwaiter().GetResult());
         Assert.Equal(ActionRequestStatus.Failed, record.Status);
-        Assert.Equal("boom", record.Reason);
+        Assert.Equal("InvalidOperationException", record.Reason);
     }
 
     [Fact]

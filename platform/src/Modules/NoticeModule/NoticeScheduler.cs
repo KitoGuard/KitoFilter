@@ -38,7 +38,13 @@ public sealed class NoticeScheduler
     {
         if (IsRunning) return;
 
-        int interval = _intervalProvider();
+        StartWithInterval(_intervalProvider());
+    }
+
+    /// <summary>Runtime-owner startup boundary. Deferred saves do not restart a running loop.</summary>
+    public void StartWithInterval(int interval)
+    {
+        if (IsRunning) return;
         if (interval <= 0)
         {
             Log.Information("[NOTICE-011] scheduler disabled: NoticeIntervalSeconds={0} (<=0 means no periodic broadcast)", interval);

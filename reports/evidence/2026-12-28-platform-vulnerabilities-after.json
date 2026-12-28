@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "parameters": "--vulnerable --include-transitive",
+  "sources": [
+    "/home/user/repo/platform/feed",
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "projects": [
+    {
+      "path": "/home/user/repo/platform/src/Platform.Contracts/Platform.Contracts.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Platform.Database/Platform.Database.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Platform.DuckSoup/Platform.DuckSoup.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Modules/NoticeModule/NoticeModule.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/tests/Platform.Tests/Platform.Tests.csproj"
+    }
+  ]
+}

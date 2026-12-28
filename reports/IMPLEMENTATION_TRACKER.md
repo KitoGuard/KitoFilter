@@ -46,3 +46,12 @@
 | Native/GS/client/SQL runtime | BLOCKED B-1/B-2/B-3 | no substitute binary/ABI or DB success claimed |
 
 No commits or pushes made before this refresh. Upstream foundation licenses/ABI and the 0001 forward checksum remain preserved.
+
+| Tested milestone 1 | Status / scope | Evidence |
+|---|---|---|
+| Migration atomicity + read-only plan + 0001 rollback + 0002 ack metadata | BUILT / UNIT TESTED, live SQL B-2 | `Platform.Database`, migrations, 38 DB/contracts tests |
+| Settings runtime truth + notice owner boundaries | UNIT TESTED, live host/client B-2/B-3 | `SettingResolver`, NoticeModule alpha3, runtime truth tests |
+| Local concurrent action execution + copied args + scoped keys + retry limit + ordered persistence | UNIT TESTED, not a native exactly-once queue | tracker + action concurrency tests |
+| Full suite | **105/105**, 0 failures/skips | milestone1 logs/TRX |
+| B-7 crypto/XML/build-tool servicing | CURRENT SOURCE AUDIT 0 findings; old output/feed remains historical; release recheck | dated vulnerability JSON and security build logs |
+| ADMIN-009/016 and CMP/CAP operations | NEXT unblocked work, not yet implemented | separate contracts and authenticated runtime boundaries required |

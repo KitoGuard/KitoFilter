@@ -34,14 +34,17 @@ public sealed class FilterDbPersistence : IPersistence
     public static string SettingValueUpdateSql { get; } =
         "UPDATE filter.SettingValue SET SavedValue = @SavedValue, EffectiveValue = @EffectiveValue, " +
         "PendingActivation = @PendingActivation, LastApplyResult = @LastApplyResult, LastApplyAtUtc = @LastApplyAtUtc, " +
-        "SavedAtUtc = SYSUTCDATETIME() " +
+        "SavedAtUtc = SYSUTCDATETIME(), SavedRevision = @SavedRevision, EffectiveRevision = @EffectiveRevision, " +
+        "HasRuntimeAcknowledgement = @HasAck " +
         "WHERE ScopeType = @ScopeType AND ScopeId = @ScopeId AND SettingId = " +
-        "(SELECT SettingId FROM filter.SettingDefinition WHERE FeatureId = @FeatureId AND SettingKey = @SettingKey);";
+        "(SELECT SettingId FROM filter.SettingDefinition WHERE FeatureId = @FeatureId AND SettingKey = @SettingKey) " +
+        "AND (SavedRevision < @SavedRevision OR (SavedRevision = @SavedRevision AND EffectiveRevision <= @EffectiveRevision));";
 
     public static string SettingValueInsertSql { get; } =
         "INSERT INTO filter.SettingValue (SettingId, ScopeType, ScopeId, SavedValue, EffectiveValue, " +
-        "PendingActivation, LastApplyResult, LastApplyAtUtc) " +
-        "SELECT SettingId, @ScopeType, @ScopeId, @SavedValue, @EffectiveValue, @PendingActivation, @LastApplyResult, @LastApplyAtUtc " +
+        "PendingActivation, LastApplyResult, LastApplyAtUtc, SavedRevision, EffectiveRevision, HasRuntimeAcknowledgement) " +
+        "SELECT SettingId, @ScopeType, @ScopeId, @SavedValue, @EffectiveValue, @PendingActivation, @LastApplyResult, @LastApplyAtUtc, " +
+        "@SavedRevision, @EffectiveRevision, @HasAck " +
         "FROM filter.SettingDefinition " +
         "WHERE FeatureId = @FeatureId AND SettingKey = @SettingKey AND NOT EXISTS " +
         "(SELECT 1 FROM filter.SettingValue v WHERE v.SettingId = filter.SettingDefinition.SettingId " +
@@ -57,7 +60,9 @@ public sealed class FilterDbPersistence : IPersistence
     public static string ActionRequestUpdateSql { get; } =
         "UPDATE filter.ActionRequest SET Status = @Status, RetryCount = @RetryCount, Payload = @Payload, " +
         "ProcessedAtUtc = @ProcessedAtUtc, DeadLetterReason = @DeadLetterReason " +
-        "WHERE IdempotencyKey = @IdempotencyKey;";
+        "WHERE IdempotencyKey = @IdempotencyKey AND RequestId = @RequestId " +
+        "AND PrincipalId = @PrincipalId AND ActionId = @ActionId AND RetryCount <= @RetryCount " +
+        "AND Status NOT IN (3,5,6) AND (Status <> 2 OR @Status <> 1);";
 
     // ---- pure parameter builders (unit-testable without a database) ----
 
@@ -86,6 +91,9 @@ public sealed class FilterDbPersistence : IPersistence
             ("@Description", descriptor.Description),
             ("@ScopeType", scopeType),
             ("@ScopeId", scopeId),
+            ("@SavedRevision", snapshot.SavedRevision),
+            ("@EffectiveRevision", snapshot.EffectiveRevision),
+            ("@HasAck", snapshot.HasRuntimeAcknowledgement),
             ("@SavedValue", snapshot.SavedValue),
             ("@EffectiveValue", snapshot.EffectiveValue),
             ("@PendingActivation", pending),

@@ -21,6 +21,11 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <!-- EF tooling's transitive build/XML packages serviced without changing EF/API/ABI pins. -->
+        <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.14.28" PrivateAssets="all"/>
+        <PackageReference Include="Microsoft.Build.Utilities.Core" Version="17.14.28" PrivateAssets="all"/>
+        <PackageReference Include="System.Security.Cryptography.Xml" Version="9.0.21" PrivateAssets="all"/>
+
         <PackageReference Include="ConcurrentHashSet" Version="1.3.0"/>
         <PackageReference Include="LanguageExt.Core" Version="4.4.9"/>
         <PackageReference Include="McMaster.NETCore.Plugins" Version="2.0.0"/>
