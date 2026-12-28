@@ -12,7 +12,7 @@ the upstream projects only.**
 | `vendored/plugins/` | https://github.com/ducksoup-sro/plugins.git | main @ c4fd142 | **no license file detected in-tree** — usage governed by upstream repo state; flagged for review |
 | `vendored/vSRO-ServerAddon/` | https://github.com/JellyBitz/vSRO-ServerAddon.git | master @ 5474aa6 (tags 1.0.0.0–1.0.5.0) | MIT (`LICENSE` included) |
 | `vendored/sro_devkit/` | https://gitlab.com/florian0/sro_devkit.git | devel @ 3766fcf | DBAD (`LICENSE.txt` included) |
-| `vendored/platform/` | none — product-owned (local history only, branch main @ 2ec616e) | main @ 2ec616e | product-owned |
+| `vendored/platform/` | none — product-owned (local history only, branch main @ 88763d8) | main @ 88763d8 | product-owned |
 
 Snapshot date: 2026-12-27.
 

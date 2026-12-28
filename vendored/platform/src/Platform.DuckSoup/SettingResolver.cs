@@ -1,4 +1,5 @@
 using Platform.Contracts;
+using Serilog;
 
 namespace Platform.DuckSoup;
 
@@ -6,8 +7,9 @@ namespace Platform.DuckSoup;
 /// Settings resolution with the SettingSnapshot truth semantics from AGENT.md §10:
 /// saved value, effective value, pending activation and last apply result are tracked
 /// separately; IsEffective is only true when the saved value is actually in effect.
-/// Persistence into filter.SettingValue is blocked (B-2) and NOT simulated — snapshots
-/// are volatile; a pending activation honestly surfaces as IsEffective=false.
+/// When a persistence Sink is configured every state change is written through to the
+/// Filter DB (failures are logged, never hidden); without one the state stays volatile
+/// and that fact is reported (blocker B-2 until a staging MSSQL exists).
 /// </summary>
 public sealed class SettingResolver
 {
@@ -16,6 +18,9 @@ public sealed class SettingResolver
     private readonly Dictionary<string, ActivationMode> _pending = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string?> _lastApplyResult = new(StringComparer.Ordinal);
     private readonly Dictionary<string, DateTimeOffset?> _lastApplyAt = new(StringComparer.Ordinal);
+
+    /// <summary>Write-through target. Null/unavailable = volatile state (logged by FeatureModuleBase).</summary>
+    public IPersistence? Sink { get; set; }
 
     public int Count => _descriptors.Count;
 
@@ -49,6 +54,7 @@ public sealed class SettingResolver
         string key = CompositeKey(featureId, settingKey);
         _saved[key] = value;
         _pending[key] = ActivationMode.IMMEDIATE;
+        NotifyPersistence(featureId, settingKey);
         return true;
     }
 
@@ -69,6 +75,7 @@ public sealed class SettingResolver
         }
 
         _pending[CompositeKey(featureId, settingKey)] = mode;
+        NotifyPersistence(featureId, settingKey);
         return true;
     }
 
@@ -81,6 +88,7 @@ public sealed class SettingResolver
         _pending[key] = ActivationMode.IMMEDIATE;
         _lastApplyResult[key] = applyResult;
         _lastApplyAt[key] = DateTimeOffset.UtcNow;
+        NotifyPersistence(featureId, settingKey);
         return true;
     }
 
@@ -113,6 +121,50 @@ public sealed class SettingResolver
         }
 
         return result;
+    }
+
+    private readonly List<Task> _inFlightSaves = new();
+
+    /// <summary>Awaits all in-flight write-through saves (test/tooling drain; runtime never blocks).</summary>
+    internal Task WhenSavesCompleteAsync()
+    {
+        Task[] tasks;
+        lock (_inFlightSaves)
+        {
+            tasks = _inFlightSaves.Where(t => !t.IsCompleted).ToArray();
+        }
+
+        return Task.WhenAll(tasks);
+    }
+
+    private void NotifyPersistence(string featureId, string settingKey)
+    {
+        IPersistence? sink = Sink;
+        if (sink is null || !sink.IsAvailable) return;
+
+        SettingDescriptor? descriptor = FindDescriptor(featureId, settingKey);
+        SettingSnapshot? snapshot = Resolve(featureId, settingKey);
+        if (descriptor is null || snapshot is null) return;
+
+        Task save = Task.Run(async () =>
+        {
+            try
+            {
+                PersistenceOutcome outcome = await sink.SaveSettingSnapshotAsync(descriptor, snapshot, "Global", string.Empty, CancellationToken.None);
+                if (!outcome.Succeeded && !outcome.Skipped)
+                    Log.Warning("[persistence] setting {0}/{1} save failed: {2}", featureId, settingKey, outcome.Error);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "[persistence] setting {0}/{1} save threw", featureId, settingKey);
+            }
+        });
+
+        lock (_inFlightSaves)
+        {
+            _inFlightSaves.Add(save);
+            if (_inFlightSaves.Count > 256) _inFlightSaves.RemoveAll(t => t.IsCompleted);
+        }
     }
 
     private SettingDescriptor? FindDescriptor(string featureId, string settingKey)

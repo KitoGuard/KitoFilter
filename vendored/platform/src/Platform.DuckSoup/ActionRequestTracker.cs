@@ -1,11 +1,14 @@
+using System.Text.Json;
 using Platform.Contracts;
+using Serilog;
 
 namespace Platform.DuckSoup;
 
 /// <summary>
 /// In-memory ActionRequest state machine (contracts-v1 ActionRequestStatus) with
-/// idempotency-key deduplication. Persistence into filter.ActionRequest is blocked (B-2)
-/// and NOT simulated — every transition is logged so no result is silently claimed.
+/// idempotency-key deduplication. When a persistence Sink is configured every transition
+/// is written through to filter.ActionRequest (failures logged, never hidden); without one
+/// records stay volatile — callers must report that honestly (blocker B-2 until staging).
 /// The handler delegate is provided by the owning feature module; authorization is
 /// external (operator/panel) and must happen before execution.
 /// </summary>
@@ -19,6 +22,12 @@ public sealed class ActionRequestTracker
 
     /// <summary>Executes authorized requests. Returns true only on real success.</summary>
     public Func<ActionRequestRecord, CancellationToken, Task<bool>>? Handler { get; set; }
+
+    /// <summary>Write-through target. Null/unavailable = volatile records (logged by FeatureModuleBase).</summary>
+    public IPersistence? Sink { get; set; }
+
+    /// <summary>Identity recorded for persistence (who submitted — console, panel, module).</summary>
+    public string PrincipalId { get; set; } = "filter-module";
 
     public int MaxAttempts { get; set; } = DefaultMaxAttempts;
 
@@ -67,6 +76,7 @@ public sealed class ActionRequestTracker
 
             _requests[record.Id] = record;
             _idempotencyIndex[idempotencyKey] = record.Id;
+            Notify(record);
             return record;
         }
     }
@@ -75,7 +85,9 @@ public sealed class ActionRequestTracker
     {
         ActionRequestRecord? record = Find(requestId);
         if (record is null) return false;
-        return record.Transition(ActionRequestStatus.Authorized);
+        bool changed = record.Transition(ActionRequestStatus.Authorized);
+        if (changed) Notify(record);
+        return changed;
     }
 
     public bool TryReject(string requestId, string reason)
@@ -83,6 +95,7 @@ public sealed class ActionRequestTracker
         ActionRequestRecord? record = Find(requestId);
         if (record is null) return false;
         record.Reject(reason);
+        Notify(record);
         return true;
     }
 
@@ -97,12 +110,14 @@ public sealed class ActionRequestTracker
         if (record.Args.Length < record.Contract.MinArgs || record.Args.Length > record.Contract.MaxArgs)
         {
             record.Reject("Argument count out of contract bounds.");
+            Notify(record);
             return false;
         }
 
         if (Handler is null)
         {
             record.Fail("No handler configured.");
+            Notify(record);
             return false;
         }
 
@@ -116,6 +131,7 @@ public sealed class ActionRequestTracker
         catch (OperationCanceledException)
         {
             record.Fail("Cancelled.");
+            Notify(record);
             throw;
         }
         catch (Exception ex)
@@ -128,11 +144,13 @@ public sealed class ActionRequestTracker
         if (success)
         {
             record.Transition(ActionRequestStatus.Succeeded);
+            Notify(record);
             return true;
         }
 
         if (!failureRecorded)
             record.Fail("Handler returned false.");
+        Notify(record);
         return false;
     }
 
@@ -142,6 +160,47 @@ public sealed class ActionRequestTracker
     }
 
     public IReadOnlyCollection<ActionRequestRecord> All => _requests.Values;
+
+    private readonly List<Task> _inFlightSaves = new();
+
+    /// <summary>Awaits all in-flight write-through saves (test/tooling drain; runtime never blocks).</summary>
+    internal Task WhenSavesCompleteAsync()
+    {
+        Task[] tasks;
+        lock (_inFlightSaves)
+        {
+            tasks = _inFlightSaves.Where(t => !t.IsCompleted).ToArray();
+        }
+
+        return Task.WhenAll(tasks);
+    }
+
+    private void Notify(ActionRequestRecord record)
+    {
+        IPersistence? sink = Sink;
+        if (sink is null || !sink.IsAvailable) return;
+
+        ActionRequestSnapshot snapshot = record.ToSnapshot(PrincipalId);
+        Task save = Task.Run(async () =>
+        {
+            try
+            {
+                PersistenceOutcome outcome = await sink.SaveActionRequestAsync(snapshot, CancellationToken.None);
+                if (!outcome.Succeeded && !outcome.Skipped)
+                    Log.Warning("[persistence] action {0} save failed: {1}", record.Id, outcome.Error);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "[persistence] action {0} save threw", record.Id);
+            }
+        });
+
+        lock (_inFlightSaves)
+        {
+            _inFlightSaves.Add(save);
+            if (_inFlightSaves.Count > 256) _inFlightSaves.RemoveAll(t => t.IsCompleted);
+        }
+    }
 }
 
 public sealed class ActionRequestRecord
@@ -157,6 +216,22 @@ public sealed class ActionRequestRecord
     public DateTimeOffset CreatedAtUtc { get; init; }
     public DateTimeOffset UpdatedAtUtc { get; internal set; }
     public string? Reason { get; private set; }
+
+    public ActionRequestSnapshot ToSnapshot(string principalId)
+    {
+        Guid requestId = Guid.TryParse(Id.Length > 4 ? Id[4..] : Id, out Guid parsed) ? parsed : Guid.NewGuid();
+        return new ActionRequestSnapshot(
+            requestId,
+            IdempotencyKey,
+            ActionId,
+            principalId,
+            Args,
+            Status,
+            Attempts,
+            CreatedAtUtc,
+            Status is ActionRequestStatus.Succeeded or ActionRequestStatus.Failed or ActionRequestStatus.DeadLettered ? UpdatedAtUtc : null,
+            Status == ActionRequestStatus.DeadLettered ? Reason : null);
+    }
 
     internal bool Transition(ActionRequestStatus target)
     {

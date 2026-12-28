@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Platform.Contracts\Platform.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Platform.Database\Platform.Database.csproj" />
     <ProjectReference Include="..\..\src\Platform.DuckSoup\Platform.DuckSoup.csproj" />
     <ProjectReference Include="..\..\src\Modules\NoticeModule\NoticeModule.csproj" />
   </ItemGroup>

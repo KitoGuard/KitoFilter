@@ -2,6 +2,7 @@
 
     <PropertyGroup>
         <Description>Product feature module AUTO-011/EVT-017 (notices) built on Platform.DuckSoup contract wiring (contracts-v1).</Description>
+        <Version>0.1.0-alpha2</Version>
     </PropertyGroup>
 
     <ItemGroup>

@@ -359,6 +359,7 @@ public class NoticeModuleTests
     {
         var module = new NoticeModule();
         module.OnEnable();
+        module.BroadcastImplementation = _ => Task.FromResult(3);
 
         ActionRequestRecord record = module.Actions.Submit("notice-1", "NOTICE-SEND", new[] { "hello", "world" });
         module.Actions.TryAuthorize(record.Id);
@@ -372,6 +373,7 @@ public class NoticeModuleTests
         var module = new NoticeModule();
         module.OnEnable();
         Assert.True(module.Settings.TrySetValue(NoticeModule.FeatureId, "NoticeText", "custom text"));
+        module.BroadcastImplementation = _ => Task.FromResult(1);
 
         ActionRequestRecord record = module.Actions.Submit("notice-2", "NOTICE-SEND", Array.Empty<string>());
         module.Actions.TryAuthorize(record.Id);

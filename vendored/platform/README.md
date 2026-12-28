@@ -55,7 +55,7 @@ first real `OnEnable` inside a running core happens on the Windows/MSSQL staging
    validated args, pass `TryAuthorize` (external authorization) before `TryExecuteAsync`.
 4. Settings are honest: `SettingSnapshot.IsEffective == false` while an activation is pending;
    persistence to `filter.SettingValue` activates with B-2's resolution — nothing is simulated.
-5. Keep module state volatile-and-logged until the Filter DB bridge lands; no fake persistence.
+5. Persistence is a property, not a promise: assign `module.Persistence = new FilterDbPersistence(connectionString)` (Platform.Database) to activate write-through into `filter.SettingValue`/`filter.ActionRequest`; the default `NullPersistence` keeps state volatile and logs that fact (B-2).
 
 **Status honesty:** the migration runner's SQL Server executor compiles but has NOT been executed
 against a live SQL Server instance yet (cloud blocker B-2 in Documentation/Engineering/REPOSITORY_AUDIT.md).

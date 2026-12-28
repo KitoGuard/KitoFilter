@@ -2,6 +2,7 @@ using API;
 using API.Command;
 using API.Plugin;
 using API.Server;
+using Platform.Contracts;
 using Serilog;
 
 namespace Platform.DuckSoup;
@@ -13,6 +14,8 @@ namespace Platform.DuckSoup;
 /// an operator command group, OnServerStart announces server attach, Dispose is idempotent.
 /// Host services are optional: modules run degraded outside a live DuckSoup host (tests,
 /// tooling) and never claim more state than they actually have.
+/// Persistence is honest by construction: with a configured IPersistence every state
+/// change is written through; without one the module logs that its state is volatile.
 /// </summary>
 public abstract class FeatureModuleBase : IPlugin
 {
@@ -32,6 +35,12 @@ public abstract class FeatureModuleBase : IPlugin
 
     public ActionRequestTracker Actions { get; } = new();
 
+    /// <summary>
+    /// Filter DB write-through. Default = none (volatile state, honestly logged).
+    /// The staging host injects FilterDbPersistence (Platform.Database) when MSSQL exists.
+    /// </summary>
+    public IPersistence Persistence { get; set; } = NullPersistence.Instance;
+
     public bool ContractInitialized { get; private set; }
 
     public void OnEnable()
@@ -40,6 +49,18 @@ public abstract class FeatureModuleBase : IPlugin
 
         OnInitializeContract();
         ContractInitialized = true;
+
+        if (Persistence.IsAvailable)
+        {
+            Settings.Sink = Persistence;
+            Actions.Sink = Persistence;
+            Log.Information("[{0}] persistence bridge active ({1})", Name, Persistence.GetType().Name);
+        }
+        else
+        {
+            Log.Information("[{0}] persistence not configured — state is volatile and logged only "
+                            + "(filter.SettingValue/filter.ActionRequest writes activate with B-2 staging)", Name);
+        }
 
         Log.Information("[{0}] contract initialized: {1} feature(s), {2} setting(s), {3} action contract(s)",
             Name, FeatureRegistry.Count, Settings.Count, Actions.ContractCount);
@@ -53,7 +74,7 @@ public abstract class FeatureModuleBase : IPlugin
         OnServerStarted(server);
     }
 
-    public List<Command> RegisterCommands()
+    public virtual List<Command> RegisterCommands()
     {
         var result = new List<Command>
         {

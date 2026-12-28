@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Versioned cross-repo contracts: feature IDs, activation modes, setting/action contracts.</Description>
+  </PropertyGroup>
+</Project>

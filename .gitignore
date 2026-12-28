@@ -1,9 +1,8 @@
-# Live git clones (full histories live here + at upstreams; snapshots under vendored/)
-/ducksoup/
-/plugins/
-/vSRO-ServerAddon/
-/sro_devkit/
-/platform/
+# Project working trees are now INCLUDED in the GitHub export (user-directed 2026-12-28).
+# Their .git histories stay local-only (upstream clones keep full histories upstream).
+# Build junk is excluded everywhere below.
+
+# Reference archive — excluded: license unverified (blocker B-5)
 /research/
 
 # Stray empty dir — intentionally not populated
@@ -12,6 +11,17 @@
 # Scratch
 /build/
 .upload-staging/
+
+# Build output junk (any depth) — verified no tracked files live under these names
+bin/
+obj/
+.vs/
+TestResults/
+artifacts/
+node_modules/
+dist/
+*.user
+*.suo
 
 # Editor/OS noise
 *.swp
