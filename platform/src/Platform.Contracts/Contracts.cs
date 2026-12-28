@@ -120,6 +120,11 @@ public sealed record SettingSnapshot
     public string? LastApplyResult { get; init; }          // null = never applied
     public DateTimeOffset? LastApplyAtUtc { get; init; }
     public long SavedRevision { get; init; }
+    /// <summary>Last saved revision confirmed by the trusted persistence sink/read; 0 = unknown/unconfirmed.</summary>
+    public long PersistedRevision { get; init; }
+    public string? LastPersistenceResult { get; init; }
+    public bool IsPersisted => SavedRevision > 0 && PersistedRevision == SavedRevision;
+
     public long EffectiveRevision { get; init; }
     public bool HasRuntimeAcknowledgement { get; init; }
     public bool IsEffective => HasRuntimeAcknowledgement && PendingActivation == ActivationMode.IMMEDIATE

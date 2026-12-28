@@ -1,0 +1,20 @@
+[
+  {
+    "path": "sro_devkit/client-resources/feature/old_underbar/Media/interface/underbar/ub_window_02.ddj",
+    "sha256": "0b8b7c5f2d7e191d1399f9eb2d35039d8d2fc1250ba50f7d46f9b08fabfbb05e",
+    "bytes": 20756,
+    "declared_remaining_bytes": 20744,
+    "actual_remaining_bytes": 20744,
+    "difference": 0,
+    "strict_valid_wrapper_length": true
+  },
+  {
+    "path": "sro_devkit/client-resources/feature/old_underbar/Media/interface/underbar/ub_new_mainbar2.ddj",
+    "sha256": "824ade4d6efe8302e5adb01b3dd7d8748959cafcfa5b27ac141a4dba3d35fd08",
+    "bytes": 27348,
+    "declared_remaining_bytes": 27592,
+    "actual_remaining_bytes": 27336,
+    "difference": 256,
+    "strict_valid_wrapper_length": false
+  }
+]

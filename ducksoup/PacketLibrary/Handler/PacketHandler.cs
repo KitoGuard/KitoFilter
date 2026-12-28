@@ -236,6 +236,10 @@ public class PacketHandler : IPacketHandler
         foreach (KeyValuePair<int, IBasePacketHandler> packetHandler in handler)
         {
             outcome = await packetHandler.Value.Handle(outcome, session);
+            // Security decisions are terminal: no later plugin may clear a denial, and dropped
+            // malformed typed packets must not be rebuilt/forwarded. Preserve the existing handlers.
+            if (outcome.ResultType == PacketResultType.Disconnect) return await _disconnectHandler.Handle(outcome, session);
+            if (outcome.ResultType == PacketResultType.Block) return await _blockHandler.Handle(outcome, session);
             // reset reader position, in case it was read before
             outcome.SetReaderPosition(0);
 
@@ -305,6 +309,10 @@ public class PacketHandler : IPacketHandler
         foreach (KeyValuePair<int, IBasePacketHandler> packetHandler in handler)
         {
             outcome = await packetHandler.Value.Handle(outcome, session);
+            // Security decisions are terminal: no later plugin may clear a denial, and dropped
+            // malformed typed packets must not be rebuilt/forwarded. Preserve the existing handlers.
+            if (outcome.ResultType == PacketResultType.Disconnect) return await _disconnectHandler.Handle(outcome, session);
+            if (outcome.ResultType == PacketResultType.Block) return await _blockHandler.Handle(outcome, session);
             // reset reader position, in case it was read before
             outcome.SetReaderPosition(0);
 

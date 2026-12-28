@@ -1,0 +1,16 @@
+{
+  "width": 800,
+  "height": 68,
+  "mipLevels": 1,
+  "format": "DXT1",
+  "payloadBytes": 27200,
+  "sha256": "824ade4d6efe8302e5adb01b3dd7d8748959cafcfa5b27ac141a4dba3d35fd08",
+  "validation": "DX9 format only; NOT client rendering",
+  "wrapper": "JMXVDDJ 1000",
+  "wrapperVersion": 3,
+  "bytes": 27348,
+  "declaredRemainingBytes": 27592,
+  "actualRemainingBytes": 27336,
+  "status": "LEGACY_LENGTH_MISMATCH",
+  "warning": "Diagnostic only: strict validation/packaging REJECTS this legacy length mismatch; original client behavior is unverified"
+}

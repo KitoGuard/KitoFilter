@@ -1,0 +1,33 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.cs(17,28): warning CS8618: Non-nullable property '_serverManager' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj]
+/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.cs(18,27): warning CS8618: Non-nullable property '_clientManager' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj]
+/home/user/repo/plugins/ClientlessLogin/ClientManager.cs(19,12): warning CS8618: Non-nullable field '_agentClient' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj]
+/home/user/repo/plugins/ClientlessLogin/ClientManager.cs(19,12): warning CS8618: Non-nullable field '_gatewayClient' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj]
+  ReplaceCaptcha -> /home/user/repo/plugins/ReplaceCaptcha/bin/Release/net10.0/ReplaceCaptcha.dll
+  ClientlessLogin -> /home/user/repo/plugins/ClientlessLogin/bin/Release/net10.0/ClientlessLogin.dll
+  AutoNotice -> /home/user/repo/plugins/AutoNotice/bin/Release/net10.0/AutoNotice.dll
+  DatabaseCommands -> /home/user/repo/plugins/DatabaseCommands/bin/Release/net10.0/DatabaseCommands.dll
+/home/user/repo/plugins/IPLimit/IPLimit.cs(40,80): warning CS8602: Dereference of a possibly null reference. [/home/user/repo/plugins/IPLimit/IPLimit.csproj]
+/home/user/repo/plugins/IPLimit/IPLimit.cs(40,115): warning CS8602: Dereference of a possibly null reference. [/home/user/repo/plugins/IPLimit/IPLimit.csproj]
+/home/user/repo/plugins/IPLimit/IPLimit.cs(20,28): warning CS8618: Non-nullable property '_serverManager' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [/home/user/repo/plugins/IPLimit/IPLimit.csproj]
+/home/user/repo/plugins/IPLimit/IPLimit.cs(21,28): warning CS8618: Non-nullable property '_sharedObjects' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [/home/user/repo/plugins/IPLimit/IPLimit.csproj]
+  IPLimit -> /home/user/repo/plugins/IPLimit/bin/Release/net10.0/IPLimit.dll
+  ExampleWebPlugin -> /home/user/repo/plugins/ExampleWebPlugin/bin/Release/net10.0/ExampleWebPlugin.dll
+  ExampleEvent -> /home/user/repo/plugins/ExampleEvent/bin/Release/net10.0/ExampleEvent.dll
+  WebAPI -> /home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/WebAPI.dll
+
+Build succeeded.
+
+/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.cs(17,28): warning CS8618: Non-nullable property '_serverManager' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj]
+/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.cs(18,27): warning CS8618: Non-nullable property '_clientManager' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj]
+/home/user/repo/plugins/ClientlessLogin/ClientManager.cs(19,12): warning CS8618: Non-nullable field '_agentClient' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj]
+/home/user/repo/plugins/ClientlessLogin/ClientManager.cs(19,12): warning CS8618: Non-nullable field '_gatewayClient' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj]
+/home/user/repo/plugins/IPLimit/IPLimit.cs(40,80): warning CS8602: Dereference of a possibly null reference. [/home/user/repo/plugins/IPLimit/IPLimit.csproj]
+/home/user/repo/plugins/IPLimit/IPLimit.cs(40,115): warning CS8602: Dereference of a possibly null reference. [/home/user/repo/plugins/IPLimit/IPLimit.csproj]
+/home/user/repo/plugins/IPLimit/IPLimit.cs(20,28): warning CS8618: Non-nullable property '_serverManager' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [/home/user/repo/plugins/IPLimit/IPLimit.csproj]
+/home/user/repo/plugins/IPLimit/IPLimit.cs(21,28): warning CS8618: Non-nullable property '_sharedObjects' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [/home/user/repo/plugins/IPLimit/IPLimit.csproj]
+    8 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.31

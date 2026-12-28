@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-28",
+  "scope": "four pinned foundation source trees, current product overlays; no target DB/client supplied",
+  "text_files_inspected": 1557,
+  "exact_vendor_table_names_found": 0,
+  "source_matches": [
+    {
+      "path": "sro_devkit/source/libs/ClientLib/src/GInterface.h",
+      "line": 282,
+      "text": "void ToggleGameGuide();"
+    },
+    {
+      "path": "sro_devkit/source/libs/ClientLib/src/GInterface.h",
+      "line": 285,
+      "text": "void ToggleGGuide(bool bVisible);"
+    },
+    {
+      "path": "sro_devkit/source/libs/ClientLib/src/GlobalDataManager.h",
+      "line": 83,
+      "text": "std::map<unsigned __int32, CGameGuideData *> m_gameGuideDataMap; //0x270"
+    },
+    {
+      "path": "sro_devkit/source/libs/ClientLib/src/GInterfaceWndRelation.cpp",
+      "line": 75,
+      "text": "HOOK_ORIGINAL_MEMBER(0x0079f690, &CGInterface::ToggleGameGuide);"
+    },
+    {
+      "path": "sro_devkit/source/libs/ClientLib/src/GInterfaceWndRelation.cpp",
+      "line": 76,
+      "text": "void CGInterface::ToggleGameGuide() {"
+    },
+    {
+      "path": "sro_devkit/source/libs/ClientLib/src/GInterfaceWndRelation.cpp",
+      "line": 78,
+      "text": "ToggleGGuide(true);"
+    },
+    {
+      "path": "sro_devkit/source/libs/ClientLib/src/GInterfaceWndRelation.cpp",
+      "line": 83,
+      "text": "ToggleGGuide(false);"
+    },
+    {
+      "path": "sro_devkit/source/libs/ClientLib/src/GInterfaceWndRelation.cpp",
+      "line": 87,
+      "text": "void CGInterface::ToggleGGuide(bool bVisible) {"
+    },
+    {
+      "path": "sro_devkit/source/libs/ClientLib/src/Data/GameGuideData.h",
+      "line": 6,
+      "text": "class CGameGuideData"
+    }
+  ],
+  "actual_db_schema": "B-2 NOT inspected; read-only metadata script prepared, not executed",
+  "actual_client_behavior": "B-3 NOT verified; native source entry points only",
+  "alternative_in_game_web_mechanism": "NOT designed or implemented"
+}

@@ -58,3 +58,7 @@ bool CIF<Name>::OnCreate(long ln) {
 ## Testing checklist per window (until a runtime environment exists, steps 1–6 are source-level)
 
 1. Compiles with fixtures (ABI asserts) green. 2. Registered via `RegisterObject`; class name appears in 2DT/ginterface exactly. 3. Resources merged into a *copy* of a customer Media.pk2 (never mutate originals). 4. Window opens/closes; focus + mouse input; repeated clicks. 5. Disconnect/malformed/unauthorized paths for any action behind buttons. 6. `OnUpdate()` contains no heavy work (doc warning: synchronous per-frame). 7. Client exits cleanly (no leak of created sections; `DeleteCreatedSection` available on `CIRMManager`).
+
+## Product-owned offline workflow update (2026-12-28)
+
+`platform/tools/client_resources.py` implements actual strict DDS/DDJ format inspection/wrap/extract, original-preserving 16-column TextData merge, resinfo section/ID checks and safe hash/baseline overlay packaging (41 tests). **Not native window/PK2 writer/2DT compiler or runtime ABI acceptance**. The pinned `ub_new_mainbar2.ddj` declares27592 remaining bytes vs actual27336 (256 mismatch), while DDS body is valid800×68DXT1; strict packaging rejects it and diagnostic mode does not approve/repair it. Original untouched. Updated exact source report/evidence in `Documentation/Release/CLIENT_RESOURCE_DELTA_TOOLING.md` and `reports/evidence/2026-12-28-devkit-ddj-wrapper-inspection.json`.

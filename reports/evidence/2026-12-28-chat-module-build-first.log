@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /home/user/repo/platform/src/Modules/ChatFloodModule/ChatFloodModule.csproj (in 294 ms).
+  2 of 3 projects are up-to-date for restore.
+  Platform.Contracts -> /home/user/repo/platform/src/Platform.Contracts/bin/Release/net10.0/Platform.Contracts.dll
+  Platform.DuckSoup -> /home/user/repo/platform/src/Platform.DuckSoup/bin/Release/net10.0/Platform.DuckSoup.dll
+  ChatFloodModule -> /home/user/repo/platform/src/Modules/ChatFloodModule/bin/Release/net10.0/ChatFloodModule.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.63

@@ -78,7 +78,7 @@ DuckSoup working directory/
   plugins/ManagementPanel/{ManagementPanel.dll, plugin.json, dependencies}
 ```
 
-Use the same product contract assembly version across core/modules. Prefer a single host-resolved shared contract; never mix the old 0.1.0 contract archive with current 0.2.0-alpha1 assemblies. Do not pack or push to upstream.
+Use the same product contract assembly version across core/modules. Prefer a single host-resolved shared contract; never mix the old 0.1.0 contract archive with current 0.2.0-alpha2 assemblies. Do not pack or push to upstream.
 
 Module settings are hydrated from their **installation-scoped** saved records before owner startup. Persisted old-process acknowledgments are not trusted; the current owner must apply/ack again. Failed hydration cannot silently start default runtime. A text provider can acknowledge its config independently of successful packet delivery; interval changes remain pending until actual filter restart/owner scheduler startup. Zero-recipient notice submission fails honestly.
 
@@ -97,3 +97,9 @@ dotnet run --project src/Platform.Tools -c Release -- rollback migrations 3 --co
 ## 9. Acceptance still required
 
 Isolated SQL migration/apply/rollback and permission tests; real core load/reload/dispose; persistence hydration/restart; entitlement expiry/revocation; multi-installation separation; concurrent SQL reservation and uncertain completion; real notice packets/client rendering; HTTPS/certificate/trusted-proxy posture; load/failure/recovery tests; B-4 legacy API compatibility; B-6 full license review. Native menus/icons/windows/assets and signed updater/release rollout remain separate incomplete workstreams.
+
+## 10. Current chat/persistence slice (2026-12-28)
+
+A matching `plugins/ChatFloodModule/` output + plugin.json can be staged beside NoticeModule; its six generic CMP settings require SEC-019 entitlement and CustomerAdmin. Real packet owner acknowledgment is required; no host means pending/unavailable. It reuses vSRO 1.188 0x7025, never sends a fabricated 0xB025 reply. Client unlock/feedback and broader login/registration/events remain B-3/incomplete, so do not enable in production from source tests alone. Runtime security audit queue is bounded/best-effort and reports dropped/failed writes; it is NOT transactional admin audit or a guaranteed event-delivery system.
+
+`PersistedRevision`/`IsPersisted` and last-persistence result now show DB-confirmed saved revisions independently of local saved/effective/ack state. A failed/conflicting write can leave an owner-applied value in memory; it is displayed as unconfirmed/InDoubt, not durable success. Readiness checks real minimum control tables/columns/common grants/current journal count, not full schema checksums or live game health. Final verification: 246 managed + 41 resource tests; raw GS queue still unexposed. See current execution report for exact gates.

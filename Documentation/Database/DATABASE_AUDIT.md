@@ -31,7 +31,7 @@ Tables (from `API/Database/Context/DuckSoup.cs` + entities):
 
 EF migrations exist: `API/Database/Migrations/20230113152954_initial.cs` → `20230802152022_2023_08_02_1.cs` (+ `DuckSoupModelSnapshot.cs`). WebApiPlugin README states core seeds default `CorsOrigin` rows on first migrate and the plugin keeps its own `AuditEntry` table in the **plugin** context, migrated on plugin load.
 
-**Product-DB gaps vs AGENT.md §3.2:** no feature-state, schedules-beyond-events, audit (core), licensing/tenant/customer, runtime-status, or migration-framework tables yet — the product-owned **Filter DB** required by AGENT.md (configuration, feature state, audit, licensing references, plugin metadata) is `MISSING` and is the next planned schema workstream.
+**Product-DB gaps vs AGENT.md §3.2:** no feature-state, schedules-beyond-events, audit (core), licensing/tenant/customer, runtime-status, or migration-framework tables yet — the old DuckSoup context itself lacks these product tables; the separate product **Filter DB now exists as source** (0001/0002/0003 + production static DAO), with real SQL acceptance B-2. This is not an invitation to place product tables in the game DB.
 
 ## 3. Original game DB access from the product — `SOURCE_EXTRACTED`
 
@@ -74,3 +74,11 @@ The separate product Filter DB **is present in source**, not missing: `platform/
 Pre-extension findings: multi-batch migrations and journal were not atomic; planning wrote DDL; 0001 rollback omitted `filter.AuditRecord` and dropped the journal prematurely. Fix these with transaction-scoped executor tests before new additive migrations. Never edit 0001 forward SQL/checksum. Original game DB mappings (270 entities) are source mappings, **not a verified customer schema**. Historical OpenVSRO reference is unavailable in this export and remains reference-only.
 
 `AppManager.cpp:570–1006` raw game queue has no transactional claim or authoritative deduplication; mutates native objects before a separate result update. A crash between those steps can replay a grant. No live item/currency grant is exposed through this queue until B-1/B-2/B-3 and a native duplicate-safe protocol are satisfied.
+
+## Current control/runtime-security/persistence audit (2026-12-28)
+
+Separate Filter DB has paired 0003 identity/grants/sessions/installations/licenses/operations/audit source; fixed scopes and tenant-qualified FK constraints; application CMP/CAP roles with explicit denial, privileged offline provisioning and verified encrypted SQL guard. These are compiled/unit/source reviewed, **not SQL Server run**. Minimum readiness checks current journal count and actual control tables/columns/common grants, not full schema checksums/game health.
+
+Saved DB revision/value is confirmed explicitly after the Serializable upsert; zero-row/stale/same-revision conflicting values cannot be called persisted solely because commit succeeded. Binary value/length/null comparison avoids SQL case/trailing-space ambiguity. Runtime memory confirmation fields are separate from old-process DB acknowledgment metadata. `ISecurityAuditPersistence` writes content-free events to scoped `control.Audit`; trusted installation wrapper sets customer/install. Packet path uses a bounded best-effort queue and never waits on SQL; dropped/failed delivery is not durable admin audit. No game/player table mutation was added.
+
+Actual `_RefGameGuides`/`_RefWebInterface` schema remains unknown B-2. A SELECT-only metadata inspector is prepared under `platform/installation/`, not executed. Existing addon directly calls CGObjPC from DatabaseFetchThread then separately updates Action_Result, not deletes rows; claim/game-thread/crash/dedup proof still missing. Source report: `SERVER_ADDON_AUTHORITATIVE_EXECUTION_GATE.md`.

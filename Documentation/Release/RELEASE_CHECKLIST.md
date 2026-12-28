@@ -1,6 +1,6 @@
 # RELEASE_CHECKLIST.md
 
-Status: **DESIGNED** — release engineering does not exist yet; this checklist is the binding gate sequence. Every item must be executed (not assumed) before a release claim; failures are recorded, never hidden (AGENT.md §16).
+Status: **IN_PROGRESS / release gates open** — source verification/offline provisioning/migration/resource tools exist, but no signed installer/updater/release; this checklist is the binding gate sequence. Every item must be executed (not assumed) before a release claim; failures are recorded, never hidden (AGENT.md §16).
 Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (step 9–10), §14, §16, §12 (licensing).
 
 ## 0. Preconditions (all mandatory, all currently open)
@@ -10,7 +10,7 @@ Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (step 9–10),
 - [ ] B-3 inputs available (vSRO 1.188 client/server binaries) — runtime packet/client verification.
 - [ ] B-5 resolved (OpenVSRO archive license) or archive permanently excluded (currently excluded from all release artifacts).
 - [ ] B-6 resolved (DBAD commercial-redistribution review for ducksoup + sro_devkit; plugins repo has **no license in-tree** — must be resolved before any redistribution).
-- [ ] B-7 resolved (vulnerable transitive `System.Security.Cryptography.Pkcs 9.0.4` audited/fixed).
+- [ ] B-7 release artifact gate: current graphs are serviced/zero findings; old feed/output is not patched and must not enter any release.
 
 ## 1. Source freeze and audits
 
@@ -26,7 +26,7 @@ Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (step 9–10),
 
 ## 3. Tests
 
-- [ ] `dotnet test platform.slnx -c Release` full green; evidence recorded in `Testing/TEST_PLAN.md` §5 update log (suite, counts, date, commit).
+- [x] Current source `dotnet test platform.slnx -c Release` green (246/246) + 41 resource tests; final evidence recorded in `Testing/TEST_PLAN.md` §5 update log (suite, counts, date, commit).
 - [ ] Migration dry-run + rollback on B-2 staging; dead-letter/idempotency exercised against real DB.
 - [ ] Client UI per-window checklist (B-1/B-3) — no source-level-only claims for a release.
 
@@ -50,3 +50,5 @@ Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (step 9–10),
 ## 7. Update log
 
 - 2026-12-27: created as the gate sequence; every box currently open — no release claim may cite this file until boxes carry execution evidence.
+
+- 2026-12-28: source verifier records clean platform/core/plugins builds (0 errors), 246 managed + 41 resource tests, zero current transitive findings, exact source fingerprints and immutable 0001 hash. **This checks source gates only**, not clean customer installation/native/client/SQL/rollback/licensing/release acceptance. Platform now includes current foundation projects for packet tests; inherited warnings persist and are reported in build-summary.json. Final evidence: `reports/evidence/milestone3-final-2026-12-28/`.

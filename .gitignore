@@ -27,3 +27,8 @@ dist/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Python validation/test cache (no generated code in source snapshots)
+__pycache__/
+*.py[cod]
+.pytest_cache/

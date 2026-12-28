@@ -68,3 +68,11 @@ The same applies to `Platform.DuckSoup` runtime loading (B-2) and to DevKit/Serv
 Current contract/product library version **0.2.0-alpha1**, control-v1.1; old feed archives are retained as historical baseline and are **not overwritten**. All product core/modules must share current contracts. `SettingSnapshot` includes independent saved/effective revisions and runtime acknowledgment; saves alone do not apply settings. Startup restores installation-scoped saved data before owner apply. Test-only stores exist **only under tests/** and are never deployed by either panel.
 
 Full current managed suite: **175** tests (38 + 67 + 70), including local real Kestrel/cookie/CSRF HTTP tests. Actual SQL Server, permissions and game/native runtime acceptance remain B-1/B-2/B-3. Licensing/release gates remain; this is not a production release. `scripts/verify-source.sh` records repeatable clean-build/test/security evidence.
+
+## Current packet/resource milestone (2026-12-28)
+
+Current libraries/contracts **0.2.0-alpha2**. Managed suite **246** (38 + 73 + 82 + 53), offline resources **41**; source verifier records clean platform/core/plugins builds and zero current dependency findings in a NEW exclusive evidence directory. The platform solution includes current foundation projects mapped to Release for real packet tests—never silently relies on Debug/historical feed handlers.
+
+`ChatFloodModule` alpha1 is the SEC-019 chat/global **IN_PROGRESS slice**, not the whole anti-flood family. Existing typed0x7025 only, bounded monotonic/session budgets, strict framing/terminal denial, real generic CMP owner settings and bounded best-effort scoped audit; no fake0xB025/native/GS mutation. Client unlock/feedback/login/registration/events remain incomplete/B-3. Saved config, confirmed `PersistedRevision` and effective owner acknowledgment are independent; failed DB write is InDoubt, not fake durable success.
+
+`tools/client_resources.py` provides real offline strict DDS/DDJ/resinfo/TextData/hash/overlay safety, **not a PK2 writer/2DT compiler/native window**. Actual pinned DDJ mismatch is strict-rejected and diagnostics-only, original untouched. Detailed physical report: `Documentation/Engineering/EXECUTION_REPORT_2026-12-28.md`; full SQL/native/core/game/license/installer release gates remain open.

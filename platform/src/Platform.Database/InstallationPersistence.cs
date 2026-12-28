@@ -3,7 +3,7 @@ using Platform.Contracts;
 namespace Platform.Database;
 
 /// <summary>Bind product module settings to the trusted installation; never accept a browser-selected scope.</summary>
-public sealed class InstallationPersistence(InstallationScope scope, IPersistence inner) : IPersistence, ISettingPersistenceReader
+public sealed class InstallationPersistence(InstallationScope scope, IPersistence inner) : IPersistence, ISettingPersistenceReader, ISecurityAuditPersistence
 {
     private readonly string _scopeId = scope.CustomerId > 0 && scope.InstallationId != Guid.Empty
         ? scope.InstallationId.ToString("N") : throw new ArgumentException("A fixed installation scope is required.");
@@ -14,4 +14,7 @@ public sealed class InstallationPersistence(InstallationScope scope, IPersistenc
     public Task<IReadOnlyList<SettingSnapshot>> LoadSettingSnapshotsAsync(string feature, string scopeType, string scopeId, CancellationToken ct)
         => inner is ISettingPersistenceReader reader ? reader.LoadSettingSnapshotsAsync(feature, "Server", _scopeId, ct)
             : throw new InvalidOperationException("The configured persistence does not support startup hydration.");
+    public Task<PersistenceOutcome> SaveSecurityAuditAsync(SecurityAuditEvent audit, int customerId, Guid installationId, CancellationToken ct)
+        => inner is ISecurityAuditPersistence sink ? sink.SaveSecurityAuditAsync(audit, scope.CustomerId, scope.InstallationId, ct)
+            : Task.FromResult(PersistenceOutcome.Skip("configured-persistence-has-no-security-audit-sink"));
 }

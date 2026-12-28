@@ -1,0 +1,43 @@
+ M .gitignore
+ M Documentation/Architecture/WEB_INTERFACE_INTEGRATION.md
+ M ducksoup/PacketLibrary/Handler/PacketHandler.cs
+ M ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs
+ M platform/Directory.Build.props
+ M platform/platform.slnx
+ M platform/scripts/verify-source.sh
+ M platform/src/Platform.Contracts/Contracts.cs
+ M platform/src/Platform.ControlPlane.Web/ui/panel.html
+ M platform/src/Platform.ControlPlane.Web/ui/panel.js
+ M platform/src/Platform.Database/FilterDbPersistence.cs
+ M platform/src/Platform.Database/InstallationPersistence.cs
+ M platform/src/Platform.DuckSoup/FeatureModuleBase.cs
+ M platform/src/Platform.DuckSoup/SettingResolver.cs
+?? Documentation/Architecture/SERVER_ADDON_AUTHORITATIVE_EXECUTION_GATE.md
+?? Documentation/Features/SEC-019_CHAT_FLOOD_SLICE.md
+?? Documentation/Release/CLIENT_RESOURCE_DELTA_TOOLING.md
+?? platform/installation/inspect_vsro_web_interface.readonly.sql
+?? platform/src/Modules/ChatFloodModule/
+?? platform/src/Platform.Contracts/SecurityAudit.cs
+?? platform/src/Platform.DuckSoup/BoundedSecurityAudit.cs
+?? platform/tests/Platform.DuckSoup.Tests/PersistenceTruthTests.cs
+?? platform/tests/Platform.PacketIntegration.Tests/
+?? platform/tools/
+?? reports/evidence/2026-12-28-cap-browser-check.json
+?? reports/evidence/2026-12-28-cap-preview-headers.txt
+?? reports/evidence/2026-12-28-cap-preview-health.json
+?? reports/evidence/2026-12-28-cap-sql-blocked-browser.png
+?? reports/evidence/2026-12-28-chat-module-build-first.log
+?? reports/evidence/2026-12-28-chat-tests-corrected.log
+?? reports/evidence/2026-12-28-chat-tests-first.log
+?? reports/evidence/2026-12-28-client-resource-tests-corrected.log
+?? reports/evidence/2026-12-28-client-resource-tests-final.log
+?? reports/evidence/2026-12-28-client-resource-tests-first.log
+?? reports/evidence/2026-12-28-ddj-legacy-diagnostic.json
+?? reports/evidence/2026-12-28-ddj-legacy-strict-rejection.log
+?? reports/evidence/2026-12-28-ddj-strict-inspection.json
+?? reports/evidence/2026-12-28-devkit-ddj-wrapper-inspection.json
+?? reports/evidence/2026-12-28-feature-verification.log
+?? reports/evidence/2026-12-28-web-interface-source-investigation.json
+?? reports/evidence/chat-corrected-tests/
+?? reports/evidence/chat-first-tests/
+?? reports/evidence/feature-verification-2026-12-28/

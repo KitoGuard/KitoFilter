@@ -1,6 +1,6 @@
 # INSTALLER_UPDATER_ROLLBACK.md
 
-Status: **RESEARCH/DESIGNED** — requirements and design decisions recorded; **nothing implemented yet** (roadmap step 9). No installer code exists; this document is the contract for it, and explicitly lists what is NOT built so no success is ever claimed prematurely (AGENT.md §16).
+Status: **IN_PROGRESS / production tooling incomplete** — real offline migration/provisioning, source verification and safe resource-delta tools now exist; a general installer/updater is still absent (roadmap step 9). this document is the contract for it, and explicitly lists what is NOT built so no success is ever claimed prematurely (AGENT.md §16).
 Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (steps 9–10), §14 (item 11), §16.
 
 ## 1. Required capabilities (from the roadmap)
@@ -39,7 +39,7 @@ Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (steps 9–10)
 
 ## 5. Explicitly NOT implemented (honesty list)
 
-- No installer exists. No updater exists. No signed manifests. No channel infrastructure in CAP (CAP itself is `RESEARCH`).
+- No installer exists. No updater exists. No signed manifests. No channel infrastructure in CAP (CAP source/backend/UI now exists for customers/installations/licensing only).
 - No staging rehearsal has ever been executed (requires B-1/B-2/B-3).
 - Therefore **no installation/update/rollback claim may appear in any status until items above exist and the checklist §6 rehearsal is executed.**
 
@@ -50,3 +50,7 @@ Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (steps 9–10)
 ## 7. Source tooling update (2026-12-28)
 
 The old "nothing implemented" statement is historical: offline `Platform.Tools` migration/provisioning and reproducible `scripts/verify-source.sh` now exist, plus `CONTROL_PLANE_STAGING_GUIDE.md` and restricted SQL-role script. Both panel source/UI hosts now exist; CAP release/channel rollout and a general installer/updater/signed manifest are still NOT implemented. No DB rollback rehearsal or native/client installation has been executed. Source test evidence cannot waive B-1/B-2/B-3/B-6 or authorize a production release.
+
+## 8. Resource/source milestone (2026-12-28)
+
+`platform/tools/client_resources.py` now validates known DDS/DDJ/resinfo/TextData, preserves customer originals, verifies case-insensitive baseline hashes and creates exclusive deterministic **overlay zips**, not Media.pk2 patches or signed installers. Actual pinned DDJ length discrepancy is strict-rejected/diagnostic-only; no original asset is repaired. `verify-source.sh` refuses existing evidence directories, records exact source fingerprints, clean builds/tests/audits and 0001 immutability. Current result: 246 managed + 41 resource tests, zero failures/current vulnerability findings. SQL/native install/rollback remains unexecuted; general updater/release/channel/rollout still absent.

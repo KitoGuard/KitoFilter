@@ -1,0 +1,77 @@
+ M .gitignore
+ M AGENT_STATUS.md
+ M Documentation/Architecture/CUSTOMER_AND_CENTRAL_PANEL_BOUNDARIES.md
+ M Documentation/Architecture/FEATURE_SIDE_DEPENDENCY_MATRIX.md
+ M Documentation/Architecture/PRODUCT_ARCHITECTURE.md
+ M Documentation/Architecture/RUNTIME_CONFIGURATION_ACTIVATION.md
+ M Documentation/Architecture/WEB_INTERFACE_INTEGRATION.md
+ M Documentation/Database/DATABASE_AUDIT.md
+ M Documentation/Database/DATABASE_MIGRATIONS.md
+ M Documentation/Engineering/EXECUTION_CHECKLIST.md
+ M Documentation/Engineering/REPOSITORY_AUDIT.md
+ M Documentation/Features/FEATURE_CATALOG.md
+ M Documentation/Release/CONTROL_PLANE_STAGING_GUIDE.md
+ M Documentation/Release/INSTALLER_UPDATER_ROLLBACK.md
+ M Documentation/Release/RELEASE_CHECKLIST.md
+ M Documentation/Testing/TEST_PLAN.md
+ M docs/architecture/FEATURE_TO_CLIENT_RESOURCE_MATRIX.md
+ M docs/audit/SRO_DEVKIT_NATIVE_UI_WORKFLOW.md
+ M ducksoup/PacketLibrary/Handler/PacketHandler.cs
+ M ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs
+ M platform/Directory.Build.props
+ M platform/README.md
+ M platform/platform.slnx
+ M platform/scripts/verify-source.sh
+ M platform/src/ManagementPanel/ManagementPanelPlugin.cs
+ M platform/src/Platform.Contracts/Contracts.cs
+ M platform/src/Platform.ControlPlane.Web/ui/panel.html
+ M platform/src/Platform.ControlPlane.Web/ui/panel.js
+ M platform/src/Platform.Database/FilterDbPersistence.cs
+ M platform/src/Platform.Database/InstallationPersistence.cs
+ M platform/src/Platform.Database/SqlControlStore.cs
+ M platform/src/Platform.DuckSoup/FeatureModuleBase.cs
+ M platform/src/Platform.DuckSoup/SettingResolver.cs
+ M platform/tests/Platform.ControlPlane.Tests/Platform.ControlPlane.Tests.csproj
+ M reports/IMPLEMENTATION_TRACKER.md
+?? Documentation/Architecture/SERVER_ADDON_AUTHORITATIVE_EXECUTION_GATE.md
+?? Documentation/Engineering/EXECUTION_REPORT_2026-12-28.md
+?? Documentation/Features/SEC-019_CHAT_FLOOD_SLICE.md
+?? Documentation/Release/CLIENT_RESOURCE_DELTA_TOOLING.md
+?? platform/installation/inspect_vsro_web_interface.readonly.sql
+?? platform/src/Modules/ChatFloodModule/
+?? platform/src/Platform.Contracts/SecurityAudit.cs
+?? platform/src/Platform.DuckSoup/BoundedSecurityAudit.cs
+?? platform/tests/Platform.ControlPlane.Tests/PanelLifecycleTests.cs
+?? platform/tests/Platform.ControlPlane.Tests/SqlBoundaryGuardTests.cs
+?? platform/tests/Platform.ControlPlane.Tests/SqlSourceTruthTests.cs
+?? platform/tests/Platform.DuckSoup.Tests/PersistenceTruthTests.cs
+?? platform/tests/Platform.PacketIntegration.Tests/
+?? platform/tools/
+?? reports/evidence/2026-12-28-boundary-tests-final.log
+?? reports/evidence/2026-12-28-cap-browser-check.json
+?? reports/evidence/2026-12-28-cap-preview-headers.txt
+?? reports/evidence/2026-12-28-cap-preview-health.json
+?? reports/evidence/2026-12-28-cap-sql-blocked-browser.png
+?? reports/evidence/2026-12-28-chat-module-build-first.log
+?? reports/evidence/2026-12-28-chat-tests-corrected.log
+?? reports/evidence/2026-12-28-chat-tests-first.log
+?? reports/evidence/2026-12-28-client-resource-tests-boundary-final.log
+?? reports/evidence/2026-12-28-client-resource-tests-corrected.log
+?? reports/evidence/2026-12-28-client-resource-tests-final.log
+?? reports/evidence/2026-12-28-client-resource-tests-first.log
+?? reports/evidence/2026-12-28-ddj-legacy-diagnostic.json
+?? reports/evidence/2026-12-28-ddj-legacy-strict-rejection.log
+?? reports/evidence/2026-12-28-ddj-strict-inspection.json
+?? reports/evidence/2026-12-28-devkit-ddj-wrapper-inspection.json
+?? reports/evidence/2026-12-28-feature-tests-final.log
+?? reports/evidence/2026-12-28-feature-verification.log
+?? reports/evidence/2026-12-28-milestone3-final.log
+?? reports/evidence/2026-12-28-milestone3-verification.log
+?? reports/evidence/2026-12-28-web-interface-source-investigation.json
+?? reports/evidence/boundary-final-tests/
+?? reports/evidence/chat-corrected-tests/
+?? reports/evidence/chat-first-tests/
+?? reports/evidence/feature-final-tests/
+?? reports/evidence/feature-verification-2026-12-28/
+?? reports/evidence/milestone3-final-2026-12-28/
+?? reports/evidence/milestone3-verification-2026-12-28/

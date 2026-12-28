@@ -20,6 +20,7 @@ namespace Platform.DuckSoup;
 public abstract class FeatureModuleBase : IPlugin, IControlFeatureModule
 {
     private bool _disposed;
+    public bool RuntimeInitialized { get; private set; }
     private readonly SemaphoreSlim _controlSaveGate = new(1, 1);
     public bool IsDisposed => _disposed;
     public virtual bool ControlHostAvailable => false;
@@ -87,10 +88,12 @@ public abstract class FeatureModuleBase : IPlugin, IControlFeatureModule
         }
         OnSettingsRestored();
         OnEnabled();
+        RuntimeInitialized = true;
     }
 
     public void OnServerStart(IAsyncServer server)
     {
+        if (_disposed || !RuntimeInitialized) return;
         Log.Information("[{0}] server attach: {1} ({2})", Name, server.Service.Name, server.Service.ServiceId);
         OnServerStarted(server);
     }
@@ -145,6 +148,8 @@ public abstract class FeatureModuleBase : IPlugin, IControlFeatureModule
             var descriptor = Settings.FindDescriptor(featureId, key)!;
             var snapshot = Settings.Resolve(featureId, key)!;
             var outcome = await Persistence.SaveSettingSnapshotAsync(descriptor, snapshot, "Global", string.Empty, ct);
+            Settings.RecordPersistenceOutcome(featureId, key, snapshot.SavedRevision, outcome);
+            snapshot = Settings.Resolve(featureId, key)!;
             if (!outcome.Succeeded) return new RuntimeResult(ControlOperationState.InDoubt, "setting-save-not-durable", snapshot);
             return new RuntimeResult(snapshot.IsEffective ? ControlOperationState.Succeeded : ControlOperationState.SavedPending,
                 snapshot.IsEffective ? "saved-and-owner-acknowledged" : "saved-awaiting-runtime-boundary", snapshot);

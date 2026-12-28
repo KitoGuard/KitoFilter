@@ -91,13 +91,45 @@ public sealed class SqlControlStore(string connectionString) : IControlStore
         await Execute(c, null, "UPDATE control.Session SET ElevatedUntilUtc=@until WHERE SessionId=@id AND Revoked=0 AND ExpiresAtUtc>SYSUTCDATETIME();", ct,
             ("@id", sessionId), ("@until", untilUtc.UtcDateTime));
     }
+    // Minimum real control-store readiness, not game/native/schema-checksum/release acceptance.
+    public const string ReadinessSql = """
+        SELECT CASE WHEN (SELECT COUNT(*) FROM platform.__SchemaMigration)=3
+        AND (SELECT COUNT(*) FROM platform.__SchemaMigration WHERE MigrationId IN (1,2,3))=3
+        AND OBJECT_ID(N'control.Installation',N'U') IS NOT NULL
+        AND OBJECT_ID(N'control.Operator',N'U') IS NOT NULL
+        AND OBJECT_ID(N'control.OperatorGrant',N'U') IS NOT NULL
+        AND OBJECT_ID(N'control.Session',N'U') IS NOT NULL
+        AND OBJECT_ID(N'control.LicenseBinding',N'U') IS NOT NULL
+        AND OBJECT_ID(N'control.LicenseEntitlement',N'U') IS NOT NULL
+        AND OBJECT_ID(N'control.Operation',N'U') IS NOT NULL
+        AND OBJECT_ID(N'control.Audit',N'U') IS NOT NULL
+        AND COL_LENGTH(N'control.Session',N'ElevatedUntilUtc') IS NOT NULL
+        AND COL_LENGTH(N'control.LicenseBinding',N'CustomerId') IS NOT NULL
+        AND HAS_PERMS_BY_NAME(N'control.Operator','OBJECT','SELECT')=1
+        AND HAS_PERMS_BY_NAME(N'control.OperatorGrant','OBJECT','SELECT')=1
+        AND HAS_PERMS_BY_NAME(N'control.Session','OBJECT','SELECT')=1
+        AND HAS_PERMS_BY_NAME(N'control.Session','OBJECT','INSERT')=1
+        AND HAS_PERMS_BY_NAME(N'control.Session','OBJECT','UPDATE')=1
+        AND HAS_PERMS_BY_NAME(N'control.Operation','OBJECT','SELECT')=1
+        AND HAS_PERMS_BY_NAME(N'control.Operation','OBJECT','INSERT')=1
+        AND HAS_PERMS_BY_NAME(N'control.Operation','OBJECT','UPDATE')=1
+        AND HAS_PERMS_BY_NAME(N'control.Audit','OBJECT','SELECT')=1
+        AND HAS_PERMS_BY_NAME(N'control.Audit','OBJECT','INSERT')=1
+        AND HAS_PERMS_BY_NAME(N'control.Installation','OBJECT','SELECT')=1
+        AND HAS_PERMS_BY_NAME(N'filter.Customer','OBJECT','SELECT')=1
+        AND HAS_PERMS_BY_NAME(N'filter.LicenseRef','OBJECT','SELECT')=1
+        AND HAS_PERMS_BY_NAME(N'control.LicenseBinding','OBJECT','SELECT')=1
+        AND HAS_PERMS_BY_NAME(N'control.LicenseEntitlement','OBJECT','SELECT')=1
+        THEN 1 ELSE 0 END;
+        """;
+
     public async Task<bool> IsReadyAsync(CancellationToken ct)
     {
         try
         {
             await using var c = await OpenAsync(ct);
-            var ready = await Scalar(c, null, "SELECT COUNT(*) FROM platform.__SchemaMigration WHERE MigrationId IN (1,2,3)", ct);
-            return Convert.ToInt32(ready) == 3;
+            var ready = await Scalar(c, null, ReadinessSql, ct);
+            return Convert.ToInt32(ready) == 1;
         }
         catch (SqlException) { return false; }
     }

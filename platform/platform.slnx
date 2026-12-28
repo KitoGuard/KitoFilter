@@ -1,4 +1,12 @@
 <Solution>
+  <!-- Current foundation source is required for real packet tests; map Release explicitly rather than
+       silently using Debug for out-of-solution project references or historical feed handlers. -->
+  <Folder Name="/integration-foundations/">
+    <Project Path="../ducksoup/API/API.csproj" />
+    <Project Path="../ducksoup/Database/Database.csproj" />
+    <Project Path="../ducksoup/PacketLibrary/PacketLibrary.csproj" />
+    <Project Path="../ducksoup/SilkroadSecurityAPI/SilkroadSecurityAPI.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/ManagementPanel/ManagementPanel.csproj" />
     <Project Path="src/CentralAdminPanel/CentralAdminPanel.csproj" />
@@ -11,8 +19,10 @@
   </Folder>
   <Folder Name="/src/Modules/">
     <Project Path="src/Modules/NoticeModule/NoticeModule.csproj" />
+    <Project Path="src/Modules/ChatFloodModule/ChatFloodModule.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Platform.PacketIntegration.Tests/Platform.PacketIntegration.Tests.csproj" />
     <Project Path="tests/Platform.ControlPlane.Tests/Platform.ControlPlane.Tests.csproj" />
     <Project Path="tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj" />
     <Project Path="tests/Platform.Tests/Platform.Tests.csproj" />

@@ -1,0 +1,218 @@
+Build started 12/28/2026 18:32:45.
+     1>Project "/home/user/repo/plugins/plugins.sln" on node 1 (Clean target(s)).
+     1>ValidateSolutionConfiguration:
+         Building solution configuration "Release|Any CPU".
+     1>Project "/home/user/repo/plugins/plugins.sln" (1) is building "/home/user/repo/plugins/ExampleEvent/ExampleEvent.csproj" (2) on node 1 (Clean target(s)).
+     2>CoreClean:
+         Deleting file "/home/user/repo/plugins/ExampleEvent/bin/Release/net10.0/ExampleEvent.deps.json".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/bin/Release/net10.0/ExampleEvent.dll".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/bin/Release/net10.0/ExampleEvent.pdb".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/obj/Release/net10.0/ExampleEvent.csproj.AssemblyReference.cache".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/obj/Release/net10.0/ExampleEvent.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/obj/Release/net10.0/ExampleEvent.AssemblyInfoInputs.cache".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/obj/Release/net10.0/ExampleEvent.AssemblyInfo.cs".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/obj/Release/net10.0/ExampleEvent.csproj.CoreCompileInputs.cache".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/obj/Release/net10.0/ExampleEvent.sourcelink.json".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/obj/Release/net10.0/ExampleEvent.dll".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/obj/Release/net10.0/refint/ExampleEvent.dll".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/obj/Release/net10.0/ExampleEvent.pdb".
+         Deleting file "/home/user/repo/plugins/ExampleEvent/obj/Release/net10.0/ref/ExampleEvent.dll".
+     2>Done Building Project "/home/user/repo/plugins/ExampleEvent/ExampleEvent.csproj" (Clean target(s)).
+     1>Project "/home/user/repo/plugins/plugins.sln" (1) is building "/home/user/repo/plugins/ExampleWebPlugin/ExampleWebPlugin.csproj" (3) on node 1 (Clean target(s)).
+     3>CoreClean:
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/bin/Release/net10.0/ExampleWebPlugin.deps.json".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/bin/Release/net10.0/ExampleWebPlugin.dll".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/bin/Release/net10.0/ExampleWebPlugin.pdb".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/obj/Release/net10.0/ExampleWebPlugin.csproj.AssemblyReference.cache".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/obj/Release/net10.0/ExampleWebPlugin.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/obj/Release/net10.0/ExampleWebPlugin.AssemblyInfoInputs.cache".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/obj/Release/net10.0/ExampleWebPlugin.AssemblyInfo.cs".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/obj/Release/net10.0/ExampleWebPlugin.csproj.CoreCompileInputs.cache".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/obj/Release/net10.0/ExampleWebPlugin.sourcelink.json".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/obj/Release/net10.0/ExampleWebPlugin.dll".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/obj/Release/net10.0/refint/ExampleWebPlugin.dll".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/obj/Release/net10.0/ExampleWebPlugin.pdb".
+         Deleting file "/home/user/repo/plugins/ExampleWebPlugin/obj/Release/net10.0/ref/ExampleWebPlugin.dll".
+     3>Done Building Project "/home/user/repo/plugins/ExampleWebPlugin/ExampleWebPlugin.csproj" (Clean target(s)).
+     1>Project "/home/user/repo/plugins/plugins.sln" (1) is building "/home/user/repo/plugins/Web/WebAPI/WebAPI.csproj" (4) on node 2 (Clean target(s)).
+     4>CoreClean:
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/WebAPI.deps.json".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/WebAPI.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/WebAPI.pdb".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Azure.Core.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Azure.Identity.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/ConcurrentCollections.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/API.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Database.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/PacketLibrary.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/IpMatcher.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/LanguageExt.Core.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/McMaster.NETCore.Plugins.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Bcl.AsyncInterfaces.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Bcl.Cryptography.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Data.SqlClient.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.EntityFrameworkCore.dll".
+     1>Project "/home/user/repo/plugins/plugins.sln" (1) is building "/home/user/repo/plugins/IPLimit/IPLimit.csproj" (5) on node 1 (Clean target(s)).
+     5>CoreClean:
+         Deleting file "/home/user/repo/plugins/IPLimit/bin/Release/net10.0/IPLimit.deps.json".
+         Deleting file "/home/user/repo/plugins/IPLimit/bin/Release/net10.0/IPLimit.dll".
+         Deleting file "/home/user/repo/plugins/IPLimit/bin/Release/net10.0/IPLimit.pdb".
+         Deleting file "/home/user/repo/plugins/IPLimit/obj/Release/net10.0/IPLimit.csproj.AssemblyReference.cache".
+         Deleting file "/home/user/repo/plugins/IPLimit/obj/Release/net10.0/IPLimit.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/user/repo/plugins/IPLimit/obj/Release/net10.0/IPLimit.AssemblyInfoInputs.cache".
+     4>CoreClean:
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.EntityFrameworkCore.Relational.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.EntityFrameworkCore.SqlServer.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Extensions.Caching.Abstractions.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Extensions.Caching.Memory.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Extensions.DependencyInjection.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Extensions.Logging.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Extensions.Logging.Abstractions.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Extensions.Options.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Extensions.Primitives.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Identity.Client.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.Identity.Client.Extensions.Msal.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.IdentityModel.Abstractions.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.IdentityModel.JsonWebTokens.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.IdentityModel.Logging.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.IdentityModel.Protocols.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.IdentityModel.Tokens.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Microsoft.SqlServer.Server.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/NetCoreServer.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Newtonsoft.Json.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Quartz.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/RegexMatcher.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Serilog.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Serilog.Sinks.Console.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Serilog.Sinks.File.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/SilkroadSecurityAPI.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/System.ClientModel.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/System.Configuration.ConfigurationManager.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/System.Diagnostics.EventLog.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/System.Diagnostics.PerformanceCounter.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/System.IdentityModel.Tokens.Jwt.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/System.Memory.Data.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/System.Security.Cryptography.Pkcs.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/System.Security.Cryptography.ProtectedData.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/Timestamps.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/UrlMatcher.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/WatsonWebserver.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/WatsonWebserver.Core.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/cs/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/de/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/es/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/fr/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/it/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/ja/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/ko/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/pl/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/pt-BR/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/ru/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/tr/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/zh-Hans/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/zh-Hant/Microsoft.Data.SqlClient.resources.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/runtimes/unix/lib/net9.0/Microsoft.Data.SqlClient.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/runtimes/win/lib/net9.0/Microsoft.Data.SqlClient.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/runtimes/win/lib/net10.0/System.Diagnostics.EventLog.Messages.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/runtimes/win/lib/net10.0/System.Diagnostics.EventLog.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/runtimes/win/lib/net10.0/System.Diagnostics.PerformanceCounter.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/bin/Release/net10.0/runtimes/win/lib/net9.0/System.Security.Cryptography.Pkcs.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/WebAPI.csproj.AssemblyReference.cache".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/WebAPI.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/WebAPI.AssemblyInfoInputs.cache".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/WebAPI.AssemblyInfo.cs".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/WebAPI.csproj.CoreCompileInputs.cache".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/WebAPI.sourcelink.json".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/WebAPI.csproj.Up2Date".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/WebAPI.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/refint/WebAPI.dll".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/WebAPI.pdb".
+         Deleting file "/home/user/repo/plugins/Web/WebAPI/obj/Release/net10.0/ref/WebAPI.dll".
+     5>CoreClean:
+         Deleting file "/home/user/repo/plugins/IPLimit/obj/Release/net10.0/IPLimit.AssemblyInfo.cs".
+         Deleting file "/home/user/repo/plugins/IPLimit/obj/Release/net10.0/IPLimit.csproj.CoreCompileInputs.cache".
+         Deleting file "/home/user/repo/plugins/IPLimit/obj/Release/net10.0/IPLimit.sourcelink.json".
+         Deleting file "/home/user/repo/plugins/IPLimit/obj/Release/net10.0/IPLimit.dll".
+         Deleting file "/home/user/repo/plugins/IPLimit/obj/Release/net10.0/refint/IPLimit.dll".
+         Deleting file "/home/user/repo/plugins/IPLimit/obj/Release/net10.0/IPLimit.pdb".
+         Deleting file "/home/user/repo/plugins/IPLimit/obj/Release/net10.0/ref/IPLimit.dll".
+     5>Done Building Project "/home/user/repo/plugins/IPLimit/IPLimit.csproj" (Clean target(s)).
+     1>Project "/home/user/repo/plugins/plugins.sln" (1) is building "/home/user/repo/plugins/AutoNotice/AutoNotice.csproj" (6) on node 1 (Clean target(s)).
+     6>CoreClean:
+         Deleting file "/home/user/repo/plugins/AutoNotice/bin/Release/net10.0/AutoNotice.deps.json".
+         Deleting file "/home/user/repo/plugins/AutoNotice/bin/Release/net10.0/AutoNotice.dll".
+         Deleting file "/home/user/repo/plugins/AutoNotice/bin/Release/net10.0/AutoNotice.pdb".
+         Deleting file "/home/user/repo/plugins/AutoNotice/obj/Release/net10.0/AutoNotice.csproj.AssemblyReference.cache".
+         Deleting file "/home/user/repo/plugins/AutoNotice/obj/Release/net10.0/AutoNotice.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/user/repo/plugins/AutoNotice/obj/Release/net10.0/AutoNotice.AssemblyInfoInputs.cache".
+         Deleting file "/home/user/repo/plugins/AutoNotice/obj/Release/net10.0/AutoNotice.AssemblyInfo.cs".
+         Deleting file "/home/user/repo/plugins/AutoNotice/obj/Release/net10.0/AutoNotice.csproj.CoreCompileInputs.cache".
+         Deleting file "/home/user/repo/plugins/AutoNotice/obj/Release/net10.0/AutoNotice.sourcelink.json".
+         Deleting file "/home/user/repo/plugins/AutoNotice/obj/Release/net10.0/AutoNotice.dll".
+         Deleting file "/home/user/repo/plugins/AutoNotice/obj/Release/net10.0/refint/AutoNotice.dll".
+         Deleting file "/home/user/repo/plugins/AutoNotice/obj/Release/net10.0/AutoNotice.pdb".
+         Deleting file "/home/user/repo/plugins/AutoNotice/obj/Release/net10.0/ref/AutoNotice.dll".
+     6>Done Building Project "/home/user/repo/plugins/AutoNotice/AutoNotice.csproj" (Clean target(s)).
+     4>Done Building Project "/home/user/repo/plugins/Web/WebAPI/WebAPI.csproj" (Clean target(s)).
+     1>Project "/home/user/repo/plugins/plugins.sln" (1) is building "/home/user/repo/plugins/DatabaseCommands/DatabaseCommands.csproj" (7) on node 1 (Clean target(s)).
+     7>CoreClean:
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/bin/Release/net10.0/DatabaseCommands.deps.json".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/bin/Release/net10.0/DatabaseCommands.dll".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/bin/Release/net10.0/DatabaseCommands.pdb".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/obj/Release/net10.0/DatabaseCommands.csproj.AssemblyReference.cache".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/obj/Release/net10.0/DatabaseCommands.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/obj/Release/net10.0/DatabaseCommands.AssemblyInfoInputs.cache".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/obj/Release/net10.0/DatabaseCommands.AssemblyInfo.cs".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/obj/Release/net10.0/DatabaseCommands.csproj.CoreCompileInputs.cache".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/obj/Release/net10.0/DatabaseCommands.sourcelink.json".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/obj/Release/net10.0/DatabaseCommands.dll".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/obj/Release/net10.0/refint/DatabaseCommands.dll".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/obj/Release/net10.0/DatabaseCommands.pdb".
+         Deleting file "/home/user/repo/plugins/DatabaseCommands/obj/Release/net10.0/ref/DatabaseCommands.dll".
+     7>Done Building Project "/home/user/repo/plugins/DatabaseCommands/DatabaseCommands.csproj" (Clean target(s)).
+     1>Project "/home/user/repo/plugins/plugins.sln" (1) is building "/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj" (9) on node 1 (Clean target(s)).
+     9>CoreClean:
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/bin/Release/net10.0/ClientlessLogin.deps.json".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/bin/Release/net10.0/ClientlessLogin.dll".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/bin/Release/net10.0/ClientlessLogin.pdb".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/obj/Release/net10.0/ClientlessLogin.csproj.AssemblyReference.cache".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/obj/Release/net10.0/ClientlessLogin.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/obj/Release/net10.0/ClientlessLogin.AssemblyInfoInputs.cache".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/obj/Release/net10.0/ClientlessLogin.AssemblyInfo.cs".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/obj/Release/net10.0/ClientlessLogin.csproj.CoreCompileInputs.cache".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/obj/Release/net10.0/ClientlessLogin.sourcelink.json".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/obj/Release/net10.0/ClientlessLogin.dll".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/obj/Release/net10.0/refint/ClientlessLogin.dll".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/obj/Release/net10.0/ClientlessLogin.pdb".
+         Deleting file "/home/user/repo/plugins/ClientlessLogin/obj/Release/net10.0/ref/ClientlessLogin.dll".
+     1>Project "/home/user/repo/plugins/plugins.sln" (1) is building "/home/user/repo/plugins/ReplaceCaptcha/ReplaceCaptcha.csproj" (8) on node 2 (Clean target(s)).
+     8>CoreClean:
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/bin/Release/net10.0/ReplaceCaptcha.deps.json".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/bin/Release/net10.0/ReplaceCaptcha.dll".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/bin/Release/net10.0/ReplaceCaptcha.pdb".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/obj/Release/net10.0/ReplaceCaptcha.csproj.AssemblyReference.cache".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/obj/Release/net10.0/ReplaceCaptcha.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/obj/Release/net10.0/ReplaceCaptcha.AssemblyInfoInputs.cache".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/obj/Release/net10.0/ReplaceCaptcha.AssemblyInfo.cs".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/obj/Release/net10.0/ReplaceCaptcha.csproj.CoreCompileInputs.cache".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/obj/Release/net10.0/ReplaceCaptcha.sourcelink.json".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/obj/Release/net10.0/ReplaceCaptcha.dll".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/obj/Release/net10.0/refint/ReplaceCaptcha.dll".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/obj/Release/net10.0/ReplaceCaptcha.pdb".
+         Deleting file "/home/user/repo/plugins/ReplaceCaptcha/obj/Release/net10.0/ref/ReplaceCaptcha.dll".
+     9>Done Building Project "/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj" (Clean target(s)).
+     8>Done Building Project "/home/user/repo/plugins/ReplaceCaptcha/ReplaceCaptcha.csproj" (Clean target(s)).
+     1>Done Building Project "/home/user/repo/plugins/plugins.sln" (Clean target(s)).
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.80

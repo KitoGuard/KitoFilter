@@ -19,3 +19,7 @@ Every row above must additionally record before leaving RESEARCH: exact Media.pk
 
 - All native work pins the audited 1.188 client build; hard-coded addresses from `Util.cpp`/`DllMain.cpp` are the only verified insertion points. Any different customer client build ⇒ BLOCKED until re-verified (never guessed).
 - `NOT_REQUIRED`/`N/A` reasons above are technical (2DT grammar unknown at audit time; display-only rows have no server side). They must be re-evaluated per feature, not copied blindly.
+
+## Current resource tool is partial, not a client feature (2026-12-28)
+
+DDS/DDJ/TextData/resinfo/hash/baseline-safe overlays now have real offline code + 41 tests. They do not fill any row's native menu/icon/window/handler/rendering/PK2 deployment acceptance. Existing 2DT remains opaque/hash-only; actual legacy underbar DDJ length discrepancy is strict rejected/diagnosed without modifying originals. SEC-019 chat edge requires no new native/assets because it reuses existing0x7025 and blocks before upstream; client feedback/unlock still B-3. Guide/WebInterface source/public-doc research partial; target schema/binary behavior unknown and no in-game alternative invented.

@@ -20,3 +20,13 @@ Binding source: unmodified `AGENT.md`, full remote/local byte comparison at star
 ## Standing quality and safety
 
 Four foundations remain DuckSoup + Plugins + SRO_DevKit + vSRO-ServerAddon, compatibility vSRO 1.188. Native SMC unchanged; external tools/research never replacement foundations. Keep each repo's local language/naming/ABI/conventions; all product contracts versioned under `platform/`. No SQL from client, parameterized allowlists only, server is authoritative, tenant/idempotency/audit enforced, least-privilege credentials never logged/committed. Licensing B-5/B-6 and dependency B-7 are release gates. No upstream pushes; local tested milestone commits only. Maintain physical required reports/catalog/matrices/tracker and distinguish source, compile, unit, integration, runtime and production status. Continue all independent unblocked work, not reports-only scaffolding.
+
+## Current source milestone checkpoint — 2026-12-28
+
+- [x] Source/test portions of §13.2–4: atomic migration/runtime truth/session/RBAC/tenant/audit, current product libraries 0.2.0-alpha2, core shared ABI/bootstrap/failed-init, persisted-vs-effective confirmation and current packet negative tests. Full live acceptance above remains unchecked.
+- [x] Independent §13.7 CMP/CAP source/backend/UI and local HTTP/ABI tests; no fake runtime or CAP player mutation. Live DB/deployment and missing release/rollout/tier scopes remain unchecked.
+- [x] Independent §13.8 SEC-019 chat/global source slice with per-side NOT_REQUIRED reasons, real typed edge/owner/CMP settings and bounded best-effort audit; full family/client feedback remains IN_PROGRESS.
+- [x] Independent §13.6 offline resource validation/TextData safe delta/source investigation; actual native menus/icons/windows/PK2/client/schema gates remain unchecked. Legacy DDJ mismatch recorded, not repaired; no in-game browser alternative.
+- [x] Latest source verification: 246 managed + 41 resource tests, 0 failures/skips, three clean builds 0 errors, current dependency findings0; exact evidence/fingerprints retained. B-1/B-2/B-3/B-6 production gates not waived.
+
+Current detailed user-facing report: `Documentation/Engineering/EXECUTION_REPORT_2026-12-28.md`. Historical earlier counts/announcements do not supersede actual final logs or prove unexecuted SQL/native/runtime work.

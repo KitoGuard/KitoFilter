@@ -18,6 +18,8 @@ public sealed class SettingResolver
         public string? Saved { get; set; } = descriptor.DefaultValue;
         public string? Effective { get; set; }
         public long SavedRevision { get; set; } = 1;
+        public long PersistedRevision { get; set; }
+        public string? PersistenceResult { get; set; }
         public long EffectiveRevision { get; set; }
         public bool Acknowledged { get; set; }
         public ActivationMode Pending { get; set; } = descriptor.ActivationMode;
@@ -57,6 +59,7 @@ public sealed class SettingResolver
             if (!ValidateValue(entry.Descriptor, value)) { error = "Value violates the setting contract."; return false; }
             entry.Saved = value;
             entry.SavedRevision = checked(entry.SavedRevision + 1);
+            entry.PersistenceResult = "awaiting-persistence-confirmation";
             entry.Pending = entry.Descriptor.ActivationMode;
             change = new SettingChange(entry.Descriptor, value, entry.SavedRevision);
             QueueSave(entry);
@@ -128,6 +131,7 @@ public sealed class SettingResolver
                 || snapshot.SavedRevision < 0) return false;
             entry.Saved = snapshot.SavedValue;
             entry.SavedRevision = Math.Max(1, snapshot.SavedRevision);
+            entry.PersistedRevision = snapshot.SavedRevision; entry.PersistenceResult = "loaded-from-persistence";
             entry.Effective = null; entry.EffectiveRevision = 0; entry.Acknowledged = false;
             entry.Pending = entry.Descriptor.ActivationMode; entry.Result = null; entry.AppliedAt = null;
             return true;
@@ -149,9 +153,21 @@ public sealed class SettingResolver
     private static SettingSnapshot Snapshot(Entry e) => new()
     {
         SettingKey = e.Descriptor.SettingKey, SavedValue = e.Saved, EffectiveValue = e.Effective,
-        SavedRevision = e.SavedRevision, EffectiveRevision = e.EffectiveRevision, HasRuntimeAcknowledgement = e.Acknowledged,
+        SavedRevision = e.SavedRevision, PersistedRevision = e.PersistedRevision, LastPersistenceResult = e.PersistenceResult,
+        EffectiveRevision = e.EffectiveRevision, HasRuntimeAcknowledgement = e.Acknowledged,
         PendingActivation = e.Pending, LastApplyResult = e.Result, LastApplyAtUtc = e.AppliedAt,
     };
+
+    internal void RecordPersistenceOutcome(string featureId, string key, long revision, PersistenceOutcome outcome)
+    {
+        lock (_gate)
+        {
+            if (!_entries.TryGetValue(Key(featureId, key), out var entry) || revision < 1 || revision > entry.SavedRevision) return;
+            if (outcome.Succeeded) entry.PersistedRevision = Math.Max(entry.PersistedRevision, revision);
+            if (revision == entry.SavedRevision)
+                entry.PersistenceResult = outcome.Succeeded ? "saved-revision-confirmed" : outcome.Skipped ? "persistence-skipped" : "persistence-not-confirmed";
+        }
+    }
 
     internal Task WhenSavesCompleteAsync() { lock (_gate) return _saveTail; }
 
@@ -167,9 +183,14 @@ public sealed class SettingResolver
             try
             {
                 var outcome = await sink.SaveSettingSnapshotAsync(e.Descriptor, snapshot, "Global", string.Empty, CancellationToken.None);
+                RecordPersistenceOutcome(e.Descriptor.FeatureId, e.Descriptor.SettingKey, snapshot.SavedRevision, outcome);
                 if (!outcome.Succeeded && !outcome.Skipped) Log.Warning("[persistence] setting {0}/{1} save failed", e.Descriptor.FeatureId, e.Descriptor.SettingKey);
             }
-            catch (Exception ex) { Log.Warning("[persistence] setting save failed ({0})", ex.GetType().Name); }
+            catch (Exception ex)
+            {
+                RecordPersistenceOutcome(e.Descriptor.FeatureId, e.Descriptor.SettingKey, snapshot.SavedRevision, PersistenceOutcome.Fail("save-not-confirmed"));
+                Log.Warning("[persistence] setting save failed ({0})", ex.GetType().Name);
+            }
         });
     }
 

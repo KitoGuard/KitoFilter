@@ -1,3 +1,5 @@
+> **Current result (2026-12-28): 246 managed + 41 resource tests, 0 failures/skips/current vulnerability findings; three clean managed builds 0 errors.** Current source libraries 0.2.0-alpha2; full SQL/native/game/production acceptance BLOCKED. Earlier rows/counts below are historical checkpoints, not today's completion claims. See `Documentation/Engineering/EXECUTION_REPORT_2026-12-28.md`.
+
 # IMPLEMENTATION_TRACKER.md
 > AGENT.md §23.8 — honest statuses only. Updated: 2026-12-28 (UTC); historical milestones retained, current evidence below
 
@@ -68,3 +70,19 @@ No commits or pushes made before this refresh. Upstream foundation licenses/ABI 
 | Operator tooling/permission scripts/staging docs | source BUILT / documented, SQL permissions/rollback NOT executed | `Platform.Tools`, installation SQL, staging guide |
 | Native/GS mutation/PK2/full runtime | B-1/B-2/B-3 blocked, not silently replaced | source/binary prerequisites still unavailable |
 | CAP releases/rollout/package tiers/general installer | NOT IMPLEMENTED | no placeholder screen counted as complete |
+
+## Tested source milestone 3 — current packet/resource/persistence slice
+
+| Work | Honest status | Physical evidence |
+|---|---|---|
+| SEC-019 ChatFloodModule alpha1 | Chat/global source built + current-source packet/unit/concurrency/loader/owner tests; **full feature IN_PROGRESS**, no fabricated ACK/native/GS mutation | `SEC-019_CHAT_FLOOD_SLICE.md`, 53 packet integration tests |
+| Strict chat wire framing + terminal denial | Current foundation source compiled/tested; no opcode/native ABI change; broader parser/live client not complete | `CLIENT_CHAT_REQUEST`, `PacketHandler`, negative packet tests |
+| Persistence truth | Saved/persisted/effective/ack independent; exact revision/value DAO confirms; failed/zero-row writes never fake success | 73 module/runtime tests + SQL source guards; SQL execution B-2 |
+| Bounded content-free runtime security audit | Best-effort scope-bound queue/counters/drain, not transactional admin audit or guaranteed delivery | `BoundedSecurityAudit`, installation wrapper, audit tests |
+| CMP actual owner adapter + CAP isolation | Real module contract/owner save + lifecycle tests; CAP remains product-only; full live SQL/core not accepted | 82 control / 53 packet tests |
+| Offline client resources | 41 tests, real DDJ mismatch strict-rejected/diagnostic-only; safe DDS/TextData/resinfo/hash/baseline overlays, **NOT native/PK2/2DT completion** | `CLIENT_RESOURCE_DELTA_TOOLING.md`, Python tests/evidence |
+| Required WebInterface research | Source1557 files/public pages inspected; actual schema/URL behavior B-2/B-3; SELECT-only metadata script prepared NOT run | `WEB_INTERFACE_INTEGRATION.md`, source JSON |
+| Current clean verifier | **246 managed + 41 resources**, zero failure/skip/current findings; source hashes include dirty/untracked inputs | `reports/evidence/milestone3-final-2026-12-28/` |
+| Native/GS/full release | B-1/B-2/B-3/B-6, raw queue unsafe/unexposed; full installer/updater/releases/rollout/package tiers absent | current execution report / release checklist |
+
+Limited browser evidence at prior4c61478: real CAP HTML200 + SQL-blockedhealth503 + unauthenticated401, no page-script errors, listener stopped; no mocked DB or signed-in/customer UI acceptance. Initial failed test/fixture/legacy-resource logs remain preserved. No push, original game/user-data mutation or secret committed.

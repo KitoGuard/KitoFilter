@@ -1,0 +1,15 @@
+{
+  "width": 112,
+  "height": 92,
+  "mipLevels": 1,
+  "format": "RGB16A",
+  "payloadBytes": 20608,
+  "sha256": "0b8b7c5f2d7e191d1399f9eb2d35039d8d2fc1250ba50f7d46f9b08fabfbb05e",
+  "validation": "DX9 format only; NOT client rendering",
+  "wrapper": "JMXVDDJ 1000",
+  "wrapperVersion": 3,
+  "bytes": 20756,
+  "declaredRemainingBytes": 20744,
+  "actualRemainingBytes": 20744,
+  "status": "FORMAT_VALIDATED_ONLY"
+}

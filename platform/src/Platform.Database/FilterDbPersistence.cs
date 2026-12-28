@@ -3,12 +3,13 @@
 // SQL Server (blocker B-2). All statements are static constants with parameterized values —
 // no caller-supplied text is ever concatenated into SQL (AGENT.md §12).
 
+using System.Data;
 using Microsoft.Data.SqlClient;
 using Platform.Contracts;
 
 namespace Platform.Database;
 
-public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReader
+public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReader, ISecurityAuditPersistence
 {
     private readonly string _connectionString;
 
@@ -18,6 +19,33 @@ public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReade
     }
 
     public bool IsAvailable => true;
+
+    public const string SecurityAuditInsertSql = "INSERT INTO control.Audit(AuditId,PrincipalId,Audience,CustomerId,InstallationId,Action,Outcome,OperationId,AtUtc) "
+        + "VALUES(@AuditId,NULL,'Customer',@CustomerId,@InstallationId,@Action,@Outcome,NULL,@AtUtc);";
+    public static List<(string Name, object? Value)> BuildSecurityAuditParameters(SecurityAuditEvent audit, int customerId, Guid installationId)
+    {
+        if (audit.AuditId == Guid.Empty || !FeatureId.IsValid(audit.FeatureId) || customerId < 1 || installationId == Guid.Empty
+            || string.IsNullOrWhiteSpace(audit.Code) || audit.Code.Length > 64 || audit.Code.Any(char.IsControl)
+            || string.IsNullOrWhiteSpace(audit.Outcome) || audit.Outcome.Length > 32 || audit.Outcome.Any(char.IsControl))
+            throw new ArgumentException("Invalid content-free security audit contract.");
+        return [("@AuditId", audit.AuditId), ("@CustomerId", customerId), ("@InstallationId", installationId),
+            ("@Action", audit.FeatureId + "/" + audit.Code), ("@Outcome", audit.Outcome), ("@AtUtc", audit.AtUtc.UtcDateTime)];
+    }
+    public async Task<PersistenceOutcome> SaveSecurityAuditAsync(SecurityAuditEvent audit, int customerId, Guid installationId, CancellationToken ct)
+    {
+        var parameters = BuildSecurityAuditParameters(audit, customerId, installationId);
+        try
+        {
+            await using var connection = new SqlConnection(_connectionString);
+            await connection.OpenAsync(ct);
+            await using var command = new SqlCommand(SecurityAuditInsertSql, connection) { CommandTimeout = 5 };
+            foreach (var (name, value) in parameters) command.Parameters.AddWithValue(name, value ?? DBNull.Value);
+            await command.ExecuteNonQueryAsync(ct);
+            return PersistenceOutcome.Ok();
+        }
+        catch (SqlException) { return PersistenceOutcome.Fail("security-audit-sql-unavailable"); }
+    }
+
 
     // ---- static SQL (filter schema from migrations/0001_initial_filter_db.sql) ----
 
@@ -38,7 +66,9 @@ public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReade
         "HasRuntimeAcknowledgement = @HasAck " +
         "WHERE ScopeType = @ScopeType AND ScopeId = @ScopeId AND SettingId = " +
         "(SELECT SettingId FROM filter.SettingDefinition WHERE FeatureId = @FeatureId AND SettingKey = @SettingKey) " +
-        "AND (SavedRevision < @SavedRevision OR (SavedRevision = @SavedRevision AND EffectiveRevision <= @EffectiveRevision));";
+        "AND (SavedRevision < @SavedRevision OR (SavedRevision = @SavedRevision AND EffectiveRevision <= @EffectiveRevision " +
+        "AND ((SavedValue IS NULL AND @SavedValue IS NULL) OR (SavedValue COLLATE Latin1_General_100_BIN2 = @SavedValue COLLATE Latin1_General_100_BIN2 " +
+        "AND DATALENGTH(SavedValue)=DATALENGTH(@SavedValue)))));";
 
     public static string SettingValueInsertSql { get; } =
         "INSERT INTO filter.SettingValue (SettingId, ScopeType, ScopeId, SavedValue, EffectiveValue, " +
@@ -49,6 +79,12 @@ public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReade
         "WHERE FeatureId = @FeatureId AND SettingKey = @SettingKey AND NOT EXISTS " +
         "(SELECT 1 FROM filter.SettingValue v WHERE v.SettingId = filter.SettingDefinition.SettingId " +
         "AND v.ScopeType = @ScopeType AND v.ScopeId = @ScopeId);";
+
+    // Successful transaction/zero-row stale updates are NOT proof that this revision was persisted.
+    public const string SettingValueConfirmSql = "SELECT COUNT(*) FROM filter.SettingValue v JOIN filter.SettingDefinition d ON d.SettingId=v.SettingId "
+        + "WHERE d.FeatureId=@FeatureId AND d.SettingKey=@SettingKey AND v.ScopeType=@ScopeType AND v.ScopeId=@ScopeId AND v.SavedRevision=@SavedRevision "
+        + "AND ((v.SavedValue IS NULL AND @SavedValue IS NULL) OR (v.SavedValue COLLATE Latin1_General_100_BIN2 = @SavedValue COLLATE Latin1_General_100_BIN2 "
+        + "AND DATALENGTH(v.SavedValue)=DATALENGTH(@SavedValue)));";
 
     public static string ActionRequestInsertSql { get; } =
         "IF NOT EXISTS (SELECT 1 FROM filter.ActionRequest WHERE IdempotencyKey = @IdempotencyKey) " +
@@ -128,19 +164,23 @@ public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReade
         {
             await using var connection = new SqlConnection(_connectionString);
             await connection.OpenAsync(cancellationToken);
-            await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(cancellationToken);
+            await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
 
             await ExecuteAsync(connection, transaction, FeatureInsertSql, BuildFeatureParameters(descriptor, descriptor.FeatureId, DomainOf(descriptor.FeatureId)), cancellationToken);
             await ExecuteAsync(connection, transaction, SettingDefinitionInsertSql, BuildSettingParameters(descriptor, snapshot, scopeType, scopeId), cancellationToken);
             await ExecuteAsync(connection, transaction, SettingValueUpdateSql, BuildSettingParameters(descriptor, snapshot, scopeType, scopeId), cancellationToken);
             await ExecuteAsync(connection, transaction, SettingValueInsertSql, BuildSettingParameters(descriptor, snapshot, scopeType, scopeId), cancellationToken);
+            await using var confirm = new SqlCommand(SettingValueConfirmSql, connection, transaction);
+            foreach (var (name, value) in BuildSettingParameters(descriptor, snapshot, scopeType, scopeId)) confirm.Parameters.AddWithValue(name, value ?? DBNull.Value);
+            if (Convert.ToInt32(await confirm.ExecuteScalarAsync(cancellationToken)) != 1)
+                return PersistenceOutcome.Fail("saved-revision-conflict-not-persisted");
 
             await transaction.CommitAsync(cancellationToken);
             return PersistenceOutcome.Ok();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            return PersistenceOutcome.Fail(ex.Message);
+            return PersistenceOutcome.Fail("filter-db-save-not-confirmed");
         }
     }
 
@@ -150,7 +190,7 @@ public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReade
         {
             await using var connection = new SqlConnection(_connectionString);
             await connection.OpenAsync(cancellationToken);
-            await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(cancellationToken);
+            await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
 
             await ExecuteAsync(connection, transaction, ActionRequestInsertSql, BuildActionParameters(request), cancellationToken);
             await ExecuteAsync(connection, transaction, ActionRequestUpdateSql, BuildActionParameters(request), cancellationToken);
@@ -158,9 +198,9 @@ public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReade
             await transaction.CommitAsync(cancellationToken);
             return PersistenceOutcome.Ok();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            return PersistenceOutcome.Fail(ex.Message);
+            return PersistenceOutcome.Fail("filter-db-save-not-confirmed");
         }
     }
 

@@ -1,0 +1,19 @@
+{
+  "page_status": 200,
+  "title": "KitoFilter \u00b7 Central Admin Panel",
+  "health_label": "blocked filter db unavailable",
+  "login_visible": true,
+  "workspace_visible": false,
+  "page_errors": [],
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    }
+  ],
+  "acceptance": "unauthenticated real CAP page + SQL-unavailable state ONLY; no live SQL/customer/game acceptance"
+}

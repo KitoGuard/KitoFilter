@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "parameters": "--vulnerable --include-transitive",
+  "sources": [
+    "/home/user/repo/platform/feed",
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "projects": [
+    {
+      "path": "/home/user/repo/ducksoup/API/API.csproj"
+    },
+    {
+      "path": "/home/user/repo/ducksoup/Database/Database.csproj"
+    },
+    {
+      "path": "/home/user/repo/ducksoup/PacketLibrary/PacketLibrary.csproj"
+    },
+    {
+      "path": "/home/user/repo/ducksoup/SilkroadSecurityAPI/SilkroadSecurityAPI.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/CentralAdminPanel/CentralAdminPanel.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/ManagementPanel/ManagementPanel.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Platform.Contracts/Platform.Contracts.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Platform.ControlPlane.Web/Platform.ControlPlane.Web.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Platform.ControlPlane/Platform.ControlPlane.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Platform.Database/Platform.Database.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Platform.DuckSoup/Platform.DuckSoup.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Platform.Tools/Platform.Tools.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Modules/ChatFloodModule/ChatFloodModule.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/src/Modules/NoticeModule/NoticeModule.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/tests/Platform.ControlPlane.Tests/Platform.ControlPlane.Tests.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/Platform.PacketIntegration.Tests.csproj"
+    },
+    {
+      "path": "/home/user/repo/platform/tests/Platform.Tests/Platform.Tests.csproj"
+    }
+  ]
+}

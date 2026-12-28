@@ -1,0 +1,627 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="dc82b346-fe74-4a89-a443-1a738ac3f78d" name="@e2b 2026-12-28 17:57:27" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-28T17:57:27.3876938+00:00" queuing="2026-12-28T17:57:27.3876939+00:00" start="2026-12-28T17:57:25.5186055+00:00" finish="2026-12-28T17:57:27.5298815+00:00" />
+  <TestSettings name="default" id="090cea15-d4e0-480a-a16e-1b0e5e01f0df">
+    <Deployment runDeploymentRoot="_e2b_2026-12-28_17_57_27" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f48bafb4-6416-4f2f-a80c-5cce8cf4e426" testId="0be1b0f2-20d5-61f1-b790-5924b3807fb8" testName="Platform.PacketIntegration.Tests.SecurityAuditTests.AuditBuilderRejectsUnboundedOrInvalidSignal(code: &quot;bad\ncode&quot;)" computerName="e2b" duration="00:00:00.0002092" startTime="2026-12-28T17:57:27.1112992+00:00" endTime="2026-12-28T17:57:27.1112993+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f48bafb4-6416-4f2f-a80c-5cce8cf4e426" />
+    <UnitTestResult executionId="4e89ba6c-fe0f-419b-a60d-4dd8ff353381" testId="928e3d2a-5fcb-e04f-3733-7b783b4c3a90" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.BlockedSpamDoesNotExtendIdleRetention" computerName="e2b" duration="00:00:00.0011640" startTime="2026-12-28T17:57:27.3051785+00:00" endTime="2026-12-28T17:57:27.3051786+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4e89ba6c-fe0f-419b-a60d-4dd8ff353381" />
+    <UnitTestResult executionId="1d9388b6-53d2-4463-a872-4e4eb74ef4fb" testId="3a91ff9a-a6b1-6a8c-9b06-c5f359ea047b" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.TruncatedWirePacketIsRejectedWithoutBuildingAnInvalidTypedMessage" computerName="e2b" duration="00:00:00.0011071" startTime="2026-12-28T17:57:27.3361368+00:00" endTime="2026-12-28T17:57:27.3361369+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d9388b6-53d2-4463-a872-4e4eb74ef4fb">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.TruncatedWirePacketIsRejectedWithoutBuildingAnInvalidTypedMessage() in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 72
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="425f80ae-4aae-4c88-8569-4d74dbb42632" testId="41d64481-4592-a673-d586-71e4044ba80d" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsInvalidSessionEvenIfPolicyIsDisabled" computerName="e2b" duration="00:00:00.0026292" startTime="2026-12-28T17:57:27.3230912+00:00" endTime="2026-12-28T17:57:27.3230912+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="425f80ae-4aae-4c88-8569-4d74dbb42632" />
+    <UnitTestResult executionId="494cbe4d-56d7-4c5f-82a0-5b0624b7257c" testId="d3edcf2a-b390-08b7-fb24-61a3527b9c59" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.UnknownClientChatTypeIsDisconnected(type: 0)" computerName="e2b" duration="00:00:00.0009224" startTime="2026-12-28T17:57:27.3086963+00:00" endTime="2026-12-28T17:57:27.3086964+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="494cbe4d-56d7-4c5f-82a0-5b0624b7257c">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.UnknownClientChatTypeIsDisconnected(Byte type) in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 60
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f597c92d-c00e-4f85-94e4-fbbc92058e35" testId="3911c73f-2106-2cd2-a44a-f746860c3fa6" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.ReconfigurationDoesNotResetTheActiveWindowOrCounters" computerName="e2b" duration="00:00:00.0001945" startTime="2026-12-28T17:57:27.3236957+00:00" endTime="2026-12-28T17:57:27.3236958+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f597c92d-c00e-4f85-94e4-fbbc92058e35" />
+    <UnitTestResult executionId="a9ae2fb7-b188-4c02-8a84-45f86510b3cb" testId="7ec7db33-2305-5abe-5100-1cf40f8e5908" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.AuditIsBoundedToFirstDenialInAWindow_AndFirstDisconnect" computerName="e2b" duration="00:00:00.0050497" startTime="2026-12-28T17:57:27.3051483+00:00" endTime="2026-12-28T17:57:27.3051484+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a9ae2fb7-b188-4c02-8a84-45f86510b3cb" />
+    <UnitTestResult executionId="b90ea12b-44ae-4da5-99f3-1cb95e895c46" testId="614ea636-6a9d-c928-19a0-d4f7725917bc" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsUnboundedDeploymentSafeguards(capacity: 0, idle: 300)" computerName="e2b" duration="00:00:00.0000188" startTime="2026-12-28T17:57:27.3050898+00:00" endTime="2026-12-28T17:57:27.3050899+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b90ea12b-44ae-4da5-99f3-1cb95e895c46" />
+    <UnitTestResult executionId="17a157ba-55e2-4d4f-9c3d-aa442408729b" testId="fb5490e5-b86d-31c1-0c6b-dcf7e40ea6f0" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(text: &quot;&quot;)" computerName="e2b" duration="00:00:00.0001481" startTime="2026-12-28T17:57:27.2913306+00:00" endTime="2026-12-28T17:57:27.2913307+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="17a157ba-55e2-4d4f-9c3d-aa442408729b">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(String text) in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 66
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cad68724-008e-4213-945f-433bc8560025" testId="2168f7bb-4294-fd89-8923-18f0ada42af3" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.MeasuredBoundedSyntheticLoad_IsNotAProductionSLO" computerName="e2b" duration="00:00:00.0581779" startTime="2026-12-28T17:57:27.3907409+00:00" endTime="2026-12-28T17:57:27.3907410+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cad68724-008e-4213-945f-433bc8560025">
+      <Output>
+        <StdOut>TEST-ONLY synthetic 200000 attempts / 1000 sessions: 52.2723 ms; no network, SQL or client</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d90b411d-8541-489d-87a8-73ce3eef285e" testId="76f08ad7-3f98-7d70-b9eb-17b2ea23e4a4" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.TimeRegressionCannotGrantANewWindow" computerName="e2b" duration="00:00:00.0001542" startTime="2026-12-28T17:57:27.3237640+00:00" endTime="2026-12-28T17:57:27.3237641+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d90b411d-8541-489d-87a8-73ce3eef285e" />
+    <UnitTestResult executionId="2ce80274-05e2-46e2-8387-f191bd2ecc7e" testId="486f6d1b-6703-bc0b-2c31-a23a8e90d1f7" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(text: null)" computerName="e2b" duration="00:00:00.0011038" startTime="2026-12-28T17:57:27.1858568+00:00" endTime="2026-12-28T17:57:27.1858568+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ce80274-05e2-46e2-8387-f191bd2ecc7e">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(String text) in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 66
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1245c2e7-9e70-4ede-8b84-91beaa467b8d" testId="ee6d8a9a-88ed-2be2-c624-c21cf6eeb0e9" testName="Platform.PacketIntegration.Tests.SecurityAuditTests.AuditScopeIsAlwaysFixedByInstallationWrapper" computerName="e2b" duration="00:00:00.0236252" startTime="2026-12-28T17:57:27.2920688+00:00" endTime="2026-12-28T17:57:27.2920689+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1245c2e7-9e70-4ede-8b84-91beaa467b8d" />
+    <UnitTestResult executionId="22f1db03-4e95-41bb-aeb0-192dc6c0a48a" testId="2ef3a411-1fec-4af6-4bcf-10d5fb806898" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.ActualTypedPipelineEnforcesSeparateGlobalBudget" computerName="e2b" duration="00:00:00.0153760" startTime="2026-12-28T17:57:27.2919367+00:00" endTime="2026-12-28T17:57:27.2919368+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22f1db03-4e95-41bb-aeb0-192dc6c0a48a">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.ActualTypedPipelineEnforcesSeparateGlobalBudget() in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 51
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d3f45c93-224d-4ffe-bc2c-73da771ca4d9" testId="1cb321d4-be25-6bd1-6761-8a6809fcc0c0" testName="Platform.PacketIntegration.Tests.SecurityAuditTests.AuditBuilderKeepsEvenInjectionSentinelsOutOfSqlText" computerName="e2b" duration="00:00:00.0151870" startTime="2026-12-28T17:57:26.9654985+00:00" endTime="2026-12-28T17:57:26.9655195+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d3f45c93-224d-4ffe-bc2c-73da771ca4d9" />
+    <UnitTestResult executionId="119e220e-4cae-48bb-8130-3c3fdc662096" testId="899cde4b-6a10-839e-1458-77194017b68a" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 0, total: 8, global: 2, characters: 512, violations: 20)" computerName="e2b" duration="00:00:00.0004065" startTime="2026-12-28T17:57:27.2921487+00:00" endTime="2026-12-28T17:57:27.2921488+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="119e220e-4cae-48bb-8130-3c3fdc662096" />
+    <UnitTestResult executionId="b1fef500-1bfe-4f63-9194-67f3881260fa" testId="87a5e8f3-e041-0dcb-53ea-fa4f5a4e2b12" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsUnboundedDeploymentSafeguards(capacity: 1, idle: 3601)" computerName="e2b" duration="00:00:00.0000118" startTime="2026-12-28T17:57:27.3051159+00:00" endTime="2026-12-28T17:57:27.3051159+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1fef500-1bfe-4f63-9194-67f3881260fa" />
+    <UnitTestResult executionId="8eb4a8b4-99fa-4b16-ab36-2c028e3ec8aa" testId="adb57523-eec9-e558-a27a-8891890741ea" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.ExactWindowBoundaryResetsCredits_NotCumulativeViolations" computerName="e2b" duration="00:00:00.0081751" startTime="2026-12-28T17:57:27.3362079+00:00" endTime="2026-12-28T17:57:27.3362079+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8eb4a8b4-99fa-4b16-ab36-2c028e3ec8aa" />
+    <UnitTestResult executionId="bc155732-af0f-4e7a-8b6e-92a046bbf064" testId="b3e352a6-b221-24fe-5324-59ddb1e61893" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.DisabledPolicyDoesNotErasePreviousQuota" computerName="e2b" duration="00:00:00.0001945" startTime="2026-12-28T17:57:27.3231542+00:00" endTime="2026-12-28T17:57:27.3231543+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc155732-af0f-4e7a-8b6e-92a046bbf064" />
+    <UnitTestResult executionId="18383c45-4d62-45bd-88ca-1a0f05b18d21" testId="808126f9-ea84-a223-8d5e-bb5fc2305065" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.TotalAndGlobalShareTheSameSessionWindow" computerName="e2b" duration="00:00:00.0002609" startTime="2026-12-28T17:57:27.3237971+00:00" endTime="2026-12-28T17:57:27.3237971+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="18383c45-4d62-45bd-88ca-1a0f05b18d21" />
+    <UnitTestResult executionId="e0f3d2f1-a779-454c-be3f-3e4fc51114b5" testId="aafd17ff-2d3c-bc74-10fb-d4ed23bcbf8b" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 10, total: 0, global: 2, characters: 512, violations: 20)" computerName="e2b" duration="00:00:00.0000081" startTime="2026-12-28T17:57:27.2931492+00:00" endTime="2026-12-28T17:57:27.2931493+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0f3d2f1-a779-454c-be3f-3e4fc51114b5" />
+    <UnitTestResult executionId="7e91ea03-78f5-4a9d-bd2e-b1e798b90985" testId="aa19fee5-948f-3812-c694-d58dff109a96" testName="Platform.PacketIntegration.Tests.SecurityAuditTests.FullAuditQueueNeverWaitsOnPacketPath_AndHonestCountersDistinguishDelivery" computerName="e2b" duration="00:00:00.0601946" startTime="2026-12-28T17:57:27.2919976+00:00" endTime="2026-12-28T17:57:27.2919977+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e91ea03-78f5-4a9d-bd2e-b1e798b90985" />
+    <UnitTestResult executionId="59df4977-14bd-4321-8c46-3f75c2a2a7e6" testId="9bed47d2-61d9-9471-2788-c086425043d1" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(text: &quot;nul\0message&quot;)" computerName="e2b" duration="00:00:00.0004070" startTime="2026-12-28T17:57:27.1862888+00:00" endTime="2026-12-28T17:57:27.1862889+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="59df4977-14bd-4321-8c46-3f75c2a2a7e6">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(String text) in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 66
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="918d2b49-5187-4965-943c-4bd32e2fa4e7" testId="9b52ec68-c08f-bbcd-9b4d-0306d7a7e781" testName="Platform.PacketIntegration.Tests.SecurityAuditTests.AuditBuilderRejectsUnboundedOrInvalidSignal(code: &quot;&quot;)" computerName="e2b" duration="00:00:00.0002051" startTime="2026-12-28T17:57:27.1112728+00:00" endTime="2026-12-28T17:57:27.1112729+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="918d2b49-5187-4965-943c-4bd32e2fa4e7" />
+    <UnitTestResult executionId="cc468285-57fb-488c-a8c2-2036310bd05b" testId="4c8ed52b-9f53-48e4-fba4-1ae8d8efbff8" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.FailedHydrationCannotAttachRuntimeEvenOnLaterServerStart" computerName="e2b" duration="00:00:00.0026927" startTime="2026-12-28T17:57:27.3795676+00:00" endTime="2026-12-28T17:57:27.3795676+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc468285-57fb-488c-a8c2-2036310bd05b" />
+    <UnitTestResult executionId="d8f104a8-616e-4e97-80d1-0b006b1796fa" testId="d413b66d-cc61-ebfd-74e1-9a89bdd82468" testName="Platform.PacketIntegration.Tests.SecurityAuditTests.RawPersistenceCannotAcceptUnboundTenantAudit" computerName="e2b" duration="00:00:00.0006447" startTime="2026-12-28T17:57:27.1112270+00:00" endTime="2026-12-28T17:57:27.1112270+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d8f104a8-616e-4e97-80d1-0b006b1796fa" />
+    <UnitTestResult executionId="fb39f9b9-acf6-4645-816d-029e68a76ec9" testId="cad28487-1025-45ad-88a5-16ffa77b0220" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.ControlSaveAppliesRealOwnerPolicy_WithoutResettingQuota" computerName="e2b" duration="00:00:00.0206866" startTime="2026-12-28T17:57:27.3794825+00:00" endTime="2026-12-28T17:57:27.3794826+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fb39f9b9-acf6-4645-816d-029e68a76ec9">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.ControlSaveAppliesRealOwnerPolicy_WithoutResettingQuota() in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 102
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="eef144d1-a830-4eb0-9f4d-0446d6d0f353" testId="de45d842-94a2-6d32-ed97-d4c3f7c54123" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.OversizeMessageAndMissingPmReceiverAreRejected" computerName="e2b" duration="00:00:00.0121522" startTime="2026-12-28T17:57:27.3394694+00:00" endTime="2026-12-28T17:57:27.3394695+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eef144d1-a830-4eb0-9f4d-0446d6d0f353">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.OversizeMessageAndMissingPmReceiverAreRejected() in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 78
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bf844b59-a9b8-4fb5-b08b-5861a1f8d9b0" testId="443f5f41-a9b7-4766-d93f-4bcfdde6f9f4" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.DuplicateEnableAndServerAttachDoNotDuplicateHandler_DisposalRestoresWhitelist" computerName="e2b" duration="00:00:00.0016770" startTime="2026-12-28T17:57:27.3543399+00:00" endTime="2026-12-28T17:57:27.3543400+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bf844b59-a9b8-4fb5-b08b-5861a1f8d9b0" />
+    <UnitTestResult executionId="702cf155-49f7-4023-b794-ab24aca2e464" testId="92a065db-f838-d0f2-c800-dcec71b6a5e5" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsUnboundedDeploymentSafeguards(capacity: 32769, idle: 300)" computerName="e2b" duration="00:00:00.0002838" startTime="2026-12-28T17:57:27.3050403+00:00" endTime="2026-12-28T17:57:27.3050404+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="702cf155-49f7-4023-b794-ab24aca2e464" />
+    <UnitTestResult executionId="194145a5-8cb7-4ef8-af29-4c2169149b64" testId="4bf261f1-0645-69dd-26cd-1c124999bc6c" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.UnknownClientChatTypeIsDisconnected(type: 255)" computerName="e2b" duration="00:00:00.0004857" startTime="2026-12-28T17:57:27.3092122+00:00" endTime="2026-12-28T17:57:27.3092123+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="194145a5-8cb7-4ef8-af29-4c2169149b64">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.UnknownClientChatTypeIsDisconnected(Byte type) in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 60
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="848ce617-6380-4852-8c80-8814ebd332c7" testId="f9087802-977b-82a0-564b-52ab4fc90592" testName="Platform.PacketIntegration.Tests.SecurityAuditTests.FailedAuditIsNotRetriedOrPresentedAsDurable" computerName="e2b" duration="00:00:00.1197822" startTime="2026-12-28T17:57:27.1106278+00:00" endTime="2026-12-28T17:57:27.1106280+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="848ce617-6380-4852-8c80-8814ebd332c7" />
+    <UnitTestResult executionId="496e89e6-28c8-4853-9855-88a812ae81ee" testId="c4881ba6-c558-098d-d157-1e5f60f10fa7" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.ZeroGlobalBudgetDoesNotBlockOtherChannels" computerName="e2b" duration="00:00:00.0001987" startTime="2026-12-28T17:57:27.3362418+00:00" endTime="2026-12-28T17:57:27.3362419+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="496e89e6-28c8-4853-9855-88a812ae81ee" />
+    <UnitTestResult executionId="d7a4143c-b437-456b-8450-62fd60c39f73" testId="19c214e7-c023-4668-0e62-f376157dccfb" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.ActualTypedPipelineEnforcesTotalAcrossChannels_NoFabricatedClientReply" computerName="e2b" duration="00:00:00.0011369" startTime="2026-12-28T17:57:27.3059550+00:00" endTime="2026-12-28T17:57:27.3059550+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7a4143c-b437-456b-8450-62fd60c39f73">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.ActualTypedPipelineEnforcesTotalAcrossChannels_NoFabricatedClientReply() in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 43
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f4972dc8-205e-45cd-8907-61e6c96e5768" testId="4143155c-d8f4-2918-5de2-23152ff82761" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.ConcurrentAttemptsCannotExceedCredits" computerName="e2b" duration="00:00:00.0498059" startTime="2026-12-28T17:57:27.3230366+00:00" endTime="2026-12-28T17:57:27.3230367+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4972dc8-205e-45cd-8907-61e6c96e5768" />
+    <UnitTestResult executionId="d99a0ce3-b219-4ecb-93df-63ffd7bf4675" testId="af2f3131-6851-35af-df96-c12b75690fdf" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 10, total: 8, global: -1, characters: 512, violations: 20)" computerName="e2b" duration="00:00:00.0000142" startTime="2026-12-28T17:57:27.2921995+00:00" endTime="2026-12-28T17:57:27.2921996+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d99a0ce3-b219-4ecb-93df-63ffd7bf4675" />
+    <UnitTestResult executionId="56eeb2bd-8204-4689-b691-c012128091f4" testId="9457f203-814b-bd7f-811d-e9e00e301d3b" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.FailedPersistenceAfterOwnerApplyIsInDoubt_NotFakeSuccess" computerName="e2b" duration="00:00:00.0746203" startTime="2026-12-28T17:57:27.3056118+00:00" endTime="2026-12-28T17:57:27.3056118+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="56eeb2bd-8204-4689-b691-c012128091f4" />
+    <UnitTestResult executionId="344fa52e-2cba-476d-9f9a-6d57b5e7e51f" testId="bb4c121f-a08c-5e0a-2a6c-877d641befd5" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.SavedHydrationIsNotEffectiveBeforeAnActualPacketOwnerAppliesIt" computerName="e2b" duration="00:00:00.0188523" startTime="2026-12-28T17:57:27.3990134+00:00" endTime="2026-12-28T17:57:27.3990134+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="344fa52e-2cba-476d-9f9a-6d57b5e7e51f" />
+    <UnitTestResult executionId="ba7e05a7-35f9-400c-b812-9bea2f437287" testId="9d28bd26-1e7c-334c-cfdd-821d43ff501f" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 10, total: 8, global: 2, characters: 513, violations: 20)" computerName="e2b" duration="00:00:00.0000072" startTime="2026-12-28T17:57:27.3049489+00:00" endTime="2026-12-28T17:57:27.3049489+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba7e05a7-35f9-400c-b812-9bea2f437287" />
+    <UnitTestResult executionId="d90e4f57-0acf-4dfe-8e5e-a6912b880fa6" testId="22905d8c-393c-f81f-6444-aa3737d7693b" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.ServerTerminalDisconnectCannotBeClearedByLaterPlugin" computerName="e2b" duration="00:00:00.0263639" startTime="2026-12-28T17:57:27.3074929+00:00" endTime="2026-12-28T17:57:27.3074929+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d90e4f57-0acf-4dfe-8e5e-a6912b880fa6">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Server.SERVER_CHAT_RESPONSE.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Server/SERVER_CHAT_RESPONSE.cs:line 25
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleServer(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 311
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.ServerTerminalDisconnectCannotBeClearedByLaterPlugin() in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 37
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fd9d3c7a-9d5f-4b3e-83e7-961a88e168c9" testId="ccf5e742-497f-f109-92a9-9346385c8e71" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.OriginalClientBlacklistCannotBeBypassedByModuleRegistration" computerName="e2b" duration="00:00:00.0155173" startTime="2026-12-28T17:57:27.3261706+00:00" endTime="2026-12-28T17:57:27.3261707+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd9d3c7a-9d5f-4b3e-83e7-961a88e168c9" />
+    <UnitTestResult executionId="e75fdf29-fbb7-4881-988d-8d1ba4683d53" testId="3f892922-2953-e51c-7e25-411d54a2867d" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.DisposalPreservesOtherPluginWhitelistAndHandler" computerName="e2b" duration="00:00:00.0135827" startTime="2026-12-28T17:57:27.3531935+00:00" endTime="2026-12-28T17:57:27.3531935+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e75fdf29-fbb7-4881-988d-8d1ba4683d53" />
+    <UnitTestResult executionId="3b2f52df-ead5-455e-8382-817e91ec3f94" testId="0fa3c161-4355-99f0-d877-e158e921f45e" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.FullStateDoesNotEvictAnActiveSessionOrResetQuota" computerName="e2b" duration="00:00:00.0001665" startTime="2026-12-28T17:57:27.3362722+00:00" endTime="2026-12-28T17:57:27.3362723+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b2f52df-ead5-455e-8382-817e91ec3f94" />
+    <UnitTestResult executionId="741e6365-9d43-475f-bac0-fac2111de59d" testId="761393dc-3ff8-80e1-dbe4-35b0a5351d8c" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.ClientTerminalDenyCannotBeClearedByLaterPlugin" computerName="e2b" duration="00:00:00.0008218" startTime="2026-12-28T17:57:27.3995379+00:00" endTime="2026-12-28T17:57:27.3995379+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="741e6365-9d43-475f-bac0-fac2111de59d">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.ClientTerminalDenyCannotBeClearedByLaterPlugin() in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 29
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="db35495f-93cb-4600-8062-d192cfcf0ab0" testId="7afe1b4a-42dc-f672-3751-d368092eda49" testName="Platform.PacketIntegration.Tests.PacketAndModuleTests.RepeatedOverBudgetAttemptsReachConfiguredEdgeDisconnect" computerName="e2b" duration="00:00:00.1933055" startTime="2026-12-28T17:57:27.1852542+00:00" endTime="2026-12-28T17:57:27.1852542+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="db35495f-93cb-4600-8062-d192cfcf0ab0">
+      <Output>
+        <ErrorInfo>
+          <Message>System.NullReferenceException : Object reference not set to an instance of an object.</Message>
+          <StackTrace>   at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value) in /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs:line 180
+   at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read() in /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs:line 24
+   at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs:line 20
+   at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session) in /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs:line 238
+   at Platform.PacketIntegration.Tests.PacketAndModuleTests.RepeatedOverBudgetAttemptsReachConfiguredEdgeDisconnect() in /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs:line 121
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f46e6474-0964-4f43-ac34-f7a2ebb0ba1c" testId="789d5eba-8374-2c1d-7694-aad72b016cb9" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 61, total: 8, global: 2, characters: 512, violations: 20)" computerName="e2b" duration="00:00:00.0004573" startTime="2026-12-28T17:57:27.2921767+00:00" endTime="2026-12-28T17:57:27.2921768+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f46e6474-0964-4f43-ac34-f7a2ebb0ba1c" />
+    <UnitTestResult executionId="7a5bb3a6-1887-4060-a7a8-be8817416536" testId="e14534b4-c03f-b77e-1a77-fb08576b3d85" testName="Platform.PacketIntegration.Tests.SecurityAuditTests.UnconfiguredAuditIsExplicitlyDropped_NotPersisted" computerName="e2b" duration="00:00:00.0006269" startTime="2026-12-28T17:57:27.2920322+00:00" endTime="2026-12-28T17:57:27.2920322+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7a5bb3a6-1887-4060-a7a8-be8817416536" />
+    <UnitTestResult executionId="d9632e65-b579-4ded-845d-c25943c8fa5a" testId="f8f5d661-f81f-eeae-c2b5-bddf45601bad" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsUnboundedDeploymentSafeguards(capacity: 1, idle: 60)" computerName="e2b" duration="00:00:00.0001912" startTime="2026-12-28T17:57:27.3050670+00:00" endTime="2026-12-28T17:57:27.3050671+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d9632e65-b579-4ded-845d-c25943c8fa5a" />
+    <UnitTestResult executionId="94c7b75d-06f5-4452-9122-bc63a8e1eb8f" testId="e0ff0fab-70ce-a556-1ea3-5de70d17b228" testName="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 10, total: 8, global: 2, characters: 512, violations: 0)" computerName="e2b" duration="00:00:00.0000072" startTime="2026-12-28T17:57:27.3050058+00:00" endTime="2026-12-28T17:57:27.3050058+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="94c7b75d-06f5-4452-9122-bc63a8e1eb8f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.ClientTerminalDenyCannotBeClearedByLaterPlugin" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="761393dc-3ff8-80e1-dbe4-35b0a5351d8c">
+      <Execution id="741e6365-9d43-475f-bac0-fac2111de59d" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="ClientTerminalDenyCannotBeClearedByLaterPlugin" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.BlockedSpamDoesNotExtendIdleRetention" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="928e3d2a-5fcb-e04f-3733-7b783b4c3a90">
+      <Execution id="4e89ba6c-fe0f-419b-a60d-4dd8ff353381" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="BlockedSpamDoesNotExtendIdleRetention" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.SecurityAuditTests.AuditBuilderRejectsUnboundedOrInvalidSignal(code: &quot;bad\ncode&quot;)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="0be1b0f2-20d5-61f1-b790-5924b3807fb8">
+      <Execution id="f48bafb4-6416-4f2f-a80c-5cce8cf4e426" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.SecurityAuditTests" name="AuditBuilderRejectsUnboundedOrInvalidSignal" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.TruncatedWirePacketIsRejectedWithoutBuildingAnInvalidTypedMessage" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="3a91ff9a-a6b1-6a8c-9b06-c5f359ea047b">
+      <Execution id="1d9388b6-53d2-4463-a872-4e4eb74ef4fb" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="TruncatedWirePacketIsRejectedWithoutBuildingAnInvalidTypedMessage" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.OversizeMessageAndMissingPmReceiverAreRejected" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="de45d842-94a2-6d32-ed97-d4c3f7c54123">
+      <Execution id="eef144d1-a830-4eb0-9f4d-0446d6d0f353" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="OversizeMessageAndMissingPmReceiverAreRejected" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.SecurityAuditTests.FullAuditQueueNeverWaitsOnPacketPath_AndHonestCountersDistinguishDelivery" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="aa19fee5-948f-3812-c694-d58dff109a96">
+      <Execution id="7e91ea03-78f5-4a9d-bd2e-b1e798b90985" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.SecurityAuditTests" name="FullAuditQueueNeverWaitsOnPacketPath_AndHonestCountersDistinguishDelivery" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.SavedHydrationIsNotEffectiveBeforeAnActualPacketOwnerAppliesIt" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="bb4c121f-a08c-5e0a-2a6c-877d641befd5">
+      <Execution id="344fa52e-2cba-476d-9f9a-6d57b5e7e51f" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="SavedHydrationIsNotEffectiveBeforeAnActualPacketOwnerAppliesIt" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 0, total: 8, global: 2, characters: 512, violations: 20)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="899cde4b-6a10-839e-1458-77194017b68a">
+      <Execution id="119e220e-4cae-48bb-8130-3c3fdc662096" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsOutOfContractPolicy" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsUnboundedDeploymentSafeguards(capacity: 0, idle: 300)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="614ea636-6a9d-c928-19a0-d4f7725917bc">
+      <Execution id="b90ea12b-44ae-4da5-99f3-1cb95e895c46" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsUnboundedDeploymentSafeguards" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.DisposalPreservesOtherPluginWhitelistAndHandler" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="3f892922-2953-e51c-7e25-411d54a2867d">
+      <Execution id="e75fdf29-fbb7-4881-988d-8d1ba4683d53" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="DisposalPreservesOtherPluginWhitelistAndHandler" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsUnboundedDeploymentSafeguards(capacity: 1, idle: 3601)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="87a5e8f3-e041-0dcb-53ea-fa4f5a4e2b12">
+      <Execution id="b1fef500-1bfe-4f63-9194-67f3881260fa" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsUnboundedDeploymentSafeguards" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsInvalidSessionEvenIfPolicyIsDisabled" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="41d64481-4592-a673-d586-71e4044ba80d">
+      <Execution id="425f80ae-4aae-4c88-8569-4d74dbb42632" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsInvalidSessionEvenIfPolicyIsDisabled" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.SecurityAuditTests.AuditBuilderRejectsUnboundedOrInvalidSignal(code: &quot;&quot;)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="9b52ec68-c08f-bbcd-9b4d-0306d7a7e781">
+      <Execution id="918d2b49-5187-4965-943c-4bd32e2fa4e7" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.SecurityAuditTests" name="AuditBuilderRejectsUnboundedOrInvalidSignal" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.SecurityAuditTests.AuditScopeIsAlwaysFixedByInstallationWrapper" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="ee6d8a9a-88ed-2be2-c624-c21cf6eeb0e9">
+      <Execution id="1245c2e7-9e70-4ede-8b84-91beaa467b8d" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.SecurityAuditTests" name="AuditScopeIsAlwaysFixedByInstallationWrapper" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.FailedHydrationCannotAttachRuntimeEvenOnLaterServerStart" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="4c8ed52b-9f53-48e4-fba4-1ae8d8efbff8">
+      <Execution id="cc468285-57fb-488c-a8c2-2036310bd05b" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="FailedHydrationCannotAttachRuntimeEvenOnLaterServerStart" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsUnboundedDeploymentSafeguards(capacity: 1, idle: 60)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="f8f5d661-f81f-eeae-c2b5-bddf45601bad">
+      <Execution id="d9632e65-b579-4ded-845d-c25943c8fa5a" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsUnboundedDeploymentSafeguards" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.SecurityAuditTests.FailedAuditIsNotRetriedOrPresentedAsDurable" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="f9087802-977b-82a0-564b-52ab4fc90592">
+      <Execution id="848ce617-6380-4852-8c80-8814ebd332c7" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.SecurityAuditTests" name="FailedAuditIsNotRetriedOrPresentedAsDurable" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.ConcurrentAttemptsCannotExceedCredits" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="4143155c-d8f4-2918-5de2-23152ff82761">
+      <Execution id="f4972dc8-205e-45cd-8907-61e6c96e5768" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="ConcurrentAttemptsCannotExceedCredits" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.SecurityAuditTests.UnconfiguredAuditIsExplicitlyDropped_NotPersisted" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="e14534b4-c03f-b77e-1a77-fb08576b3d85">
+      <Execution id="7a5bb3a6-1887-4060-a7a8-be8817416536" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.SecurityAuditTests" name="UnconfiguredAuditIsExplicitlyDropped_NotPersisted" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.UnknownClientChatTypeIsDisconnected(type: 0)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="d3edcf2a-b390-08b7-fb24-61a3527b9c59">
+      <Execution id="494cbe4d-56d7-4c5f-82a0-5b0624b7257c" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="UnknownClientChatTypeIsDisconnected" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.ActualTypedPipelineEnforcesTotalAcrossChannels_NoFabricatedClientReply" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="19c214e7-c023-4668-0e62-f376157dccfb">
+      <Execution id="d7a4143c-b437-456b-8450-62fd60c39f73" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="ActualTypedPipelineEnforcesTotalAcrossChannels_NoFabricatedClientReply" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.FullStateDoesNotEvictAnActiveSessionOrResetQuota" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="0fa3c161-4355-99f0-d877-e158e921f45e">
+      <Execution id="3b2f52df-ead5-455e-8382-817e91ec3f94" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="FullStateDoesNotEvictAnActiveSessionOrResetQuota" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.ActualTypedPipelineEnforcesSeparateGlobalBudget" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="2ef3a411-1fec-4af6-4bcf-10d5fb806898">
+      <Execution id="22f1db03-4e95-41bb-aeb0-192dc6c0a48a" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="ActualTypedPipelineEnforcesSeparateGlobalBudget" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.ReconfigurationDoesNotResetTheActiveWindowOrCounters" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="3911c73f-2106-2cd2-a44a-f746860c3fa6">
+      <Execution id="f597c92d-c00e-4f85-94e4-fbbc92058e35" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="ReconfigurationDoesNotResetTheActiveWindowOrCounters" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.ControlSaveAppliesRealOwnerPolicy_WithoutResettingQuota" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="cad28487-1025-45ad-88a5-16ffa77b0220">
+      <Execution id="fb39f9b9-acf6-4645-816d-029e68a76ec9" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="ControlSaveAppliesRealOwnerPolicy_WithoutResettingQuota" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.TimeRegressionCannotGrantANewWindow" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="76f08ad7-3f98-7d70-b9eb-17b2ea23e4a4">
+      <Execution id="d90b411d-8541-489d-87a8-73ce3eef285e" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="TimeRegressionCannotGrantANewWindow" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 61, total: 8, global: 2, characters: 512, violations: 20)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="789d5eba-8374-2c1d-7694-aad72b016cb9">
+      <Execution id="f46e6474-0964-4f43-ac34-f7a2ebb0ba1c" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsOutOfContractPolicy" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsUnboundedDeploymentSafeguards(capacity: 32769, idle: 300)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="92a065db-f838-d0f2-c800-dcec71b6a5e5">
+      <Execution id="702cf155-49f7-4023-b794-ab24aca2e464" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsUnboundedDeploymentSafeguards" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 10, total: 0, global: 2, characters: 512, violations: 20)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="aafd17ff-2d3c-bc74-10fb-d4ed23bcbf8b">
+      <Execution id="e0f3d2f1-a779-454c-be3f-3e4fc51114b5" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsOutOfContractPolicy" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.FailedPersistenceAfterOwnerApplyIsInDoubt_NotFakeSuccess" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="9457f203-814b-bd7f-811d-e9e00e301d3b">
+      <Execution id="56eeb2bd-8204-4689-b691-c012128091f4" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="FailedPersistenceAfterOwnerApplyIsInDoubt_NotFakeSuccess" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 10, total: 8, global: 2, characters: 512, violations: 0)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="e0ff0fab-70ce-a556-1ea3-5de70d17b228">
+      <Execution id="94c7b75d-06f5-4452-9122-bc63a8e1eb8f" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsOutOfContractPolicy" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.ZeroGlobalBudgetDoesNotBlockOtherChannels" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="c4881ba6-c558-098d-d157-1e5f60f10fa7">
+      <Execution id="496e89e6-28c8-4853-9855-88a812ae81ee" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="ZeroGlobalBudgetDoesNotBlockOtherChannels" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 10, total: 8, global: 2, characters: 513, violations: 20)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="9d28bd26-1e7c-334c-cfdd-821d43ff501f">
+      <Execution id="ba7e05a7-35f9-400c-b812-9bea2f437287" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsOutOfContractPolicy" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.SecurityAuditTests.RawPersistenceCannotAcceptUnboundTenantAudit" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="d413b66d-cc61-ebfd-74e1-9a89bdd82468">
+      <Execution id="d8f104a8-616e-4e97-80d1-0b006b1796fa" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.SecurityAuditTests" name="RawPersistenceCannotAcceptUnboundTenantAudit" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(text: &quot;&quot;)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="fb5490e5-b86d-31c1-0c6b-dcf7e40ea6f0">
+      <Execution id="17a157ba-55e2-4d4f-9c3d-aa442408729b" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="MalformedChatIsNotRebuiltOrForwarded" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.UnknownClientChatTypeIsDisconnected(type: 255)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="4bf261f1-0645-69dd-26cd-1c124999bc6c">
+      <Execution id="194145a5-8cb7-4ef8-af29-4c2169149b64" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="UnknownClientChatTypeIsDisconnected" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.RejectsOutOfContractPolicy(window: 10, total: 8, global: -1, characters: 512, violations: 20)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="af2f3131-6851-35af-df96-c12b75690fdf">
+      <Execution id="d99a0ce3-b219-4ecb-93df-63ffd7bf4675" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="RejectsOutOfContractPolicy" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.DisabledPolicyDoesNotErasePreviousQuota" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="b3e352a6-b221-24fe-5324-59ddb1e61893">
+      <Execution id="bc155732-af0f-4e7a-8b6e-92a046bbf064" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="DisabledPolicyDoesNotErasePreviousQuota" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.RepeatedOverBudgetAttemptsReachConfiguredEdgeDisconnect" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="7afe1b4a-42dc-f672-3751-d368092eda49">
+      <Execution id="db35495f-93cb-4600-8062-d192cfcf0ab0" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="RepeatedOverBudgetAttemptsReachConfiguredEdgeDisconnect" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(text: null)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="486f6d1b-6703-bc0b-2c31-a23a8e90d1f7">
+      <Execution id="2ce80274-05e2-46e2-8387-f191bd2ecc7e" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="MalformedChatIsNotRebuiltOrForwarded" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.OriginalClientBlacklistCannotBeBypassedByModuleRegistration" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="ccf5e742-497f-f109-92a9-9346385c8e71">
+      <Execution id="fd9d3c7a-9d5f-4b3e-83e7-961a88e168c9" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="OriginalClientBlacklistCannotBeBypassedByModuleRegistration" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.MeasuredBoundedSyntheticLoad_IsNotAProductionSLO" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="2168f7bb-4294-fd89-8923-18f0ada42af3">
+      <Execution id="cad68724-008e-4213-945f-433bc8560025" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="MeasuredBoundedSyntheticLoad_IsNotAProductionSLO" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.TotalAndGlobalShareTheSameSessionWindow" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="808126f9-ea84-a223-8d5e-bb5fc2305065">
+      <Execution id="18383c45-4d62-45bd-88ca-1a0f05b18d21" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="TotalAndGlobalShareTheSameSessionWindow" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.AuditIsBoundedToFirstDenialInAWindow_AndFirstDisconnect" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="7ec7db33-2305-5abe-5100-1cf40f8e5908">
+      <Execution id="a9ae2fb7-b188-4c02-8a84-45f86510b3cb" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="AuditIsBoundedToFirstDenialInAWindow_AndFirstDisconnect" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.DuplicateEnableAndServerAttachDoNotDuplicateHandler_DisposalRestoresWhitelist" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="443f5f41-a9b7-4766-d93f-4bcfdde6f9f4">
+      <Execution id="bf844b59-a9b8-4fb5-b08b-5861a1f8d9b0" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="DuplicateEnableAndServerAttachDoNotDuplicateHandler_DisposalRestoresWhitelist" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(text: &quot;nul\0message&quot;)" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="9bed47d2-61d9-9471-2788-c086425043d1">
+      <Execution id="59df4977-14bd-4321-8c46-3f75c2a2a7e6" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="MalformedChatIsNotRebuiltOrForwarded" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.SecurityAuditTests.AuditBuilderKeepsEvenInjectionSentinelsOutOfSqlText" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="1cb321d4-be25-6bd1-6761-8a6809fcc0c0">
+      <Execution id="d3f45c93-224d-4ffe-bc2c-73da771ca4d9" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.SecurityAuditTests" name="AuditBuilderKeepsEvenInjectionSentinelsOutOfSqlText" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.PacketAndModuleTests.ServerTerminalDisconnectCannotBeClearedByLaterPlugin" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="22905d8c-393c-f81f-6444-aa3737d7693b">
+      <Execution id="d90e4f57-0acf-4dfe-8e5e-a6912b880fa6" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.PacketAndModuleTests" name="ServerTerminalDisconnectCannotBeClearedByLaterPlugin" />
+    </UnitTest>
+    <UnitTest name="Platform.PacketIntegration.Tests.ChatFloodLimiterTests.ExactWindowBoundaryResetsCredits_NotCumulativeViolations" storage="/home/user/repo/platform/tests/platform.packetintegration.tests/bin/release/net10.0/platform.packetintegration.tests.dll" id="adb57523-eec9-e558-a27a-8891890741ea">
+      <Execution id="8eb4a8b4-99fa-4b16-ab36-2c028e3ec8aa" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.PacketIntegration.Tests.ChatFloodLimiterTests" name="ExactWindowBoundaryResetsCredits_NotCumulativeViolations" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="0be1b0f2-20d5-61f1-b790-5924b3807fb8" executionId="f48bafb4-6416-4f2f-a80c-5cce8cf4e426" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="928e3d2a-5fcb-e04f-3733-7b783b4c3a90" executionId="4e89ba6c-fe0f-419b-a60d-4dd8ff353381" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a91ff9a-a6b1-6a8c-9b06-c5f359ea047b" executionId="1d9388b6-53d2-4463-a872-4e4eb74ef4fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="41d64481-4592-a673-d586-71e4044ba80d" executionId="425f80ae-4aae-4c88-8569-4d74dbb42632" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d3edcf2a-b390-08b7-fb24-61a3527b9c59" executionId="494cbe4d-56d7-4c5f-82a0-5b0624b7257c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3911c73f-2106-2cd2-a44a-f746860c3fa6" executionId="f597c92d-c00e-4f85-94e4-fbbc92058e35" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7ec7db33-2305-5abe-5100-1cf40f8e5908" executionId="a9ae2fb7-b188-4c02-8a84-45f86510b3cb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="614ea636-6a9d-c928-19a0-d4f7725917bc" executionId="b90ea12b-44ae-4da5-99f3-1cb95e895c46" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb5490e5-b86d-31c1-0c6b-dcf7e40ea6f0" executionId="17a157ba-55e2-4d4f-9c3d-aa442408729b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2168f7bb-4294-fd89-8923-18f0ada42af3" executionId="cad68724-008e-4213-945f-433bc8560025" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="76f08ad7-3f98-7d70-b9eb-17b2ea23e4a4" executionId="d90b411d-8541-489d-87a8-73ce3eef285e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="486f6d1b-6703-bc0b-2c31-a23a8e90d1f7" executionId="2ce80274-05e2-46e2-8387-f191bd2ecc7e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee6d8a9a-88ed-2be2-c624-c21cf6eeb0e9" executionId="1245c2e7-9e70-4ede-8b84-91beaa467b8d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2ef3a411-1fec-4af6-4bcf-10d5fb806898" executionId="22f1db03-4e95-41bb-aeb0-192dc6c0a48a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cb321d4-be25-6bd1-6761-8a6809fcc0c0" executionId="d3f45c93-224d-4ffe-bc2c-73da771ca4d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="899cde4b-6a10-839e-1458-77194017b68a" executionId="119e220e-4cae-48bb-8130-3c3fdc662096" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="87a5e8f3-e041-0dcb-53ea-fa4f5a4e2b12" executionId="b1fef500-1bfe-4f63-9194-67f3881260fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="adb57523-eec9-e558-a27a-8891890741ea" executionId="8eb4a8b4-99fa-4b16-ab36-2c028e3ec8aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b3e352a6-b221-24fe-5324-59ddb1e61893" executionId="bc155732-af0f-4e7a-8b6e-92a046bbf064" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="808126f9-ea84-a223-8d5e-bb5fc2305065" executionId="18383c45-4d62-45bd-88ca-1a0f05b18d21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aafd17ff-2d3c-bc74-10fb-d4ed23bcbf8b" executionId="e0f3d2f1-a779-454c-be3f-3e4fc51114b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aa19fee5-948f-3812-c694-d58dff109a96" executionId="7e91ea03-78f5-4a9d-bd2e-b1e798b90985" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9bed47d2-61d9-9471-2788-c086425043d1" executionId="59df4977-14bd-4321-8c46-3f75c2a2a7e6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9b52ec68-c08f-bbcd-9b4d-0306d7a7e781" executionId="918d2b49-5187-4965-943c-4bd32e2fa4e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4c8ed52b-9f53-48e4-fba4-1ae8d8efbff8" executionId="cc468285-57fb-488c-a8c2-2036310bd05b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d413b66d-cc61-ebfd-74e1-9a89bdd82468" executionId="d8f104a8-616e-4e97-80d1-0b006b1796fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cad28487-1025-45ad-88a5-16ffa77b0220" executionId="fb39f9b9-acf6-4645-816d-029e68a76ec9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="de45d842-94a2-6d32-ed97-d4c3f7c54123" executionId="eef144d1-a830-4eb0-9f4d-0446d6d0f353" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="443f5f41-a9b7-4766-d93f-4bcfdde6f9f4" executionId="bf844b59-a9b8-4fb5-b08b-5861a1f8d9b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92a065db-f838-d0f2-c800-dcec71b6a5e5" executionId="702cf155-49f7-4023-b794-ab24aca2e464" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4bf261f1-0645-69dd-26cd-1c124999bc6c" executionId="194145a5-8cb7-4ef8-af29-4c2169149b64" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f9087802-977b-82a0-564b-52ab4fc90592" executionId="848ce617-6380-4852-8c80-8814ebd332c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c4881ba6-c558-098d-d157-1e5f60f10fa7" executionId="496e89e6-28c8-4853-9855-88a812ae81ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19c214e7-c023-4668-0e62-f376157dccfb" executionId="d7a4143c-b437-456b-8450-62fd60c39f73" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4143155c-d8f4-2918-5de2-23152ff82761" executionId="f4972dc8-205e-45cd-8907-61e6c96e5768" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="af2f3131-6851-35af-df96-c12b75690fdf" executionId="d99a0ce3-b219-4ecb-93df-63ffd7bf4675" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9457f203-814b-bd7f-811d-e9e00e301d3b" executionId="56eeb2bd-8204-4689-b691-c012128091f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bb4c121f-a08c-5e0a-2a6c-877d641befd5" executionId="344fa52e-2cba-476d-9f9a-6d57b5e7e51f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d28bd26-1e7c-334c-cfdd-821d43ff501f" executionId="ba7e05a7-35f9-400c-b812-9bea2f437287" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="22905d8c-393c-f81f-6444-aa3737d7693b" executionId="d90e4f57-0acf-4dfe-8e5e-a6912b880fa6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ccf5e742-497f-f109-92a9-9346385c8e71" executionId="fd9d3c7a-9d5f-4b3e-83e7-961a88e168c9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f892922-2953-e51c-7e25-411d54a2867d" executionId="e75fdf29-fbb7-4881-988d-8d1ba4683d53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0fa3c161-4355-99f0-d877-e158e921f45e" executionId="3b2f52df-ead5-455e-8382-817e91ec3f94" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="761393dc-3ff8-80e1-dbe4-35b0a5351d8c" executionId="741e6365-9d43-475f-bac0-fac2111de59d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7afe1b4a-42dc-f672-3751-d368092eda49" executionId="db35495f-93cb-4600-8062-d192cfcf0ab0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="789d5eba-8374-2c1d-7694-aad72b016cb9" executionId="f46e6474-0964-4f43-ac34-f7a2ebb0ba1c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e14534b4-c03f-b77e-1a77-fb08576b3d85" executionId="7a5bb3a6-1887-4060-a7a8-be8817416536" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f8f5d661-f81f-eeae-c2b5-bddf45601bad" executionId="d9632e65-b579-4ded-845d-c25943c8fa5a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e0ff0fab-70ce-a556-1ea3-5de70d17b228" executionId="94c7b75d-06f5-4452-9122-bc63a8e1eb8f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="49" executed="49" passed="36" failed="13" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.16]   Discovering: Platform.PacketIntegration.Tests
+[xUnit.net 00:00:00.31]   Discovered:  Platform.PacketIntegration.Tests
+[xUnit.net 00:00:00.32]   Starting:    Platform.PacketIntegration.Tests
+[xUnit.net 00:00:00.68]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.68]       Stack Trace:
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.69]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(121,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.RepeatedOverBudgetAttemptsReachConfiguredEdgeDisconnect()
+[xUnit.net 00:00:00.69]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.69]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.69]       Stack Trace:
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.69]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(66,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(String text)
+[xUnit.net 00:00:00.69]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.69]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.69]       Stack Trace:
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.69]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.69]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(66,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(String text)
+[xUnit.net 00:00:00.69]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.79]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.79]       Stack Trace:
+[xUnit.net 00:00:00.79]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.79]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.79]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.79]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.79]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(66,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(String text)
+[xUnit.net 00:00:00.79]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.79]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.79]       Stack Trace:
+[xUnit.net 00:00:00.79]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.79]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.79]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.79]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.79]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(51,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.ActualTypedPipelineEnforcesSeparateGlobalBudget()
+[xUnit.net 00:00:00.79]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.81]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.81]       Stack Trace:
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.81]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(43,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.ActualTypedPipelineEnforcesTotalAcrossChannels_NoFabricatedClientReply()
+[xUnit.net 00:00:00.81]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.81]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.81]       Stack Trace:
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Server/SERVER_CHAT_RESPONSE.cs(25,0): at PacketLibrary.VSRO188.Agent.Server.SERVER_CHAT_RESPONSE.Read()
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(311,0): at PacketLibrary.Handler.PacketHandler.HandleServer(Packet packet, ISession session)
+[xUnit.net 00:00:00.81]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(37,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.ServerTerminalDisconnectCannotBeClearedByLaterPlugin()
+[xUnit.net 00:00:00.81]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.81]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.81]       Stack Trace:
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.81]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(60,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.UnknownClientChatTypeIsDisconnected(Byte type)
+[xUnit.net 00:00:00.81]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.81]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.81]       Stack Trace:
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.81]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.81]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(60,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.UnknownClientChatTypeIsDisconnected(Byte type)
+[xUnit.net 00:00:00.81]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.84]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.84]       Stack Trace:
+[xUnit.net 00:00:00.84]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.84]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.84]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.84]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.84]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(72,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.TruncatedWirePacketIsRejectedWithoutBuildingAnInvalidTypedMessage()
+[xUnit.net 00:00:00.84]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.84]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.84]       Stack Trace:
+[xUnit.net 00:00:00.84]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.84]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.84]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.84]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.84]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(78,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.OversizeMessageAndMissingPmReceiverAreRejected()
+[xUnit.net 00:00:00.84]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.88]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.88]       Stack Trace:
+[xUnit.net 00:00:00.88]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.88]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.88]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.88]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.88]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(102,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.ControlSaveAppliesRealOwnerPolicy_WithoutResettingQuota()
+[xUnit.net 00:00:00.88]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.90]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:00.90]       Stack Trace:
+[xUnit.net 00:00:00.90]         /home/user/repo/ducksoup/SilkroadSecurityAPI/Message/Packet.cs(180,0): at SilkroadSecurityAPI.Message.Packet.TryRead[T](T&amp; value)
+[xUnit.net 00:00:00.90]         /home/user/repo/ducksoup/PacketLibrary/VSRO188/Agent/Client/CLIENT_CHAT_REQUEST.cs(24,0): at PacketLibrary.VSRO188.Agent.Client.CLIENT_CHAT_REQUEST.Read()
+[xUnit.net 00:00:00.90]         /home/user/repo/ducksoup/PacketLibrary/Handler/IPacketHandler.cs(20,0): at PacketLibrary.Handler._PacketHandler`1.Handle(Packet packet, ISession session)
+[xUnit.net 00:00:00.90]         /home/user/repo/ducksoup/PacketLibrary/Handler/PacketHandler.cs(238,0): at PacketLibrary.Handler.PacketHandler.HandleClient(Packet packet, ISession session)
+[xUnit.net 00:00:00.90]         /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/PacketAndModuleTests.cs(29,0): at Platform.PacketIntegration.Tests.PacketAndModuleTests.ClientTerminalDenyCannotBeClearedByLaterPlugin()
+[xUnit.net 00:00:00.90]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.90]   Finished:    Platform.PacketIntegration.Tests
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.1781382+00:00">
+        <Text>[xUnit.net 00:00:00.68]     Platform.PacketIntegration.Tests.PacketAndModuleTests.RepeatedOverBudgetAttemptsReachConfiguredEdgeDisconnect [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.1888762+00:00">
+        <Text>[xUnit.net 00:00:00.69]     Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(text: null) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.1889503+00:00">
+        <Text>[xUnit.net 00:00:00.69]     Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(text: "nul\0message") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.4198427+00:00">
+        <Text>[xUnit.net 00:00:00.79]     Platform.PacketIntegration.Tests.PacketAndModuleTests.MalformedChatIsNotRebuiltOrForwarded(text: "") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.4198791+00:00">
+        <Text>[xUnit.net 00:00:00.79]     Platform.PacketIntegration.Tests.PacketAndModuleTests.ActualTypedPipelineEnforcesSeparateGlobalBudget [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.4205352+00:00">
+        <Text>[xUnit.net 00:00:00.81]     Platform.PacketIntegration.Tests.PacketAndModuleTests.ActualTypedPipelineEnforcesTotalAcrossChannels_NoFabricatedClientReply [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.4205826+00:00">
+        <Text>[xUnit.net 00:00:00.81]     Platform.PacketIntegration.Tests.PacketAndModuleTests.ServerTerminalDisconnectCannotBeClearedByLaterPlugin [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.4206111+00:00">
+        <Text>[xUnit.net 00:00:00.81]     Platform.PacketIntegration.Tests.PacketAndModuleTests.UnknownClientChatTypeIsDisconnected(type: 0) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.4206403+00:00">
+        <Text>[xUnit.net 00:00:00.81]     Platform.PacketIntegration.Tests.PacketAndModuleTests.UnknownClientChatTypeIsDisconnected(type: 255) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.4221195+00:00">
+        <Text>[xUnit.net 00:00:00.84]     Platform.PacketIntegration.Tests.PacketAndModuleTests.TruncatedWirePacketIsRejectedWithoutBuildingAnInvalidTypedMessage [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.4224773+00:00">
+        <Text>[xUnit.net 00:00:00.84]     Platform.PacketIntegration.Tests.PacketAndModuleTests.OversizeMessageAndMissingPmReceiverAreRejected [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.4225128+00:00">
+        <Text>[xUnit.net 00:00:00.88]     Platform.PacketIntegration.Tests.PacketAndModuleTests.ControlSaveAppliesRealOwnerPolicy_WithoutResettingQuota [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="e2b" outcome="Error" timestamp="2026-12-28T17:57:27.4225433+00:00">
+        <Text>[xUnit.net 00:00:00.90]     Platform.PacketIntegration.Tests.PacketAndModuleTests.ClientTerminalDenyCannotBeClearedByLaterPlugin [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

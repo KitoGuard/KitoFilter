@@ -1,0 +1,43 @@
+  Determining projects to restore...
+  Restored /home/user/repo/platform/tests/Platform.ControlPlane.Tests/Platform.ControlPlane.Tests.csproj (in 388 ms).
+  17 of 18 projects are up-to-date for restore.
+  Platform.Contracts -> /home/user/repo/platform/src/Platform.Contracts/bin/Release/net10.0/Platform.Contracts.dll
+  Platform.Database -> /home/user/repo/platform/src/Platform.Database/bin/Release/net10.0/Platform.Database.dll
+  Platform.DuckSoup -> /home/user/repo/platform/src/Platform.DuckSoup/bin/Release/net10.0/Platform.DuckSoup.dll
+  Platform.ControlPlane -> /home/user/repo/platform/src/Platform.ControlPlane/bin/Release/net10.0/Platform.ControlPlane.dll
+  NoticeModule -> /home/user/repo/platform/src/Modules/NoticeModule/bin/Release/net10.0/NoticeModule.dll
+  Platform.ControlPlane.Web -> /home/user/repo/platform/src/Platform.ControlPlane.Web/bin/Release/net10.0/Platform.ControlPlane.Web.dll
+  Platform.DuckSoup.Tests -> /home/user/repo/platform/tests/Platform.DuckSoup.Tests/bin/Release/net10.0/Platform.DuckSoup.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.DuckSoup.Tests/bin/Release/net10.0/Platform.DuckSoup.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/feature-final-tests/feature-final_net10.0_20261228181647.trx
+
+Passed!  - Failed:     0, Passed:    73, Skipped:     0, Total:    73, Duration: 200 ms - Platform.DuckSoup.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  ChatFloodModule -> /home/user/repo/platform/src/Modules/ChatFloodModule/bin/Release/net10.0/ChatFloodModule.dll
+  Platform.Tests -> /home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll (.NETCoreApp,Version=v10.0)
+  Database -> /home/user/repo/ducksoup/Database/bin/Debug/net10.0/Database.dll
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/feature-final-tests/feature-final_net10.0_20261228181649.trx
+
+Passed!  - Failed:     0, Passed:    38, Skipped:     0, Total:    38, Duration: 167 ms - Platform.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  ManagementPanel -> /home/user/repo/platform/src/ManagementPanel/bin/Release/net10.0/ManagementPanel.dll
+  Platform.ControlPlane.Tests -> /home/user/repo/platform/tests/Platform.ControlPlane.Tests/bin/Release/net10.0/Platform.ControlPlane.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.ControlPlane.Tests/bin/Release/net10.0/Platform.ControlPlane.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/feature-final-tests/feature-final_net10.0_20261228181655.trx
+
+Passed!  - Failed:     0, Passed:    72, Skipped:     0, Total:    72, Duration: 4 s - Platform.ControlPlane.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  SilkroadSecurityAPI -> /home/user/repo/ducksoup/SilkroadSecurityAPI/bin/Debug/net10.0/SilkroadSecurityAPI.dll
+  PacketLibrary -> /home/user/repo/ducksoup/PacketLibrary/bin/Debug/net10.0/PacketLibrary.dll
+  API -> /home/user/repo/ducksoup/API/bin/Debug/net10.0/API.dll
+  Platform.PacketIntegration.Tests -> /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/feature-final-tests/feature-final_net10.0_20261228181658.trx
+
+Passed!  - Failed:     0, Passed:    53, Skipped:     0, Total:    53, Duration: 471 ms - Platform.PacketIntegration.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

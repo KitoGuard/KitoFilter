@@ -8,6 +8,7 @@
         <ProjectReference Include="..\..\src\Platform.ControlPlane\Platform.ControlPlane.csproj"/>
         <ProjectReference Include="..\..\src\Platform.ControlPlane.Web\Platform.ControlPlane.Web.csproj"/>
         <ProjectReference Include="..\..\src\Platform.Database\Platform.Database.csproj"/>
+        <ProjectReference Include="..\..\src\ManagementPanel\ManagementPanel.csproj"/>
         <ProjectReference Include="..\..\src\Platform.DuckSoup\Platform.DuckSoup.csproj"/>
         <ProjectReference Include="..\..\src\Modules\NoticeModule\NoticeModule.csproj"/>
     </ItemGroup>

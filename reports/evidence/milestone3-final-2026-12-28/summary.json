@@ -1,0 +1,8 @@
+{
+  "managed_tests": 246,
+  "resource_tests": 41,
+  "failed": 0,
+  "skipped": 0,
+  "vulnerability_findings": 0,
+  "native_sql_game_runtime": "BLOCKED / not executed"
+}

@@ -16,6 +16,7 @@ namespace Platform.ManagementPanel;
 public sealed class ManagementPanelPlugin : IPlugin
 {
     private WebApplication? _application;
+    private bool _disposed;
     public string Name => "ManagementPanel";
     public string Version => "0.1.0-alpha1";
     public string Author => "Silkroad Premium Filter Platform";
@@ -23,6 +24,8 @@ public sealed class ManagementPanelPlugin : IPlugin
     public bool IsListening { get; private set; }
     public void OnEnable()
     {
+        if (_disposed) throw new ObjectDisposedException(Name);
+        if (_application is not null) return;
         try
         {
             string connection = Environment.GetEnvironmentVariable("KITOFILTER_CMP_FILTER_DB")
@@ -53,6 +56,8 @@ public sealed class ManagementPanelPlugin : IPlugin
     public List<Command> RegisterCommands() => [new PanelStatusCommand(this)];
     public void Dispose()
     {
+        if (_disposed) return;
+        _disposed = true;
         IsListening = false;
         if (_application is null) return;
         _application.StopAsync().GetAwaiter().GetResult();

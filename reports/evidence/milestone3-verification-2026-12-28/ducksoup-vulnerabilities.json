@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "parameters": "--vulnerable --include-transitive",
+  "sources": [
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "projects": [
+    {
+      "path": "/home/user/repo/ducksoup/DuckSoup/DuckSoup.csproj"
+    },
+    {
+      "path": "/home/user/repo/ducksoup/SilkroadSecurityAPI/SilkroadSecurityAPI.csproj"
+    },
+    {
+      "path": "/home/user/repo/ducksoup/PacketLibrary/PacketLibrary.csproj"
+    },
+    {
+      "path": "/home/user/repo/ducksoup/API/API.csproj"
+    },
+    {
+      "path": "/home/user/repo/ducksoup/Database/Database.csproj"
+    }
+  ]
+}
