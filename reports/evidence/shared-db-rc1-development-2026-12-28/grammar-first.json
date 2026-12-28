@@ -1,0 +1,126 @@
+{
+  "scope": "GRAMMAR_ONLY_NOT_SQL_ENGINE_OR_PERMISSIONS",
+  "parser": "ScriptDom 180.154.0 / TSql160",
+  "inputs": 29,
+  "files": 21,
+  "compiled_sql": 7,
+  "errors": 0,
+  "results": [
+    {
+      "input": "platform/migrations/0001_initial_filter_db.rollback.sql",
+      "errors": []
+    },
+    {
+      "input": "platform/migrations/0001_initial_filter_db.sql",
+      "errors": []
+    },
+    {
+      "input": "platform/migrations/0002_runtime_ack_revisions.rollback.sql",
+      "errors": []
+    },
+    {
+      "input": "platform/migrations/0002_runtime_ack_revisions.sql",
+      "errors": []
+    },
+    {
+      "input": "platform/migrations/0003_control_plane_identity_licensing.rollback.sql",
+      "errors": []
+    },
+    {
+      "input": "platform/migrations/0003_control_plane_identity_licensing.sql",
+      "errors": []
+    },
+    {
+      "input": "platform/migrations/0004_ducksoup_shared_product_db.rollback.sql",
+      "errors": []
+    },
+    {
+      "input": "platform/migrations/0004_ducksoup_shared_product_db.sql",
+      "errors": []
+    },
+    {
+      "input": "platform/installation/ducksoup_core_permissions.sql",
+      "errors": []
+    },
+    {
+      "input": "platform/installation/filter_db_permissions.sql",
+      "errors": []
+    },
+    {
+      "input": "platform/installation/inspect_vsro_web_interface.readonly.sql",
+      "errors": []
+    },
+    {
+      "input": "Documentation/Testing/runbooks/sql/001_create_isolated_test_databases.sql",
+      "errors": []
+    },
+    {
+      "input": "Documentation/Testing/runbooks/sql/002_snapshot_isolation.sql",
+      "errors": []
+    },
+    {
+      "input": "Documentation/Testing/runbooks/sql/003_verify_phase.sql",
+      "errors": []
+    },
+    {
+      "input": "Documentation/Testing/runbooks/sql/004_seed_product_fixture.sql",
+      "errors": []
+    },
+    {
+      "input": "Documentation/Testing/runbooks/sql/005_verify_product_fixture.sql",
+      "errors": []
+    },
+    {
+      "input": "Documentation/Testing/runbooks/sql/006_verify_permissions.sql",
+      "errors": []
+    },
+    {
+      "input": "Documentation/Testing/runbooks/sql/007_create_filter_for_restored_game_dbs.sql",
+      "errors": []
+    },
+    {
+      "input": "Documentation/Testing/runbooks/sql/008_snapshot_restored_game_schema.readonly.sql",
+      "errors": []
+    },
+    {
+      "input": "Documentation/Testing/runbooks/sql/009_create_shared_proxydb_fresh_only.sql",
+      "errors": []
+    },
+    {
+      "input": "Documentation/Testing/runbooks/sql/010_verify_shared_proxydb_readonly.sql",
+      "errors": []
+    },
+    {
+      "input": "DuckSoupDatabaseContract.LegacyProbeSql",
+      "errors": []
+    },
+    {
+      "input": "DuckSoupDatabaseContract.ProductProbeSql",
+      "errors": []
+    },
+    {
+      "input": "DuckSoupDatabaseContract.InstallationProbeSql",
+      "errors": []
+    },
+    {
+      "input": "SqlControlStore.ReadinessSql",
+      "errors": []
+    },
+    {
+      "input": "FilterDbPersistence.SecurityAuditInsertSql",
+      "errors": []
+    },
+    {
+      "input": "FilterDbPersistence.SettingValueConfirmSql",
+      "errors": []
+    },
+    {
+      "input": "SqlServerMigrationExecutor.LockSql",
+      "errors": []
+    },
+    {
+      "input": "checked-out EF source generated (NOT EXECUTED)",
+      "errors": []
+    }
+  ]
+}

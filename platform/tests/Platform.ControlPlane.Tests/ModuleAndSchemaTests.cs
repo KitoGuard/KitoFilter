@@ -88,7 +88,7 @@ public class ModuleAndSchemaTests
     public void NewControlMigrationIsAdditiveTenantQualified_AndRollbackPaired()
     {
         string root = Root(); var catalog = MigrationCatalog.LoadFromDirectory(Path.Combine(root, "platform/migrations"));
-        Assert.Equal(new[] { 1, 2, 3 }, catalog.Select(m => m.MigrationId)); Assert.All(catalog, m => Assert.NotNull(m.RollbackSql));
+        Assert.Equal(new[] { 1, 2, 3, 4 }, catalog.Select(m => m.MigrationId)); Assert.All(catalog, m => Assert.NotNull(m.RollbackSql));
         string sql = catalog.Single(m => m.MigrationId == 3).ForwardSql;
         Assert.Contains("FOREIGN KEY(LicenseId,CustomerId)", sql); Assert.Contains("FOREIGN KEY(CustomerId,InstallationId)", sql);
         Assert.DoesNotContain("CREATE TABLE SRO_VT_", sql); Assert.DoesNotContain("UPDATE SRO_VT_", sql);

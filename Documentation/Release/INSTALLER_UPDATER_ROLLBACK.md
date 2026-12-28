@@ -1,6 +1,6 @@
 # INSTALLER_UPDATER_ROLLBACK.md
 
-Status: **IN_PROGRESS / production tooling incomplete** — real offline migration/provisioning, source verification and safe resource-delta tools now exist; a general installer/updater is still absent (roadmap step 9). this document is the contract for it, and explicitly lists what is NOT built so no success is ever claimed prematurely (AGENT.md §16).
+Status: **IN_PROGRESS / incremental internal RC tooling implemented; production tooling BLOCKED** — real offline migration/provisioning, source verification and safe resource-delta tools now exist; a general installer/updater is still absent (roadmap step 9). this document is the contract for it, and explicitly lists what is NOT built so no success is ever claimed prematurely (AGENT.md §16).
 Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (steps 9–10), §14 (item 11), §16.
 
 ## 1. Required capabilities (from the roadmap)
@@ -54,3 +54,38 @@ The old "nothing implemented" statement is historical: offline `Platform.Tools` 
 ## 8. Resource/source milestone (2026-12-28)
 
 `platform/tools/client_resources.py` now validates known DDS/DDJ/resinfo/TextData, preserves customer originals, verifies case-insensitive baseline hashes and creates exclusive deterministic **overlay zips**, not Media.pk2 patches or signed installers. Actual pinned DDJ length discrepancy is strict-rejected/diagnostic-only; no original asset is repaired. `verify-source.sh` refuses existing evidence directories, records exact source fingerprints, clean builds/tests/audits and 0001 immutability. Current result: 246 managed + 41 resource tests, zero failures/current vulnerability findings. SQL/native install/rollback remains unexecuted; general updater/release/channel/rollout still absent.
+
+## 9. RC-1 / immediate incremental packaging (2026-12-28, current)
+
+**A local INTERNAL candidate is allowed now; production/commercial redistribution is NOT_RELEASED.** Packaging no longer waits for eventual feature/native/SQL completion. The real pipeline is `platform/scripts/build-rc.sh` + `platform/tools/build_release_candidate.py`; config `platform/release/release.json` fixes **0.3.0-rc.1 / RC-1 / internal-candidate / NOT_RELEASED / BLOCKED / NOT_SIGNED**. A general customer installer, signed updater, CAP channel rollout and production rollback remain absent. This is not a commercial-rights waiver.
+
+```bash
+# .NET10.0.405 + Python3 + Node on PATH; clean committed current arena branch, NO push.
+# Both paths MUST be NEW/exclusive; work is outside repo. Refuses existing output/evidence.
+export PATH=/home/user/.dotnet:$PATH
+bash platform/scripts/build-rc.sh /home/user/rc1-build/NEW-work /home/user/repo/releases/0.3.0-rc.1
+python3 platform/tools/build_release_candidate.py verify releases/0.3.0-rc.1/KitoFilter-0.3.0-rc.1-RC1-INTERNAL-NOT_RELEASED.zip
+(cd releases/0.3.0-rc.1 && sha256sum -c KitoFilter-0.3.0-rc.1-RC1-INTERNAL-NOT_RELEASED.zip.sha256)
+```
+
+Pipeline executes full current clean platform/core/plugins Release builds, four-suite managed TRX, resource tests, distinct release-tool tests, current transitive vulnerability audit, 0001 immutability, source/build-output fingerprints and **actual compiled SQL + new staging PowerShell fence grammar**. It then sequentially publishes six framework-dependent managed units, exports checked-out legacy EF SQL without connecting, rechecks grammar, builds exclusive deterministic ZIP/manifest/SHA256 and verifies every entry. Evidence/source commit and hashes must match. Existing directories, dirty source, unknown/mismatched catalog/version/checksum, changed compiled outputs or source gates fail closed. No SQL/native/game execution is implied.
+
+### Current package contents / provenance
+
+- `runtime/DuckSoup/`: freshly published checked-out core; product modules under `plugins/{ManagementPanel,NoticeModule,ChatFloodModule}`; CAP and offline tools in separate runtime folders. **AutoStart=false** in packaged module descriptors; no automatic enable/install/rollout.
+- Root API/Database/PacketLibrary/SilkroadSecurityAPI + Platform.Contracts/Database must match fresh source outputs. Module/tool private copies of these shared assemblies are replaced with the verified **current-source core** copies, with old/new hashes recorded. This prevents old NuGet/feed foundation DLLs from silently entering the candidate; loader/game compatibility is still a staging gate.
+- `build-manifest.json`: exact source commit/branch, product version, individual assembly versions (core2.2, CMP/CAP/ChatFlood alpha1, Notice alpha3 where overridden), units, source/test/build/dependency/gate evidence, all payload hashes. `SHA256SUMS` covers every other ZIP entry including manifest; outer ZIP has a separate SHA256 file. Integrity is not signature/authenticity or runtime acceptance.
+- `database/`: paired product migrations0001–0004, restricted roles/read-only inspector and **source-generated legacy EF SQL** with explicit destructive-history warning; no automatic execution or existing-data transfer.
+- `config/`: secret-free placeholder templates; no weak core defaults/passwords, customer tokens, live connections or backup data generated. Explicit secure shared-DB flag/role identity/settings.ProxyDb requirements; original SRO_VT_* stay separate.
+- `audits/`: exact source DB callsite/contract inventory, dependency versions/license metadata and available license files, foundation license texts, exclusions/blockers. **Every unverified dependency license is NOT_RELEASED; DBAD compatibility/absent Plugins license remain BLOCKED.** Metadata is not legal approval.
+- `docs/`, release notes and exact source evidence. Historical feed archives, legacy plugin binaries (API2.4 drift), native binaries, OpenVSRO, customer/game/client/Media assets, PDBs, secrets/backups are excluded. SQLClient transport runtime libraries are dependencies, not accepted SRO native modules.
+
+### Stage / rollback discipline
+
+Keep candidate quarantined/private. Do not launch or auto-enable it on live servers. Complete `Documentation/Database/SHARED_DATABASE_STAGING.md`, exact permission/tenant/checksum/concurrency/restart/recovery tests and Windows/native/client gates first. Original legacy/game data must remain unchanged by product migration/rollback. Inclusive rollback4 reverses only0004 and makes current runtime unready; full rollback1 destroys product data and requires verified backup/recovery. Do not infer previous binary/schema compatibility, replay Pending/InDoubt actions or rewrite marker identity on restored DBs automatically.
+
+### Incremental milestone updates
+
+For each subsequent milestone: bump a new rc/v0.x version in Directory.Build.props + release.json (preserve explicit component versions honestly), add a new immutable migration if required, update catalog/readiness/tests/audit/maps and notes, run fresh gates from committed source and create a new exclusive output/manifest/checksum. Never overwrite RC-1, combine runs, reuse stale binaries or toggle a flag to claim production. Current pipeline intentionally cannot emit RELEASED/ACCEPTED/SIGNED status. A future approved production pipeline must implement real signing/deploy/recovery and satisfy all remaining gates.
+
+The matching artifact `verification.json`, engineering report and retained command/TRX/build logs are the authoritative completed-build receipt; earlier 246+41 evidence is historical. No source or artifact is pushed upstream.

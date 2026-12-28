@@ -1,0 +1,20 @@
+[
+  {
+    "solution": "ducksoup-build.log",
+    "warnings": 614,
+    "errors": 0,
+    "success": true
+  },
+  {
+    "solution": "platform-build.log",
+    "warnings": 465,
+    "errors": 0,
+    "success": true
+  },
+  {
+    "solution": "plugins-build.log",
+    "warnings": 8,
+    "errors": 0,
+    "success": true
+  }
+]

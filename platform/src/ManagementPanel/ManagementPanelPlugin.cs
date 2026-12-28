@@ -33,7 +33,10 @@ public sealed class ManagementPanelPlugin : IPlugin
             if (!int.TryParse(Environment.GetEnvironmentVariable("KITOFILTER_CUSTOMER_ID"), out int customer) || customer < 1
                 || !Guid.TryParse(Environment.GetEnvironmentVariable("KITOFILTER_INSTALLATION_ID"), out Guid installation) || installation == Guid.Empty)
                 throw new InvalidOperationException("A fixed customer/installation binding is required.");
+            global::Database.DuckContext.ConnectionStrings.TryGetValue(typeof(API.Database.Context.DuckSoup), out string? proxy);
+            connection = SharedProductDatabaseConnection.ForDuckSoupHost(connection, proxy);
             var scope = new InstallationScope(customer, installation);
+            DuckSoupDatabaseContract.RequireInstallationAsync(connection, scope, default).GetAwaiter().GetResult();
             var manager = ServiceFactory.Load<IPluginManager>(typeof(IPluginManager));
             var persistence = new InstallationPersistence(scope, new FilterDbPersistence(connection));
             var runtime = new DuckSoupInstallationRuntime(scope, manager, persistence);

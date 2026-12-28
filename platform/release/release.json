@@ -1,0 +1,43 @@
+{
+  "manifest_schema": "kito-release-v1",
+  "version": "0.3.0-rc.1",
+  "label": "RC-1",
+  "channel": "internal-candidate",
+  "distribution_status": "NOT_RELEASED",
+  "production_status": "BLOCKED",
+  "signature_status": "NOT_SIGNED",
+  "target_game": "vSRO 1.188",
+  "sdk": "10.0.405",
+  "database_contract": "ducksoup-proxy-v1",
+  "product_migrations": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "units": {
+    "core": "ducksoup/DuckSoup/DuckSoup.csproj",
+    "cap": "platform/src/CentralAdminPanel/CentralAdminPanel.csproj",
+    "tools": "platform/src/Platform.Tools/Platform.Tools.csproj",
+    "ManagementPanel": "platform/src/ManagementPanel/ManagementPanel.csproj",
+    "NoticeModule": "platform/src/Modules/NoticeModule/NoticeModule.csproj",
+    "ChatFloodModule": "platform/src/Modules/ChatFloodModule/ChatFloodModule.csproj"
+  },
+  "gates": {
+    "B-1": "BLOCKED: Windows VC80/v142/native build and ABI staging absent",
+    "B-2": "BLOCKED: live SQL schema/migration/rollback/tenant/restart acceptance absent",
+    "B-3": "BLOCKED: pinned 1.188 binaries/Media/game/native feedback acceptance absent",
+    "B-4": "BLOCKED for legacy plugins: API2.4/Database2.3 vs checked-out core2.2",
+    "B-5": "EXCLUDED: OpenVSRO reference-only, never packaged",
+    "B-6": "BLOCKED: DBAD compatibility and missing legacy plugin license; no legal release approval",
+    "B-7": "CURRENT_SOURCE_AUDIT_REQUIRED: old feed/baseline archives excluded"
+  },
+  "build_tools": {
+    "SqlGrammarVerifier": "platform/tools/SqlGrammarVerifier/SqlGrammarVerifier.csproj"
+  },
+  "minimum_source_tests": {
+    "managed": 265,
+    "resource": 41,
+    "release_tools": 15
+  }
+}

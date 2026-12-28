@@ -1,6 +1,6 @@
 # RELEASE_CHECKLIST.md
 
-Status: **IN_PROGRESS / release gates open** — source verification/offline provisioning/migration/resource tools exist, but no signed installer/updater/release; this checklist is the binding gate sequence. Every item must be executed (not assumed) before a release claim; failures are recorded, never hidden (AGENT.md §16).
+Status: **IN_PROGRESS / internal RC pipeline implemented; production release gates OPEN/BLOCKED** — source verification/offline provisioning/migration/resource tools exist, but no signed installer/updater/release; this checklist is the binding gate sequence. Every item must be executed (not assumed) before a release claim; failures are recorded, never hidden (AGENT.md §16).
 Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (step 9–10), §14, §16, §12 (licensing).
 
 ## 0. Preconditions (all mandatory, all currently open)
@@ -8,7 +8,7 @@ Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (step 9–10),
 - [ ] B-1 staging available (Windows/MSVC/VS2005+Wine) — DevKit + ServerAddon builds verifiable.
 - [ ] B-2 staging available (MSSQL + `SRO_VT_*`-shaped DBs) — migrations executable + reversible.
 - [ ] B-3 inputs available (vSRO 1.188 client/server binaries) — runtime packet/client verification.
-- [ ] B-5 resolved (OpenVSRO archive license) or archive permanently excluded (currently excluded from all release artifacts).
+- [x] B-5: OpenVSRO remains reference-only/permanently excluded from the current RC packaging allowlist; no archive licensing conclusion.
 - [ ] B-6 resolved (DBAD commercial-redistribution review for ducksoup + sro_devkit; plugins repo has **no license in-tree** — must be resolved before any redistribution).
 - [ ] B-7 release artifact gate: current graphs are serviced/zero findings; old feed/output is not patched and must not enter any release.
 
@@ -26,7 +26,7 @@ Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (step 9–10),
 
 ## 3. Tests
 
-- [x] Current source `dotnet test platform.slnx -c Release` green (246/246) + 41 resource tests; final evidence recorded in `Testing/TEST_PLAN.md` §5 update log (suite, counts, date, commit).
+- [x] Historical milestone3/runbook source evidence:246 managed +41 resource; preserved, NOT current shared-DB/RC acceptance. Current source/RC gates require the separate exact receipt below.
 - [ ] Migration dry-run + rollback on B-2 staging; dead-letter/idempotency exercised against real DB.
 - [ ] Client UI per-window checklist (B-1/B-3) — no source-level-only claims for a release.
 
@@ -52,3 +52,22 @@ Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (step 9–10),
 - 2026-12-27: created as the gate sequence; every box currently open — no release claim may cite this file until boxes carry execution evidence.
 
 - 2026-12-28: source verifier records clean platform/core/plugins builds (0 errors), 246 managed + 41 resource tests, zero current transitive findings, exact source fingerprints and immutable 0001 hash. **This checks source gates only**, not clean customer installation/native/client/SQL/rollback/licensing/release acceptance. Platform now includes current foundation projects for packet tests; inherited warnings persist and are reported in build-summary.json. Final evidence: `reports/evidence/milestone3-final-2026-12-28/`.
+
+## 8. Immediate internal RC-1 checklist (current; not production acceptance)
+
+Internal candidate version **0.3.0-rc.1**, managed-only review/staging **NOT_RELEASED / BLOCKED / NOT_SIGNED**. Pipeline/config source exists and is tested independently from real SQL/native/game gates. Final artifact/evidence must match the source hash, not an earlier green run; see `releases/0.3.0-rc.1/verification.json`, manifest and the DB/RC engineering report when generated.
+
+- [x] Actual DuckSoup/Plugins DB source/query/migration audit stored under Database/; shared ProxyDb mapping/conflicts, legacy auth/global settings and WebAPI API drift documented. Separate SRO_VT_* preserved.
+- [x] Additive paired0004, tenant binding and read-only host/product guards implemented; executor preflights before product DDL, no separate-Filter data transfer/legacy auth import.0001 remains immutable.
+- [x] Secret-free templates, RC notes, six-unit publish config, exact manifests/SHA256/deterministic ZIP/integrity verifier implemented. Module AutoStart=false and current-source foundation DLL enforcement recorded; historical feed/native/client assets excluded.
+- [x] Incremental pipeline performs clean platform/core/plugins builds, distinct managed/resource/release-tool suites, source/build fingerprints, current vulnerability audit and compiled SQL/PowerShell grammar; exclusive output and dirty-source refusal implemented. **Completed run** is recorded only by matching receipt, not this source checklist.
+- [x] Dependency/license ledger explicitly marks unverified legal compatibility **NOT_RELEASED**; DuckSoup/DevKit DBAD and absent Plugins license **BLOCKED**. Native/core/client/runtime/loader acceptance is not inferred from compilation.
+- [ ] Live shared SQL fresh apply4/replay0, verified in-place upgrade1, inclusive rollback/reapply, real restore/recovery; legacy/game invariants and marker identity handling. **B-2 BLOCKED**.
+- [ ] Restricted real SQL229/tenant/session-security-version/concurrency/idempotency/audit/stale-revision/restart/module hydration acceptance. **B-2 BLOCKED**.
+- [ ] Windows VC80/v142 Debug/Release, ABI/toolchain/PE/ODBC acceptance. **B-1 BLOCKED**.
+- [ ] Authorized pinned vSRO1.188 server/client/Media, actual packet/native/game feedback/unlock and clean module deployment. **B-3 BLOCKED**.
+- [ ] Legacy API2.4/Database2.3 plugin reconciliation with checked-out API2.2. **B-4 BLOCKED; legacy plugin binaries excluded**.
+- [ ] Foundation and every bundled dependency legal redistribution/compatibility approval. **B-6 BLOCKED; NOT_RELEASED**.
+- [ ] Signed customer installer/updater, CAP release-channel rollout, full feature completion, production rollback/load/security/acceptance. **NOT_IMPLEMENTED / NOT_RELEASED**.
+
+Before handing off the candidate: verify outer ZIP SHA256 and every archive entry; compare exact source commit/build-output fingerprints; inspect warnings/inherited debt, exclusions and ledger; keep private/quarantined. Report **managed/resource/release-tool counts separately**, not combined as managed. No upstream push or customer SQL credentials/data in artifacts or evidence. Subsequent milestones use new versions/output/notes/fresh proof; cannot promote this RC by editing status fields.

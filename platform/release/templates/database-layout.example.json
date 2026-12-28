@@ -1,0 +1,28 @@
+{
+  "status": "TEMPLATE_ONLY_NOT_RELEASED",
+  "product": {
+    "physical_database": "__EXISTING_DUCKSOUP_PROXYDB_NAME__",
+    "duck_soup_setting": "ProxyDb",
+    "legacy_schema": "dbo",
+    "product_schemas": ["platform", "filter", "control"],
+    "legacy_journal": "dbo.__EFMigrationsHistory",
+    "product_journal": "platform.__SchemaMigration",
+    "role_principals": {
+      "core": "__CORE_RUNTIME_IDENTITY__",
+      "cmp": "__CMP_RUNTIME_IDENTITY__",
+      "cap": "__CAP_RUNTIME_IDENTITY__",
+      "offline_migrator": "__PRIVILEGED_STAGING_ONLY_IDENTITY__"
+    },
+    "passwords_or_connections": "SECRET_MANAGER_ONLY_NEVER_THIS_FILE"
+  },
+  "original_game_databases": {
+    "AccountDb": "SRO_VT_ACCOUNT",
+    "SharDb": "SRO_VT_SHARD",
+    "LogDb": "SRO_VT_LOG",
+    "LogDb_required": false,
+    "product_ddl_or_player_mutations": "FORBIDDEN"
+  },
+  "installation": {"customer_id": "__REGISTERED_ID__", "installation_id": "__REGISTERED_UUID__", "legacy_machine_id": null},
+  "legacy_users_settings_import": "NOT_IMPLEMENTED_NO_IMPLICIT_IMPORT",
+  "separate_filter_database_transfer": "BLOCKED_REQUIRES_AUTHORIZED_SQL_RECONCILIATION"
+}

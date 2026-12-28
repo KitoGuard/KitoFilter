@@ -1,0 +1,20 @@
+test_added_entry_rejected_even_if_manifest_does_not_mention_it (test_release_candidate.ReleaseCandidateTests.test_added_entry_rejected_even_if_manifest_does_not_mention_it) ... ok
+test_archive_deterministic_and_exclusive (test_release_candidate.ReleaseCandidateTests.test_archive_deterministic_and_exclusive) ... ok
+test_build_never_overwrites_existing_output (test_release_candidate.ReleaseCandidateTests.test_build_never_overwrites_existing_output) ... ok
+test_case_collision_refused (test_release_candidate.ReleaseCandidateTests.test_case_collision_refused) ... ok
+test_duplicate_zip_names_rejected (test_release_candidate.ReleaseCandidateTests.test_duplicate_zip_names_rejected) ... ok
+test_internal_archive_roundtrip (test_release_candidate.ReleaseCandidateTests.test_internal_archive_roundtrip) ... ok
+test_inventory_does_not_emit_connection_credential_values (test_release_candidate.ReleaseCandidateTests.test_inventory_does_not_emit_connection_credential_values) ... ok
+test_manifest_missing_payload_entry_rejected (test_release_candidate.ReleaseCandidateTests.test_manifest_missing_payload_entry_rejected) ... ok
+test_release_version_and_config_are_blocked_not_native (test_release_candidate.ReleaseCandidateTests.test_release_version_and_config_are_blocked_not_native) ... ok
+test_source_inventory_has_actual_current_four_legacy_ids_and_plugin_drift (test_release_candidate.ReleaseCandidateTests.test_source_inventory_has_actual_current_four_legacy_ids_and_plugin_drift) ... ok
+test_symbolic_input_refused (test_release_candidate.ReleaseCandidateTests.test_symbolic_input_refused) ... ok
+test_tampering_rejected (test_release_candidate.ReleaseCandidateTests.test_tampering_rejected) ... ok
+test_unsigned_blocked_artifact_cannot_claim_released (test_release_candidate.ReleaseCandidateTests.test_unsigned_blocked_artifact_cannot_claim_released) ... ok
+test_windows_and_traversal_paths_refused (test_release_candidate.ReleaseCandidateTests.test_windows_and_traversal_paths_refused) ... ok
+test_zip_symlink_rejected (test_release_candidate.ReleaseCandidateTests.test_zip_symlink_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.264s
+
+OK

@@ -1,0 +1,3 @@
+# Retained initial aggregate failure
+
+All three clean builds, 265 managed tests,41 resource tests,15 release-tool tests and29 SQL +2 PowerShell grammar checks completed. Final summary aggregation exited1 because TRX storage assembly paths are lowercase, while the new expected-suite check was case-sensitive. This is NOT a test failure or evidence of acceptance. The raw logs/TRX/aggregation-failure.log are retained unchanged. The verifier now canonicalizes paths/case; a NEW exclusive full precommit run succeeded in ../shared-db-rc1-precommit-final-2026-12-28. Final source delta and clean committed-source package verification are separate receipts. No counts from these runs are combined.

@@ -1,5 +1,7 @@
 # SQL / Windows native blocker-clearance runbooks
 
+> **Current RC-1 layout supersedes older fixtures:** product schemas now share DuckSoup ProxyDb and product catalog1–4. Use `Documentation/Database/SHARED_DATABASE_STAGING.md` plus SQL009/010 for current isolated setup/verification. Old helpers001–008 and three-migration/KitoFilter_Test evidence are historical, not current acceptance. No SQL/Windows execution occurred on this runner.
+
 Authoritative step-by-step commands, prerequisites, expected results and safety/closure criteria: [`Documentation/Engineering/EXECUTION_REPORT_2026-12-28.md`](../../Engineering/EXECUTION_REPORT_2026-12-28.md), §§9–11.
 
 These are **operator-run staging instructions and guarded test fixtures**, not production migrations, an installer, client SQL endpoints, or acceptance badges. The current Debian runner has executed portable source/tests/grammar checks only. **Live SQL and Windows native builds remain BLOCKED / NOT EXECUTED.** Do not edit `AGENT.md`, immutable 0001, foundation ABI/compiler settings or original game/user data.

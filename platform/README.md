@@ -1,5 +1,8 @@
 # Platform — product integration tree (Filter DB + shared contracts + DuckSoup wiring)
 
+
+> **0.3.0-rc.1 current DB/packaging milestone:** product `filter/control/platform` schemas co-locate with the checked-out DuckSoup **ProxyDb** contract; original SRO_VT_* stay separate. Explicit verified TLS/core identity/fixed installation binding required; no automatic standalone Filter data/auth import. Catalog1–4; see `Documentation/Database/{DATABASE_AUDIT,DATABASE_MIGRATIONS,SHARED_DATABASE_STAGING}.md`. Internal-only RC pipeline: `scripts/build-rc.sh`, `release/release.json`; NOT_RELEASED/BLOCKED, no automatic installer/updater/native/SQL/license acceptance. Older sections/evidence describing a standalone Filter catalog are historical.
+
 This tree is the **product-owned integration layer** required by AGENT.md §3.1/§3.2/§13.
 It is deliberately **outside** the four foundation repositories (DuckSoup, plugins, SRO_DevKit,
 vSRO-ServerAddon) so that cross-repo contracts and the product-owned Filter DB schema live in one

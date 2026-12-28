@@ -51,6 +51,7 @@ public sealed class SqlServerMigrationExecutor : IMigrationExecutor
     {
         await using var connection = new SqlConnection(_connectionString);
         await connection.OpenAsync(ct);
+        await DuckSoupDatabaseContract.RequireAsync(connection, null, false, ct);
         return await ReadJournalAsync(connection, null, ct);
     }
 
@@ -62,6 +63,7 @@ public sealed class SqlServerMigrationExecutor : IMigrationExecutor
         {
             await connection.OpenAsync(ct);
             transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+            await DuckSoupDatabaseContract.RequireAsync(connection, transaction, false, ct);
             await using var command = new SqlCommand(LockSql, connection, transaction) { CommandTimeout = 40 };
             await command.ExecuteNonQueryAsync(ct);
             return new Transaction(connection, transaction, _appliedBy);

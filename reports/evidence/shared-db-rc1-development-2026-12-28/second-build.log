@@ -1,0 +1,28 @@
+  Determining projects to restore...
+  Restored /home/user/repo/platform/tools/SqlGrammarVerifier/SqlGrammarVerifier.csproj (in 295 ms).
+  18 of 19 projects are up-to-date for restore.
+  Database -> /home/user/repo/ducksoup/Database/bin/Release/net10.0/Database.dll
+  SilkroadSecurityAPI -> /home/user/repo/ducksoup/SilkroadSecurityAPI/bin/Release/net10.0/SilkroadSecurityAPI.dll
+  PacketLibrary -> /home/user/repo/ducksoup/PacketLibrary/bin/Release/net10.0/PacketLibrary.dll
+  Platform.Contracts -> /home/user/repo/platform/src/Platform.Contracts/bin/Release/net10.0/Platform.Contracts.dll
+  Platform.ControlPlane -> /home/user/repo/platform/src/Platform.ControlPlane/bin/Release/net10.0/Platform.ControlPlane.dll
+  Platform.ControlPlane.Web -> /home/user/repo/platform/src/Platform.ControlPlane.Web/bin/Release/net10.0/Platform.ControlPlane.Web.dll
+  Platform.DuckSoup -> /home/user/repo/platform/src/Platform.DuckSoup/bin/Release/net10.0/Platform.DuckSoup.dll
+  ChatFloodModule -> /home/user/repo/platform/src/Modules/ChatFloodModule/bin/Release/net10.0/ChatFloodModule.dll
+  NoticeModule -> /home/user/repo/platform/src/Modules/NoticeModule/bin/Release/net10.0/NoticeModule.dll
+  Platform.Database -> /home/user/repo/platform/src/Platform.Database/bin/Release/net10.0/Platform.Database.dll
+  CentralAdminPanel -> /home/user/repo/platform/src/CentralAdminPanel/bin/Release/net10.0/CentralAdminPanel.dll
+  Platform.Tests -> /home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll
+  SqlGrammarVerifier -> /home/user/repo/platform/tools/SqlGrammarVerifier/bin/Release/net10.0/SqlGrammarVerifier.dll
+  ManagementPanel -> /home/user/repo/platform/src/ManagementPanel/bin/Release/net10.0/ManagementPanel.dll
+  Platform.DuckSoup.Tests -> /home/user/repo/platform/tests/Platform.DuckSoup.Tests/bin/Release/net10.0/Platform.DuckSoup.Tests.dll
+  Platform.ControlPlane.Tests -> /home/user/repo/platform/tests/Platform.ControlPlane.Tests/bin/Release/net10.0/Platform.ControlPlane.Tests.dll
+  API -> /home/user/repo/ducksoup/API/bin/Release/net10.0/API.dll
+  Platform.Tools -> /home/user/repo/platform/src/Platform.Tools/bin/Release/net10.0/Platform.Tools.dll
+  Platform.PacketIntegration.Tests -> /home/user/repo/platform/tests/Platform.PacketIntegration.Tests/bin/Release/net10.0/Platform.PacketIntegration.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.87

@@ -6,12 +6,12 @@ namespace Platform.ControlPlane.Tests;
 public class SqlSourceTruthTests
 {
     [Fact]
-    public void ControlReadinessRequiresRealTablesColumnsAndCommonLeastPrivilege_NotJustThreeJournalIds()
+    public void ControlReadinessRequiresRealTablesColumnsAndCommonLeastPrivilege_NotJustJournalIds()
     {
         string sql=SqlControlStore.ReadinessSql;
         foreach(string table in new[]{"Installation","Operator","OperatorGrant","Session","LicenseBinding","LicenseEntitlement","Operation","Audit"})
             Assert.Contains($"OBJECT_ID(N'control.{table}',N'U')",sql);
-        Assert.Contains("COUNT(*) FROM platform.__SchemaMigration)=3",sql);Assert.Contains("ElevatedUntilUtc",sql);Assert.Contains("HAS_PERMS_BY_NAME",sql);
+        Assert.Contains("COUNT(*) FROM platform.__SchemaMigration)=4",sql);Assert.Contains("ElevatedUntilUtc",sql);Assert.Contains("HAS_PERMS_BY_NAME",sql);
         Assert.DoesNotContain("CREATE ",sql);Assert.DoesNotContain("UPDATE ",sql);Assert.DoesNotContain("DELETE ",sql);
     }
     [Fact]

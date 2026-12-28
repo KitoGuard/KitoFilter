@@ -16,7 +16,11 @@ internal static class ProductModuleBootstrap
         if (!int.TryParse(Environment.GetEnvironmentVariable("KITOFILTER_CUSTOMER_ID"), out int customer) || customer < 1
             || !Guid.TryParse(Environment.GetEnvironmentVariable("KITOFILTER_INSTALLATION_ID"), out Guid installation) || installation == Guid.Empty)
             throw new InvalidOperationException("Product persistence requires a fixed customer/installation binding.");
-        module.ConfigureControlPersistence(new InstallationPersistence(new InstallationScope(customer, installation), new FilterDbPersistence(connection)));
+        global::Database.DuckContext.ConnectionStrings.TryGetValue(typeof(API.Database.Context.DuckSoup), out string? proxy);
+        connection = SharedProductDatabaseConnection.ForDuckSoupHost(connection, proxy);
+        var scope = new InstallationScope(customer, installation);
+        DuckSoupDatabaseContract.RequireInstallationAsync(connection, scope, default).GetAwaiter().GetResult();
+        module.ConfigureControlPersistence(new InstallationPersistence(scope, new FilterDbPersistence(connection)));
         Log.Information("Product module persistence configured for installation {0}", installation);
     }
 }

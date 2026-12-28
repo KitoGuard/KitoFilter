@@ -1,64 +1,71 @@
-# DATABASE_MIGRATIONS.md
+# Database migrations — shared DuckSoup ProxyDb
 
-> Required by `AGENT.md` §15 (deliverables). Registry and policy for **product-owned Filter DB** migrations.
-> Created: 2026-12-27. Owner: `platform/` integration tree (separate from the four foundation repos, AGENT.md §3.1).
+**2026-12-28 · 0.3.0-rc.1 internal candidate · NOT_RELEASED · B-2 LIVE_SQL BLOCKED.** Supersedes separate physical Filter DB assumptions. `DATABASE_AUDIT.md` is the checked-out source/connection/schema authority; `SHARED_DATABASE_STAGING.md` is the current staging workflow.
 
----
+## 1. Required layout and immutable boundaries
 
-## 1. Framework
+Use existing **DuckSoup `ISettings.ProxyDb`** (default DuckSoup) as the physical host for legacy `dbo` plus product-owned `platform`, `filter`, `control`. Keep original **SRO_VT_ACCOUNT, SRO_VT_SHARD, optional SRO_VT_LOG separate and non-destructive**. Never apply product scripts there or move original records. Product IDs/roles/settings/operations are not legacy user/global-setting identities.
 
-- Location: `platform/src/Platform.Database/` (`MigrationRunner`, `SqlServerMigrationExecutor`, `MigrationCatalog`, `SqlBatch`).
-- Contract: `platform/README.md`, code doc comments. Contract version: `contracts-v1`.
-- Semantics:
-  - **Forward-only** additions preferred; edits to applied migrations are **forbidden** (checksum journal, fail-closed).
-  - Journal: `platform.__SchemaMigration` (MigrationId PK, Name, SHA-256 checksum, AppliedAtUtc, AppliedBy, DurationMs).
-  - Ordering by 4-digit `NNNN` prefix; GO-batch splitting handled by the runner (SqlClient does not parse `GO`).
-  - Each migration ships an optional `.rollback.sql`; rollback runs in reverse order and removes journal rows. Rollbacks are best-effort and **must be staging-tested before production** (AGENT.md §14).
-  - Dry-run (`PlanAsync`) reports pending/applied state without changes.
-- Test evidence (2026-12-27): **25/25 xUnit tests pass** (`dotnet test platform.slnx -c Release`) covering batch splitting, checksum stability, ordering, idempotent re-apply, checksum-mismatch fail-closed, failure isolation (earlier migrations stay applied), reverse rollback, missing-rollback error, plan reporting, contract validation (12 activation modes, feature-ID format).
-- **Honest limitation:** the SQL Server executor is compile-verified only — no MSSQL instance exists in this environment (blocker B-2, `REPOSITORY_AUDIT.md` §7). 0001 has **not been executed** against a live SQL Server. Execution against a staging instance is the first acceptance step once a DB is provided.
+Runtime and offline tool constructors reject game/system DBs, plaintext/unverified TLS and mismatched core/public canonical host identity. Existing separate Filter DB data has **no automatic transfer path**: stop on mismatch, preserve both DBs, obtain separately authorized backup/transfer/reconciliation/recovery proof. No empty replacement catalog or password/owner/role import is allowed.
 
-## 2. Migration registry
+## 2. Actual legacy prerequisites (read-only product validation)
 
-| Version | Name | Purpose | Forward script | Rollback script | Status |
-|---|---|---|---|---|---|
-| 0001 | `initial_filter_db` | Product Filter DB v1: `filter.FeatureDefinition`, `filter.FeatureRuntimeState`, `filter.SettingDefinition`, `filter.SettingValue` (with activation modes), `filter.AuditRecord` (+indexes), `filter.ActionRequest` (idempotency key, retry/dead-letter), `filter.PluginMetadata`, `filter.Customer`, `filter.LicenseRef`, journal `platform.__SchemaMigration` | `platform/migrations/0001_initial_filter_db.sql` | `platform/migrations/0001_initial_filter_db.rollback.sql` | `DESIGNED` — reviewed, unit-tested runner, **not yet DB-executed** |
+Source `ducksoup/API/Database/Migrations/` contains four legacy EF migrations:
+`20230113152954_initial`, `20230113154739_2023_01_13_1`, `20230130080820_2023_01_30_1`, `20230802152022_2023_08_02_1`.
 
-Schema notes (all additive, product-owned only — never touches `SRO_VT_*` game data):
-- `SettingValue` distinguishes `SavedValue` / `EffectiveValue` / `PendingActivation` / `LastApplyResult` per AGENT.md §10 (saved ≠ effective).
-- `ActionRequest` enforces `UNIQUE(IdempotencyKey)` (duplicate-delivery prevention), bounded `Status` lifecycle (Pending→Authorized→Executing→Succeeded/Failed/Rejected/DeadLettered), and carries validated args only — never client SQL.
-- `LicenseRef` stores `SHA-256` key hashes only (no plaintext secrets, AGENT.md §12).
-- Feature domain prefixes constrained by CHECK to the AGENT.md §15.13 set.
+The last drops **Blacklist/Whitelist** and adds SecurityType. Product migrations never run or edit these, never edit `dbo.__EFMigrationsHistory`, and never assume a customer schema from newer plugin packages. `DuckSoupDatabaseContract` requires the five current dbo tables, 27 required column types/length/nullability and four IDs. Product executor preflight occurs **before creating its journal or executing DDL** and after opening each migration transaction. Read-only plan also validates the legacy prerequisite; an empty unrelated Filter DB is NOT an accepted fixture.
 
-## 3. How to add a migration (rules)
+Offline export (no DB connection):
+```bash
+dotnet platform/src/Platform.Tools/bin/Release/net10.0/Platform.Tools.dll export-ducksoup /absolute/NEW/source-generated.sql
+```
+`FileMode.CreateNew` refuses overwrite. Export uses checked-out EF migrations, not cached API2.4. Generated SQL is suitable only for explicit review/new isolated ProxyDb setup; **do not run blindly against existing data**. Secure core defaults to pre-migrated/read-only startup; legacy migration opt-in remains operator-controlled and unsafe on unreconciled existing data.
 
-1. New file `platform/migrations/NNNN_name.sql` (+ optional `NNNN_name.rollback.sql`); `NNNN` strictly increasing, never reused or edited.
-2. Additive DDL only; wrap creates in `IF OBJECT_ID(...) IS NULL` / `IF NOT EXISTS` guards (idempotent under the journal anyway).
-3. `--` header comment states purpose + which AGENT.md section motivates it.
-4. Any change to original game DBs (`SRO_VT_*`) requires explicit justification, narrow scope, and a verified rollback — default answer is **no** (AGENT.md §3.2).
-5. Update this registry; run `dotnet test`; record results.
+## 3. Product migration registry (all paired)
 
-## 4. Rollback policy
+| ID / script stem | Addition | Rollback / data boundary | Current proof |
+|---|---|---|---|
+| **0001_initial_filter_db** | `filter.FeatureDefinition`, FeatureRuntimeState, SettingDefinition/Value, AuditRecord, ActionRequest, PluginMetadata, Customer, LicenseRef; `platform.__SchemaMigration` | Drops product tables only, including AuditRecord; preserves journal/schema until runner removes row. Product data loss requires confirmation/backup. | Source/unit/grammar, **SQL BLOCKED** |
+| **0002_runtime_ack_revisions** | Saved/effective revisions and runtime acknowledgment metadata on SettingValue; old rows unacknowledged | Removes only added metadata; does not rewrite saved settings | Source/unit/grammar, **SQL BLOCKED** |
+| **0003_control_plane_identity_licensing** | `control.Installation`, Operator/Grant/Session, LicenseBinding/Entitlement, Operation, Audit and tenant candidate keys | Drops only 0003 product objects after 0004 reversal; preserves legacy dbo and original DBs | Source/unit/grammar, **SQL BLOCKED** |
+| **0004_ducksoup_shared_product_db** | Read-only legacy preflight; product HostDatabaseContract and DuckSoupInstallationBinding; backfill from existing control.Installation | Drops only those two 0004 product tables, in FK-safe order; preserves all legacy tables/history and product1–3 data | Current source/managed/grammar verification; **SQL BLOCKED** |
 
-- Product Filter DB: reverse-apply documented rollback scripts via `MigrationRunner.RollbackToAsync`.
-- Original game DBs: product migrations never alter them; rollback of original-DB objects is out of scope by design.
-- Runtime rollout: rollback of a *feature* additionally requires flipping `FeatureRuntimeState`/`SettingValue` effective state and honoring the setting's `ActivationMode` (see future `RUNTIME_CONFIGURATION_ACTIVATION.md`).
+Full paths are `platform/migrations/<stem>.sql` and `<stem>.rollback.sql` for all four. **0001 forward bytes are immutable**, SHA-256 `18443c3612acbc6543b0e2c8498d8fb93e29cd815baa540e7b01a006fd957167`. Do not edit applied scripts to adapt customer data. Preserve old checksums and add a new numbered migration for future schema changes.
 
-## 5. Correctness milestone — 2026-12-28 (supersedes old framework semantics)
+0004 marker: ContractKey `ducksoup-proxy-v1`, ContractVersion1, current `DB_NAME()`, HostApiVersion `2.2.0-RELEASE`, UTC registration. Existing incompatible identity is rejected, not rewritten. Binding: InstallationId PK, CustomerId + InstallationId FK/unique key, marker FK, **nullable** legacy MachineId FK and created-at time. Backfill never guesses a legacy machine, owner, role, password, game account or auth association. New registration inserts the tenant binding in the same SQL transaction as operation/audit.
 
-- `IMigrationTransaction` now owns all GO batches plus journal changes on one SQL connection/transaction. SQL Server acquires a transaction-owned `sp_getapplock`, reads the journal again under that lock, and rolls back uncommitted work on failure/cancellation. Preflight checks all applied checksums and unknown journal versions. Planning is read-only (missing journal returns empty), not `EnsureJournalTable`.
-- 0001 **forward is unchanged**, SHA-256 `18443c3612acbc6543b0e2c8498d8fb93e29cd815baa540e7b01a006fd957167`. Its rollback now includes `filter.AuditRecord` and preserves the framework journal/schema until the runner removes the migration row atomically. Old rollback comments were not proof of executability.
-- New **0002_runtime_ack_revisions** adds saved/effective revisions and a runtime-acknowledgment flag to `filter.SettingValue`; old rows default to unacknowledged. Paired rollback removes only added metadata, preserving settings data. SQL source/compile reviewed, **not SQL Server executed** (B-2).
-- SQL runtime snapshot writers now carry revision/ack evidence, reject stale setting revisions and protect terminal action states/identity. In-process writes are serialized instead of nondeterministic fire-and-forget order. Still not a durable exactly-once native-game grant protocol.
-- Tested orchestration with a test-only transactional executor: failed later batch/journal/commit leaves no partial migration, prior committed migrations remain, rollback preflight/failure retains journal, plan has no DDL. These are unit tests, **not MSSQL transactional-DDL acceptance**.
-- Full current suite: **105/105** (38 contracts/DB + 67 runtime/module), 0 skipped; `reports/evidence/2026-12-28-milestone1-tests.log` + TRX.
+## 4. Runner, replay, audit and scoping
 
-## 6. 0003 control plane — 2026-12-28
+Implementation: `platform/src/Platform.Database/{MigrationFramework,SqlServerMigrationExecutor}.cs`.
 
-`0003_control_plane_identity_licensing.sql` adds `control.Installation`, `Operator`, `OperatorGrant`, `Session`, `LicenseBinding`, `LicenseEntitlement`, `Operation`, `Audit` and tenant-qualified license candidate keys. Paired rollback removes only these additions, preserving original game/user data and 0001 customer/license records. Sessions store hashes only, role scopes/installation references are constrained, operations have audience+principal+installation-bound key uniqueness, and licensing is installation/customer-qualified. SQL source + DAO compile reviewed and schema/permission-script negative unit tested; **not SQL Server executed** (B-2).
+- Plan is **read-only**: missing product journal returns empty after valid legacy preflight. It never calls EnsureJournalTable.
+- Journal `platform.__SchemaMigration`: MigrationId PK, Name, SHA256 checksum, AppliedAtUtc, AppliedBy, DurationMs. Separate from EF history.
+- Preflight checks every applied checksum and unknown version before mutation. GO must be on a line alone; reviewed fixed migration input only, **not arbitrary client SQL**.
+- All batches plus journal change share one SQL connection/transaction per migration with a transaction-owned exclusive `sp_getapplock`. Re-read under the lock, skip matching applied IDs. Failure/cancellation disposes uncommitted transaction; earlier committed migrations remain. No claimed cross-migration/global transaction.
+- Fresh valid legacy DB apply should return **4**; replay **0**. Upgrade from verified product1–3 in the SAME legacy ProxyDb should return **1**. These are acceptance expectations, **not executed SQL results**.
+- Runtime product guard requires exact product journal IDs1–4/count4 + valid legacy columns/IDs + host marker/binding table; control readiness also validates its required product schema/keys/indexes. Module/CMP startup requires actual trusted binding, not merely a configured GUID.
+- Existing authoritative product operations remain audience/principal/customer/installation-bound and idempotent; security-version/authz rechecked in transaction, audit included. Memory change/persistence/effect are distinct; Pending/InDoubt is never blindly replayed. No exactly-once native-game guarantee.
+- CMP/CAP use least-privilege product roles plus legacy metadata/history only. Migration/provisioning identity is separate; no runtime DDL, no legacy password/hash reads or game grants for product roles. See installation permission scripts; real SQL229/ownership-chain proof is mandatory.
 
-`SqlControlStore` is the only deployed control-store implementation. Its owner mutations/key reservation/audit share a transaction; runtime reservations and completion are separate to represent uncertain side effects honestly. Current grants/session security version are rechecked under mutation transaction. `SerializeStoredReceipt` unconditionally strips one-time license keys. `InstallationPersistence` fixes module settings to the trusted installation's Server scope. All SQL constructors reject obvious game/system DBs and require encrypted verified-certificate connections. `Platform.Tools` provides read-only plan, apply, explicitly confirmed rollback and offline operator provisioning; none has been run against a DB here.
+## 5. Inclusive rollback and recovery
 
-## 7. Saved-revision confirmation / security audit source (2026-12-28)
+```bash
+# Environment supplied securely by authorized isolated operator; canonical public identity also required.
+dotnet platform/src/Platform.Tools/bin/Release/net10.0/Platform.Tools.dll plan platform/migrations
+dotnet platform/src/Platform.Tools/bin/Release/net10.0/Platform.Tools.dll apply platform/migrations
+dotnet platform/src/Platform.Tools/bin/Release/net10.0/Platform.Tools.dll rollback platform/migrations 4 --confirm-product-data-rollback
+```
 
-No new migration was required for runtime memory `PersistedRevision`/last-confirmation fields: hydration confirms saved data, then the owner separately applies/acks. `FilterDbPersistence` now checks exact saved revision/value after Serializable upsert; same-revision conflicting values cannot overwrite, and zero-row stale updates cannot falsely confirm persistence. `SecurityAuditInsertSql` writes only bounded content-free scoped events to existing `control.Audit`; installation wrapper fixes trusted scope; packet queue best-effort only. Current tests include parameterized SQL-source/connection/permission/readiness guards, not live transactions. **0001/0002/0003 and rollback remain B-2 unexecuted**; old journal IDs alone no longer make the health endpoint ready.
+Target is **inclusive**. Full catalog at4: target4 reverses only0004; target3 reverses4+3; target2 reverses4+3+2; target1 reverses4+3+2+1. Runner validates all candidate rollback scripts before mutation, executes descending, removes each journal row atomically and preserves journal until removal. After target4, old product1–3 data remains but **current RC runtime must refuse readiness**; reapply restores0004 with1 pending. Target1 destroys product data; no generic promise of lossless downgrade. Schema permissions may need re-grant after reapply. Stop all writers first, backup and verify real restore, test exact previous binary/schema compatibility, never infer it from a green build.
+
+Reverse scripts are not whole-installation backup recovery. Preserve original game/legacy rowcounts/checksums/history before/after; reconcile product snapshot/in-flight operations and settings. DBA recovery to a **new isolated DB** requires manually reviewed marker-identity rebind or original name restoration: 0004 deliberately refuses automatic DB-name rewrite. Keep passwords/user data/backups/evidence with sensitive row contents outside Git/release packages.
+
+## 6. Adding a migration / milestone packaging
+
+1. New increasing `NNNN_name.sql` + paired rollback. Additive/product schemas only; never rename legacy/game DBs, import identities or edit earlier forward checksums.
+2. Tenant/customer FKs, uniqueness, audit/idempotency and rollback data impact must be explicit; review unknown objects/constraints, TLS/metadata visibility and private permissions.
+3. Update catalog/count/version/contract/readiness/tests, these docs and the RC build manifest together. Validate actual compiled SQL strings and source files with offline grammar tools, plus fresh managed tests; **parser/test doubles do not prove SQL engine behavior**.
+4. Execute isolated forward/replay/rollback/reapply/recovery, concurrent/checksum/SQL229/tenant/restart checks before any release acceptance.
+5. Produce a new exclusive internal candidate package from a clean verified source commit, with dependencies/license blockers and SHA256; never overwrite an earlier artifact or reuse its evidence.
+
+Historical evidence: 105 managed at milestone1, 175 at control milestone, 246 managed +41 resource at milestone3/runbook follow-up. Those runs checked the old catalog and are preserved as history, **not current four-migration/shared-DB acceptance**. Current counts/hashes/build warnings belong to the matching RC evidence/manifest and engineering report.

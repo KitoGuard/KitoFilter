@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
     <ItemGroup>
+        <ProjectReference Include="../../../ducksoup/API/API.csproj"/>
         <ProjectReference Include="..\Platform.Database\Platform.Database.csproj"/>
         <ProjectReference Include="..\Platform.ControlPlane\Platform.ControlPlane.csproj"/>
     </ItemGroup>

@@ -38,12 +38,14 @@ public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReade
         {
             await using var connection = new SqlConnection(_connectionString);
             await connection.OpenAsync(ct);
+            await DuckSoupDatabaseContract.RequireAsync(connection, null, true, ct);
             await using var command = new SqlCommand(SecurityAuditInsertSql, connection) { CommandTimeout = 5 };
             foreach (var (name, value) in parameters) command.Parameters.AddWithValue(name, value ?? DBNull.Value);
             await command.ExecuteNonQueryAsync(ct);
             return PersistenceOutcome.Ok();
         }
         catch (SqlException) { return PersistenceOutcome.Fail("security-audit-sql-unavailable"); }
+        catch (ProductDatabaseContractException) { return PersistenceOutcome.Fail("shared-database-contract-unavailable"); }
     }
 
 
@@ -164,6 +166,7 @@ public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReade
         {
             await using var connection = new SqlConnection(_connectionString);
             await connection.OpenAsync(cancellationToken);
+            await DuckSoupDatabaseContract.RequireAsync(connection, null, true, cancellationToken);
             await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
 
             await ExecuteAsync(connection, transaction, FeatureInsertSql, BuildFeatureParameters(descriptor, descriptor.FeatureId, DomainOf(descriptor.FeatureId)), cancellationToken);
@@ -190,6 +193,7 @@ public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReade
         {
             await using var connection = new SqlConnection(_connectionString);
             await connection.OpenAsync(cancellationToken);
+            await DuckSoupDatabaseContract.RequireAsync(connection, null, true, cancellationToken);
             await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
 
             await ExecuteAsync(connection, transaction, ActionRequestInsertSql, BuildActionParameters(request), cancellationToken);
@@ -208,6 +212,7 @@ public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReade
     {
         await using var c = new SqlConnection(_connectionString);
         await c.OpenAsync(ct);
+        await DuckSoupDatabaseContract.RequireAsync(c, null, true, ct);
         await using var command = new SqlCommand("""
             SELECT d.SettingKey,v.SavedValue,v.SavedRevision FROM filter.SettingValue v
             JOIN filter.SettingDefinition d ON d.SettingId=v.SettingId

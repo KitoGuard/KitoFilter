@@ -1,0 +1,42 @@
+ M AGENT_STATUS.md
+ M Documentation/Database/DATABASE_AUDIT.md
+ M Documentation/Database/DATABASE_MIGRATIONS.md
+ M Documentation/Release/INSTALLER_UPDATER_ROLLBACK.md
+ M Documentation/Release/RELEASE_CHECKLIST.md
+ M Documentation/Testing/runbooks/README.md
+ M ducksoup/DuckSoup/Library/Database/DatabaseManager.cs
+ M ducksoup/DuckSoup/Library/Plugins/ProductModuleBootstrap.cs
+ M platform/Directory.Build.props
+ M platform/README.md
+ M platform/installation/filter_db_permissions.sql
+ M platform/platform.slnx
+ M platform/scripts/verify-source.sh
+ M platform/src/CentralAdminPanel/Program.cs
+ M platform/src/ManagementPanel/ManagementPanelPlugin.cs
+ M platform/src/Platform.Database/FilterDatabaseConnection.cs
+ M platform/src/Platform.Database/FilterDbPersistence.cs
+ M platform/src/Platform.Database/SqlControlStore.cs
+ M platform/src/Platform.Database/SqlServerMigrationExecutor.cs
+ M platform/src/Platform.Tools/Platform.Tools.csproj
+ M platform/src/Platform.Tools/Program.cs
+ M platform/tests/Platform.ControlPlane.Tests/ModuleAndSchemaTests.cs
+ M platform/tests/Platform.ControlPlane.Tests/SqlSourceTruthTests.cs
+ M reports/IMPLEMENTATION_TRACKER.md
+?? Documentation/Database/SHARED_DATABASE_STAGING.md
+?? Documentation/Database/database-source-inventory-rc1.json
+?? Documentation/Testing/runbooks/sql/009_create_shared_proxydb_fresh_only.sql
+?? Documentation/Testing/runbooks/sql/010_verify_shared_proxydb_readonly.sql
+?? platform/installation/ducksoup_core_permissions.sql
+?? platform/migrations/0004_ducksoup_shared_product_db.rollback.sql
+?? platform/migrations/0004_ducksoup_shared_product_db.sql
+?? platform/release/
+?? platform/scripts/build-rc.sh
+?? platform/src/Platform.Database/DuckSoupDatabaseContract.cs
+?? platform/src/Platform.Database/SharedProductDatabaseConnection.cs
+?? platform/tests/Platform.Tests/SharedDatabaseTests.cs
+?? platform/tools/SqlGrammarVerifier/
+?? platform/tools/audit_db_contract.py
+?? platform/tools/build_release_candidate.py
+?? reports/evidence/shared-db-rc1-development-2026-12-28/
+?? reports/evidence/shared-db-rc1-precommit-2026-12-28/
+?? reports/evidence/shared-db-rc1-precommit-final-2026-12-28/

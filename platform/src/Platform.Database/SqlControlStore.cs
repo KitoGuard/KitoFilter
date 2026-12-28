@@ -24,7 +24,7 @@ public sealed class SqlControlStore(string connectionString) : IControlStore
     private async Task<SqlConnection> OpenAsync(CancellationToken ct)
     {
         var c = new SqlConnection(_connectionString);
-        try { await c.OpenAsync(ct); return c; } catch { await c.DisposeAsync(); throw; }
+        try { await c.OpenAsync(ct); await DuckSoupDatabaseContract.RequireAsync(c, null, true, ct); return c; } catch { await c.DisposeAsync(); throw; }
     }
     private static DateTimeOffset Date(SqlDataReader r, int i) => new(DateTime.SpecifyKind(r.GetDateTime(i), DateTimeKind.Utc));
     private static async Task<int> Execute(SqlConnection c, SqlTransaction? t, string sql, CancellationToken ct, params (string Name, object? Value)[] args)
@@ -92,9 +92,9 @@ public sealed class SqlControlStore(string connectionString) : IControlStore
             ("@id", sessionId), ("@until", untilUtc.UtcDateTime));
     }
     // Minimum real control-store readiness, not game/native/schema-checksum/release acceptance.
-    public const string ReadinessSql = """
-        SELECT CASE WHEN (SELECT COUNT(*) FROM platform.__SchemaMigration)=3
-        AND (SELECT COUNT(*) FROM platform.__SchemaMigration WHERE MigrationId IN (1,2,3))=3
+    public const string ReadinessSql = "SELECT CASE WHEN " + DuckSoupDatabaseContract.ProductCompatibleExpression + " AND (" + """
+         (SELECT COUNT(*) FROM platform.__SchemaMigration)=4
+        AND (SELECT COUNT(*) FROM platform.__SchemaMigration WHERE MigrationId IN (1,2,3,4))=4
         AND OBJECT_ID(N'control.Installation',N'U') IS NOT NULL
         AND OBJECT_ID(N'control.Operator',N'U') IS NOT NULL
         AND OBJECT_ID(N'control.OperatorGrant',N'U') IS NOT NULL
@@ -120,7 +120,7 @@ public sealed class SqlControlStore(string connectionString) : IControlStore
         AND HAS_PERMS_BY_NAME(N'filter.LicenseRef','OBJECT','SELECT')=1
         AND HAS_PERMS_BY_NAME(N'control.LicenseBinding','OBJECT','SELECT')=1
         AND HAS_PERMS_BY_NAME(N'control.LicenseEntitlement','OBJECT','SELECT')=1
-        THEN 1 ELSE 0 END;
+        ) THEN 1 ELSE 0 END;
         """;
 
     public async Task<bool> IsReadyAsync(CancellationToken ct)
@@ -132,6 +132,7 @@ public sealed class SqlControlStore(string connectionString) : IControlStore
             return Convert.ToInt32(ready) == 1;
         }
         catch (SqlException) { return false; }
+        catch (ProductDatabaseContractException) { return false; }
     }
     public async Task<IReadOnlyList<CustomerInfo>> GetCustomersAsync(CancellationToken ct)
     {
@@ -270,6 +271,7 @@ public sealed class SqlControlStore(string connectionString) : IControlStore
                     INSERT INTO control.Installation(InstallationId,CustomerId,DisplayName)
                     SELECT @id,CustomerId,@name FROM filter.Customer WHERE CustomerId=@customer AND Status='Active';
                     IF @@ROWCOUNT <> 1 THROW 51011, 'Customer not active.', 1;
+                    INSERT INTO platform.DuckSoupInstallationBinding(InstallationId,CustomerId,ContractKey) VALUES(@id,@customer,'ducksoup-proxy-v1');
                     """, ct, ("@id", installation), ("@customer", op.CustomerId), ("@name", op.DisplayName));
                 receipt = receipt with { CustomerId = op.CustomerId, InstallationId = installation }; break;
             case ControlOperationKind.IssueLicense:

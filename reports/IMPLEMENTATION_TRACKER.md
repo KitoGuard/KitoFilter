@@ -86,3 +86,11 @@ No commits or pushes made before this refresh. Upstream foundation licenses/ABI 
 | Native/GS/full release | B-1/B-2/B-3/B-6, raw queue unsafe/unexposed; full installer/updater/releases/rollout/package tiers absent | current execution report / release checklist |
 
 Limited browser evidence at prior4c61478: real CAP HTML200 + SQL-blockedhealth503 + unauthenticated401, no page-script errors, listener stopped; no mocked DB or signed-in/customer UI acceptance. Initial failed test/fixture/legacy-resource logs remain preserved. No push, original game/user-data mutation or secret committed.
+
+
+## Shared DB / RC-1 incremental milestone — 2026-12-28
+
+- Actual DuckSoup ProxyDb source audit (five legacy tables/27 columns/four EF IDs), plugin queries/API drift and separate original SRO_VT_* documented under Documentation/Database.
+- Source implementation: additive0004 marker/tenant binding + rollback; strict encrypted physical host co-location/fixed scope; read-only migration/runtime preflight, secure core opt-in/no automatic legacy DDL/import/standalone transfer; restricted legacy metadata/history grants only for product roles.
+- Immediate RC0.3.0-rc.1 pipeline source: six managed current-source units, manifest/notes/no-secret templates/migrations/rollback/ledgers/SHA256 and deterministic exclusive ZIP; current-core DLL enforcement and AutoStart=false. NOT_RELEASED/internal/quarantined, not a production installer/updater.
+- Fresh proof is separate from historical246+41; exact current counts/hashes/build warnings/grammar and completed artifact are in matching evidence/engineering receipt. All native/live-SQL/client/legal mandatory gates remain open; no existing feature row promoted to complete.

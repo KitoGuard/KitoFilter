@@ -1,8 +1,8 @@
--- Operator-applied permissions for an isolated PRODUCT Filter DB after 0001..0003.
+-- Operator-applied permissions for an isolated SHARED DuckSoup ProxyDb after product0001..0004.
 -- No login/password is created. Bind your own restricted SQL users to these roles separately.
 -- Never run against SRO_VT_* or a system DB. Migration/operator tooling uses a separate privileged principal.
 IF DB_NAME() LIKE N'SRO[_]VT[_]%' OR DB_NAME() IN (N'master',N'model',N'msdb',N'tempdb')
-    THROW 51020, 'Use a separate product Filter DB.', 1;
+    THROW 51020, 'Use DuckSoup ProxyDb, separate from original game/system databases.', 1;
 IF NOT EXISTS(SELECT 1 FROM sys.database_principals WHERE name=N'KitoFilterCmp') CREATE ROLE KitoFilterCmp;
 IF NOT EXISTS(SELECT 1 FROM sys.database_principals WHERE name=N'KitoFilterCap') CREATE ROLE KitoFilterCap;
 GO
@@ -50,3 +50,28 @@ DENY DELETE ON control.Audit TO KitoFilterCap;
 GO
 -- Neither SQL user receives any permission in customer game DBs. Do not grant db_owner to these app users.
 -- These roles do NOT replace application session/RBAC/tenant checks or isolated-DB negative tests.
+
+-- Shared DuckSoup ProxyDb contract (0004): product runtime can inspect legacy metadata/history,
+-- NEVER legacy passwords, legacy global settings writes, or original game databases.
+GRANT SELECT ON dbo.__EFMigrationsHistory TO KitoFilterCmp;
+GRANT SELECT ON dbo.__EFMigrationsHistory TO KitoFilterCap;
+GRANT VIEW DEFINITION ON dbo.[Event] TO KitoFilterCmp;
+GRANT VIEW DEFINITION ON dbo.[GlobalSetting] TO KitoFilterCmp;
+GRANT VIEW DEFINITION ON dbo.[Machine] TO KitoFilterCmp;
+GRANT VIEW DEFINITION ON dbo.[Service] TO KitoFilterCmp;
+GRANT VIEW DEFINITION ON dbo.[User] TO KitoFilterCmp;
+GRANT SELECT ON platform.HostDatabaseContract TO KitoFilterCmp;
+GRANT SELECT ON platform.DuckSoupInstallationBinding TO KitoFilterCmp;
+GRANT VIEW DEFINITION ON dbo.[Event] TO KitoFilterCap;
+GRANT VIEW DEFINITION ON dbo.[GlobalSetting] TO KitoFilterCap;
+GRANT VIEW DEFINITION ON dbo.[Machine] TO KitoFilterCap;
+GRANT VIEW DEFINITION ON dbo.[Service] TO KitoFilterCap;
+GRANT VIEW DEFINITION ON dbo.[User] TO KitoFilterCap;
+GRANT SELECT ON platform.HostDatabaseContract TO KitoFilterCap;
+GRANT SELECT ON platform.DuckSoupInstallationBinding TO KitoFilterCap;
+GRANT INSERT ON platform.DuckSoupInstallationBinding TO KitoFilterCap;
+DENY INSERT, UPDATE, DELETE ON platform.HostDatabaseContract TO KitoFilterCmp;
+DENY INSERT, UPDATE, DELETE ON platform.HostDatabaseContract TO KitoFilterCap;
+DENY INSERT, UPDATE, DELETE ON platform.DuckSoupInstallationBinding TO KitoFilterCmp;
+DENY UPDATE, DELETE ON platform.DuckSoupInstallationBinding TO KitoFilterCap;
+GO

@@ -5,6 +5,7 @@ using Database;
 using Database.VSRO188.Context;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
+using Platform.Database;
 
 namespace DuckSoup.Library.Database;
 
@@ -24,6 +25,22 @@ public class DatabaseManager
             $"data source={settings.Address},{settings.Port};initial catalog={settings.LogDb};persist security info =True; User Id={settings.Username};Password={settings.Password};MultipleActiveResultSets=True;App=DuckSoupEntityFramework;Encrypt=False;Pooling=true;Max Pool Size={settings.MaximumPool};Min Pool Size={settings.MinimumPool};Connection Lifetime={settings.ConnectionLifetime};";
         DuckContext.ConnectionStrings[typeof(API.Database.Context.DuckSoup)] =
             $"data source={settings.Address},{settings.Port};initial catalog={settings.ProxyDb};persist security info =True; User Id={settings.Username};Password={settings.Password};MultipleActiveResultSets=True;App=DuckSoupEntityFramework;Encrypt=False;Pooling=true;Max Pool Size={settings.MaximumPool};Min Pool Size={settings.MinimumPool};Connection Lifetime={settings.ConnectionLifetime};";
+
+        string? secureProxy = Environment.GetEnvironmentVariable("KITOFILTER_DUCKSOUP_DB");
+        bool productConfigured = Environment.GetEnvironmentVariable("KITOFILTER_REQUIRE_SHARED_DB") == "1" ||
+            !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("KITOFILTER_CMP_FILTER_DB"));
+        if (productConfigured && string.IsNullOrWhiteSpace(secureProxy))
+            throw new InvalidOperationException("Product mode requires a secure registered DuckSoup ProxyDb connection; no plaintext fallback.");
+        if (!string.IsNullOrWhiteSpace(secureProxy))
+        {
+            DuckContext.ConnectionStrings[typeof(API.Database.Context.DuckSoup)] = SharedProductDatabaseConnection.CoreOverride(secureProxy, settings.ProxyDb);
+            // No legacy DDL at product-runtime startup. A privileged isolated operator migrates first.
+            if (Environment.GetEnvironmentVariable("KITOFILTER_DUCKSOUP_RUN_LEGACY_MIGRATIONS") != "1")
+            {
+                DuckSoupDatabaseContract.RequireLegacyAsync(secureProxy, default).GetAwaiter().GetResult();
+                return;
+            }
+        }
 
         try
         {
