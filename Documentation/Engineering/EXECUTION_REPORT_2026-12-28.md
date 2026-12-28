@@ -8,7 +8,7 @@ The complete remote/local `AGENT.md` was read and verified unchanged: **4,729 li
 
 Work is local in `/home/user/repo`, branch `arena/aec9fceaf2cf4841b8d6082f540f8f99-A`. Foundation provenance remains DuckSoup `0919317`, Plugins `c4fd142`, SRO_DevKit `3766fcf`, vSRO-ServerAddon `5474aa6`; vSRO **1.188** is the compatibility target. OpenVSRO remains excluded/reference-only, never a foundation replacement. No upstream pushes, live game/user-data changes or secrets were committed.
 
-Local completed source milestones before this new slice: `0cc786f` audit refresh, `6de896f` correctness/servicing, `4c61478` real control planes. The chat/resource milestone is identified by its local commit and the exact source fingerprints in the final verification evidence; `git log -5 --oneline` is authoritative for HEAD. `0001_initial_filter_db.sql` forward hash remains immutable and was rechecked.
+Local completed source milestones before this new slice: `0cc786f` audit refresh, `6de896f` correctness/servicing, `4c61478` real control planes. The tested chat/resource implementation is committed locally at **`687391e`** (full hash in post-commit evidence), with exact source fingerprints in the final verification evidence; `git log -5 --oneline` is authoritative for HEAD. `0001_initial_filter_db.sql` forward hash remains immutable and was rechecked.
 
 ## 2. Mandatory order and what actually landed
 

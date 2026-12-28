@@ -1,0 +1,17 @@
+{
+  "source_commit": "687391edf12f70c0742379fefe7d975f6bc8d371",
+  "branch": "arena/aec9fceaf2cf4841b8d6082f540f8f99-A",
+  "source_tree_clean_before_documentation_sync": true,
+  "verified_source_inputs": 1619,
+  "final_results": {
+    "managed_tests": 246,
+    "resource_tests": 41,
+    "failed": 0,
+    "skipped": 0,
+    "vulnerability_findings": 0,
+    "native_sql_game_runtime": "BLOCKED / not executed"
+  },
+  "upstream_push": "NOT performed",
+  "native_sql_game_acceptance": "BLOCKED / not executed",
+  "note": "This evidence and handoff changes are documentation-only after the tested implementation source commit."
+}

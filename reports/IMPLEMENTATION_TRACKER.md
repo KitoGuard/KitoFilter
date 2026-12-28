@@ -71,7 +71,7 @@ No commits or pushes made before this refresh. Upstream foundation licenses/ABI 
 | Native/GS mutation/PK2/full runtime | B-1/B-2/B-3 blocked, not silently replaced | source/binary prerequisites still unavailable |
 | CAP releases/rollout/package tiers/general installer | NOT IMPLEMENTED | no placeholder screen counted as complete |
 
-## Tested source milestone 3 — current packet/resource/persistence slice
+## Tested source milestone 3 — current packet/resource/persistence slice (`687391e`)
 
 | Work | Honest status | Physical evidence |
 |---|---|---|
