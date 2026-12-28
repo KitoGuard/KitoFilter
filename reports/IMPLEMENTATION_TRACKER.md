@@ -15,6 +15,7 @@
 | DB audit v1 | DONE (draft) | `Documentation/Database/DATABASE_AUDIT.md` |
 | Packet-flow audit v1 | DONE (draft) | `Documentation/Architecture/CLIENT_SERVER_PACKET_FLOW.md` |
 | Vendor source re-check (§15.15) | PENDING | `COMMERCIAL_FILTER_RESEARCH_SOURCES.md` §3.2 |
+| GitHub export: full project trees uploaded @ 3c016a3 and pushed (2026-12-28, user-directed; platform history still local-only; research/ excluded B-5) | DONE | `ducksoup/ plugins/ vSRO-ServerAddon/ sro_devkit/ platform/` in KitoFilter |
 | GitHub export: root repo main @ 993df1e pushed to subscribe2tnen-cell/KitoFilter.git (2026-12-27; PAT revocation pending user) | DONE | remote `origin/main` verified via ls-remote |
 | §15 documentation completed: 16 missing artifacts written from in-tree evidence; 23/23 present | DONE (upkeep: 7 vendor re-checks + §15.3-I enumeration + web-interface investigation) | `Documentation/{Research,Architecture,Engineering,Testing,Release}/` |
 | AUTO-011 completed: scheduled interval broadcast (NoticeScheduler/PeriodicTimer, provider-based text+interval) + gateway login-screen notice injection (SERVER_GATEWAY_NOTICE_RESPONSE passthrough path) + unified dispatch; 74/74 tests | DONE (live-client verify at B-3) | `platform/src/Modules/NoticeModule/` @ 88763d8, nupkg 0.1.0-alpha2 |
