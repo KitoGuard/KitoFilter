@@ -1,7 +1,7 @@
 # AGENT_STATUS.md — handoff for any AI agent continuing this project
 
 > Purpose: read this first, then `AGENT.md` (the binding spec, 4,728 lines — read fully before implementing anything new).
-> Historical handoff is retained below. **2026-12-28 current checkout is `/home/user/repo`**, starting HEAD `200b47d`, Arena branch; source trees are tracked snapshots, not nested clones. Current evidence/status: `reports/IMPLEMENTATION_TRACKER.md` and `Documentation/Engineering/REPOSITORY_AUDIT.md` §10. No source changes were made before the baseline/report refresh.
+> Historical handoff is retained below. **2026-12-28 current checkout is `/home/user/repo`**, starting HEAD `200b47d`, Arena branch; source trees are tracked snapshots, not nested clones. Current evidence/status: `reports/IMPLEMENTATION_TRACKER.md` and `Documentation/Engineering/REPOSITORY_AUDIT.md` §10. Source milestones after that refresh are recorded in the tracker: atomic runtime/DB correctness (105 tests), then real control-plane source (175 tests, clean builds and zero current vulnerability findings). Live SQL/core/native acceptance is still blocked. Current contracts/libraries 0.2.0-alpha1; do not mix old feed binaries.
 > Living status table: `reports/IMPLEMENTATION_TRACKER.md` — update it with every milestone you land.
 
 ## 1. Mission (one paragraph)

@@ -1,0 +1,44 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Platform.Contracts -> /home/user/repo/platform/src/Platform.Contracts/bin/Release/net10.0/Platform.Contracts.dll
+  Platform.DuckSoup -> /home/user/repo/platform/src/Platform.DuckSoup/bin/Release/net10.0/Platform.DuckSoup.dll
+  NoticeModule -> /home/user/repo/platform/src/Modules/NoticeModule/bin/Release/net10.0/NoticeModule.dll
+  Platform.Database -> /home/user/repo/platform/src/Platform.Database/bin/Release/net10.0/Platform.Database.dll
+  Platform.ControlPlane -> /home/user/repo/platform/src/Platform.ControlPlane/bin/Release/net10.0/Platform.ControlPlane.dll
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/PersistenceTests.cs(42,50): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/PersistenceTests.cs(214,101): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/PersistenceTests.cs(229,100): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(368,100): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(382,100): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/PersistenceTests.cs(193,85): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(251,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(259,94): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(270,93): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(400,99): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(283,94): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(287,93): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(290,94): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(303,94): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Tests.cs(325,94): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/home/user/repo/platform/tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj]
+  Platform.Tests -> /home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/control-final-tests/control-final_net10.0_20261228173921.trx
+
+Passed!  - Failed:     0, Passed:    38, Skipped:     0, Total:    38, Duration: 168 ms - Platform.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Platform.DuckSoup.Tests -> /home/user/repo/platform/tests/Platform.DuckSoup.Tests/bin/Release/net10.0/Platform.DuckSoup.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.DuckSoup.Tests/bin/Release/net10.0/Platform.DuckSoup.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/control-final-tests/control-final_net10.0_20261228173923.trx
+
+Passed!  - Failed:     0, Passed:    67, Skipped:     0, Total:    67, Duration: 258 ms - Platform.DuckSoup.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Platform.ControlPlane.Web -> /home/user/repo/platform/src/Platform.ControlPlane.Web/bin/Release/net10.0/Platform.ControlPlane.Web.dll
+  Platform.ControlPlane.Tests -> /home/user/repo/platform/tests/Platform.ControlPlane.Tests/bin/Release/net10.0/Platform.ControlPlane.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.ControlPlane.Tests/bin/Release/net10.0/Platform.ControlPlane.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/control-final-tests/control-final_net10.0_20261228173929.trx
+
+Passed!  - Failed:     0, Passed:    70, Skipped:     0, Total:    70, Duration: 3 s - Platform.ControlPlane.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

@@ -59,3 +59,9 @@ dotnet test platform.slnx -c Release --nologo
 ## 2026-12-28 executed milestone 1
 
 `dotnet test platform.slnx -c Release`: **105/105** (38 Platform.Tests, 67 Platform.DuckSoup.Tests), 0 skipped. Physical log/TRX under `reports/evidence/`. Adds migration transaction/journal/commit failure isolation and preflight/read-only-plan tests; saved/effective/revision/wrong-owner/wrong-boundary/invalid-value tests; local concurrent execution/retry/scoped-key/copied-args/ordered-sink tests; no-recipient/deferred-scheduler truth. Test doubles are explicitly test-only and never counted as SQL Server or native-game integration. B-1/B-2/B-3 still prevent live acceptance.
+
+## 2026-12-28 executed milestone 2
+
+Clean source verification (`platform/scripts/verify-source.sh`): **175/175** (38 DB/contracts, 67 module/runtime, 70 control-plane), 0 failures/skips; all three managed solutions clean/build passed and current transitive vulnerability audit **0 findings**. Physical logs/TRX/JSON: `reports/evidence/source-verification-2026-12-28/`. Includes role/audience/tenant/installation denial, session expiry/version/revocation, password step-up, replay/uncertain completion, entitlement gate, real local HTTP/cookie/CSRF/strict JSON tests, real contract plugin load, saved hydration and permission/schema source checks. Test-only store/runtime models are not deployed and are **not live SQL/native/game acceptance**.
+
+Two development issues were executed and fixed before green verification: initial panel build's cross-assembly internal drain method error, and a JS syntax-check cwd path typo. Earlier failed logs are retained, not labeled passing. SQL permission grants, migration DDL/rollback, full core startup, native/client rendering and load/failure staging remain blocked.

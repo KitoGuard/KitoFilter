@@ -187,3 +187,9 @@ Fresh baselines: 74/74 platform tests, DuckSoup 0 errors/717 warnings, legacy pl
 **Immediate dependency chain:** migration atomicity/read-only planning + settings saved/effective acknowledgment + concurrent action tracking → ADMIN-009 authenticated memberships/RBAC/tenant contracts + audit/health → additive product Filter DB security/licensing migrations → real DuckSoup control adapter → isolated CMP/CAP operations/UI. ADMIN-016 issuance remains CAP-only. Player mutation remains GS-authoritative and blocked, not silently substituted with SQL or browser success.
 
 Native step (§13.5/6) cannot be built/loaded without B-1/B-3; original queue cannot safely promise exactly-once game mutations. Continue independent control-plane work after documenting those gates. No new client opcode/address is assigned until collision and pinned-binary checks pass.
+
+## 12. Control-plane milestone refresh — 2026-12-28
+
+Dimensions 16/17 are now **P (source + managed/local-HTTP tests)**: CMP plugin/UI to real loaded module adapter, CAP isolated host/UI to static SQL DAO. Dimension 22 RBAC/session/tenant contracts are P (70 control tests), not missing; SQL permissions/live deployment remain B-2. 0003 is P SQL source, not a live schema. Current managed count **175** (38+67+70). All three managed solution clean builds passed; current transitive audit 0 findings. Logs/TRX/summary: `reports/evidence/source-verification-2026-12-28/`.
+
+The native step is explicitly blocked by missing MSVC/pinned binaries (B-1/B-3), the raw grant queue is not exposed, and CAP has no per-player operations. Current central scope covers customers/installations/licenses/entitlements; releases/rollout/tier-package management remain N. This is not full-feature or production completion of ADMIN-009/016 or the panel families. Optional in-game Web Interface mechanism remains B-2/B-3 investigated-at-source only; external operator web panels are **not** an invented in-game browser alternative.

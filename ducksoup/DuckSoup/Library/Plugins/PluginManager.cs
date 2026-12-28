@@ -9,6 +9,7 @@ using DuckSoup.Library.Commands;
 using McMaster.NETCore.Plugins;
 using Newtonsoft.Json;
 using Serilog;
+using Platform.Contracts;
 using PluginConfig = API.Plugin.PluginConfig;
 
 namespace DuckSoup.Library.Plugins;
@@ -46,18 +47,31 @@ public class PluginManager : IPluginManager
         ICommandManager commandManager = ServiceFactory.Load<ICommandManager>(typeof(ICommandManager));
 
         IPlugin plugin = null;
-        foreach (Type pluginType in pluginLoader
-                     .LoadDefaultAssembly()
-                     .GetTypes()
-                     .Where(t => typeof(IPlugin).IsAssignableFrom(t) && !t.IsAbstract))
+        InternalPluginCommand commandGroup = null;
+        try
         {
-            // This assumes the implementation of IPlugin has a parameterless constructor
-            plugin = (IPlugin)Activator.CreateInstance(pluginType)!;
+            Type[] types = pluginLoader.LoadDefaultAssembly().GetTypes()
+                .Where(t => typeof(IPlugin).IsAssignableFrom(t) && !t.IsAbstract).ToArray();
+            if (types.Length != 1)
+            {
+                Log.Warning("Plugin assembly must contain exactly one concrete IPlugin; got {0}", types.Length);
+                return null;
+            }
+            plugin = (IPlugin)Activator.CreateInstance(types[0])!;
+            ProductModuleBootstrap.Configure(plugin);
             plugin.OnEnable();
-            InternalPluginCommand tempPlugin = new InternalPluginCommand(plugin.Name, plugin.Name + " <command>", "");
-            tempPlugin.AddCommands(plugin.RegisterCommands());
-            commandManager._commands.Add(tempPlugin);
+            commandGroup = new InternalPluginCommand(plugin.Name, plugin.Name + " <command>", "");
+            commandGroup.AddCommands(plugin.RegisterCommands());
             Loaders.Add(pluginLoader, plugin);
+            commandManager._commands.Add(commandGroup);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning("Plugin initialization failed ({0}); core continues", ex.GetType().Name);
+            if (commandGroup != null) commandManager._commands.Remove(commandGroup);
+            Loaders.Remove(pluginLoader);
+            try { plugin?.Dispose(); } catch (Exception) { }
+            return null;
         }
 
         return plugin;
@@ -153,7 +167,7 @@ public class PluginManager : IPluginManager
         string configJson = File.ReadAllText(configFile);
         PluginConfig? config = JsonConvert.DeserializeObject<PluginConfig>(configJson);
 
-        if (setup && !config.AutoStart)
+        if (setup && config != null && !config.AutoStart)
         {
             Log.Warning("Plugin: {0} should not be autostarted.", folder);
             return null;
@@ -167,7 +181,8 @@ public class PluginManager : IPluginManager
 
         string absoluteMainLibraryPath = Path.Combine(Directory.GetCurrentDirectory(), folder, config.MainLibrary);
         return PluginLoader.CreateFromAssemblyFile(absoluteMainLibraryPath,
-            loaderConfig =>
+            sharedTypes: new[] { typeof(IPlugin), typeof(IControlFeatureModule) },
+            configure: loaderConfig =>
             {
                 loaderConfig.PreferSharedTypes = true;
                 loaderConfig.IsUnloadable = true;
@@ -199,6 +214,7 @@ public class PluginManager : IPluginManager
         foreach (PluginLoader pluginLoader in temp)
         {
             IPlugin plugin = StartPlugin(pluginLoader);
+            if (plugin == null) { pluginLoader.Dispose(); continue; }
             Log.Information("Plugin: {0} ({1}) by [{2}] started.", plugin.Name, plugin.Version, plugin.Author);
         }
     }

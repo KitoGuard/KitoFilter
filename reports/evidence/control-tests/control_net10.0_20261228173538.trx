@@ -1,0 +1,256 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d12d7b1d-15dc-4a7b-bf93-5b605f67c83d" name="@e2b 2026-12-28 17:35:38" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-28T17:35:38.1290321+00:00" queuing="2026-12-28T17:35:38.1290321+00:00" start="2026-12-28T17:35:36.7555611+00:00" finish="2026-12-28T17:35:38.2294354+00:00" />
+  <TestSettings name="default" id="b502687c-9d07-4c12-a2d7-4c8e6a905d4f">
+    <Deployment runDeploymentRoot="_e2b_2026-12-28_17_35_38" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4382780b-79b0-4ee6-a6e7-1bb18033e38b" testId="dd8468bb-408d-d8c4-f5ef-165447511f5a" testName="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;NET-001&quot;, expected: True)" computerName="e2b" duration="00:00:00.0000128" startTime="2026-12-28T17:35:37.9616054+00:00" endTime="2026-12-28T17:35:37.9616055+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4382780b-79b0-4ee6-a6e7-1bb18033e38b" />
+    <UnitTestResult executionId="a6fab737-a515-4049-848d-5aedbb9755fc" testId="5e4a85ec-755a-a5bd-be15-6c0657afb4a8" testName="Platform.Tests.SqlBatchTests.SplitBatches_is_case_insensitive_and_tolerates_semicolon" computerName="e2b" duration="00:00:00.0001676" startTime="2026-12-28T17:35:38.0729099+00:00" endTime="2026-12-28T17:35:38.0729099+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a6fab737-a515-4049-848d-5aedbb9755fc" />
+    <UnitTestResult executionId="f18adb5b-fcbd-4895-8e18-87133b458dcd" testId="2b07fd8e-6e97-fec4-30aa-a0e2efce8c8b" testName="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;&quot;, expected: False)" computerName="e2b" duration="00:00:00.0002531" startTime="2026-12-28T17:35:37.9555190+00:00" endTime="2026-12-28T17:35:37.9555190+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f18adb5b-fcbd-4895-8e18-87133b458dcd" />
+    <UnitTestResult executionId="8bdc9985-093d-4aca-aa2f-97a4217ce724" testId="f429d729-423a-85ce-7679-d28b9e0f52ba" testName="Platform.Tests.MigrationRunnerTests.RollbackTo_throws_when_rollback_script_missing" computerName="e2b" duration="00:00:00.0026222" startTime="2026-12-28T17:35:38.0713922+00:00" endTime="2026-12-28T17:35:38.0713922+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8bdc9985-093d-4aca-aa2f-97a4217ce724" />
+    <UnitTestResult executionId="7b29d60f-49da-4b5e-a52d-a261575924e2" testId="dc5ba533-5337-fced-e4e2-3b11dc3d39a5" testName="Platform.Tests.MigrationSafetyTests.Rollback_PreflightsAllScriptsBeforeRemovingAny" computerName="e2b" duration="00:00:00.0012664" startTime="2026-12-28T17:35:38.0731358+00:00" endTime="2026-12-28T17:35:38.0731358+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7b29d60f-49da-4b5e-a52d-a261575924e2" />
+    <UnitTestResult executionId="4d276fdd-d1ea-4591-a0ba-1cc8c420ed9b" testId="2147df9e-1be9-f95c-24c7-eaa0afa22589" testName="Platform.Tests.MigrationRunnerTests.Apply_stops_on_failure_leaving_earlier_migrations_applied" computerName="e2b" duration="00:00:00.0031637" startTime="2026-12-28T17:35:38.0736355+00:00" endTime="2026-12-28T17:35:38.0736356+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d276fdd-d1ea-4591-a0ba-1cc8c420ed9b" />
+    <UnitTestResult executionId="ef140020-a949-4b54-8f94-fff6d12ca189" testId="527175f5-3ecb-1c94-0594-8efdd7f32a7e" testName="Platform.Tests.ContractsTests.FeatureId_build_produces_padded_ids" computerName="e2b" duration="00:00:00.0013970" startTime="2026-12-28T17:35:38.0711031+00:00" endTime="2026-12-28T17:35:38.0711032+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef140020-a949-4b54-8f94-fff6d12ca189" />
+    <UnitTestResult executionId="8fc6f2bc-8f60-49df-b1e2-89f8f6127507" testId="b4749649-d245-db99-bd7c-69547bd4b3c4" testName="Platform.Tests.MigrationRunnerTests.Apply_applies_pending_in_order_and_journals" computerName="e2b" duration="00:00:00.0206527" startTime="2026-12-28T17:35:38.0735446+00:00" endTime="2026-12-28T17:35:38.0735446+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8fc6f2bc-8f60-49df-b1e2-89f8f6127507" />
+    <UnitTestResult executionId="903a40da-8ff5-4a31-8492-71a71eefce5f" testId="747fc55d-8825-e4a6-0e00-6d30e0638a0c" testName="Platform.Tests.MigrationRunnerTests.Plan_reports_applied_flags_without_changes" computerName="e2b" duration="00:00:00.0482696" startTime="2026-12-28T17:35:38.0713224+00:00" endTime="2026-12-28T17:35:38.0713225+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="903a40da-8ff5-4a31-8492-71a71eefce5f" />
+    <UnitTestResult executionId="d4277413-02a3-45a1-9b17-42eef4cb28b8" testId="31fdf68c-c73a-a30e-c4cc-90bbbe024a3a" testName="Platform.Tests.MigrationRunnerTests.RollbackTo_runs_rollback_scripts_in_reverse_and_updates_journal" computerName="e2b" duration="00:00:00.0037517" startTime="2026-12-28T17:35:38.0714956+00:00" endTime="2026-12-28T17:35:38.0714956+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d4277413-02a3-45a1-9b17-42eef4cb28b8" />
+    <UnitTestResult executionId="3f652336-bdef-458c-a89f-137c4097c8bf" testId="22f7099b-c74b-86d1-3e68-b0e52a62aeea" testName="Platform.Tests.MigrationCatalogTests.LoadFromDirectory_discovers_forward_and_rollback" computerName="e2b" duration="00:00:00.0234159" startTime="2026-12-28T17:35:38.0737764+00:00" endTime="2026-12-28T17:35:38.0737765+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f652336-bdef-458c-a89f-137c4097c8bf" />
+    <UnitTestResult executionId="3dd1a5fb-5c1e-4aa1-ac7d-4358c4068d4b" testId="006155de-f980-2c20-829b-d7ccaa5f9034" testName="Platform.Tests.MigrationSafetyTests.CommitFailure_DoesNotPublishAppliedState" computerName="e2b" duration="00:00:00.0009861" startTime="2026-12-28T17:35:38.0735091+00:00" endTime="2026-12-28T17:35:38.0735092+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3dd1a5fb-5c1e-4aa1-ac7d-4358c4068d4b" />
+    <UnitTestResult executionId="a3422f14-dd64-4e52-bd29-d16828378f59" testId="65b1679a-7f9b-9d25-d1b2-72595bcfd1ac" testName="Platform.Tests.MigrationSafetyTests.FailedSecondBatch_RollsBackFirstBatch_AndJournal" computerName="e2b" duration="00:00:00.0005653" startTime="2026-12-28T17:35:38.0875797+00:00" endTime="2026-12-28T17:35:38.0875797+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a3422f14-dd64-4e52-bd29-d16828378f59" />
+    <UnitTestResult executionId="57353159-dd09-4800-a1dd-a68c007d19df" testId="ee80b3bb-df99-517d-8ca7-9afa6cc253e1" testName="Platform.Tests.ContractsTests.ActivationMode_covers_all_twelve_modes_from_agent_md" computerName="e2b" duration="00:00:00.0413424" startTime="2026-12-28T17:35:38.0714379+00:00" endTime="2026-12-28T17:35:38.0714379+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57353159-dd09-4800-a1dd-a68c007d19df" />
+    <UnitTestResult executionId="94cd7771-efb7-4b5e-8bcc-d5b3a59dada7" testId="6c859746-7532-3a7e-5e0e-3e916692ec81" testName="Platform.Tests.MigrationSafetyTests.TamperedDeclaredChecksum_IsRejectedBeforeWrites" computerName="e2b" duration="00:00:00.0051735" startTime="2026-12-28T17:35:38.0988240+00:00" endTime="2026-12-28T17:35:38.0988241+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="94cd7771-efb7-4b5e-8bcc-d5b3a59dada7" />
+    <UnitTestResult executionId="bc59356d-8513-4fe0-bc25-14a19342dcba" testId="b50003a7-b6b0-af36-86ef-88d7624326d9" testName="Platform.Tests.MigrationSafetyTests.Plan_RejectsEditedAppliedScript" computerName="e2b" duration="00:00:00.0007567" startTime="2026-12-28T17:35:38.0736059+00:00" endTime="2026-12-28T17:35:38.0736060+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc59356d-8513-4fe0-bc25-14a19342dcba" />
+    <UnitTestResult executionId="e0430ef7-2def-41b8-8974-880b8fe20aeb" testId="b64e305c-bcf3-ac41-6a13-76010f2888aa" testName="Platform.Tests.MigrationRunnerTests.Apply_is_idempotent_on_second_run" computerName="e2b" duration="00:00:00.0158659" startTime="2026-12-28T17:35:38.0714312+00:00" endTime="2026-12-28T17:35:38.0714313+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0430ef7-2def-41b8-8974-880b8fe20aeb" />
+    <UnitTestResult executionId="7fafcf6e-3b58-4323-a531-779ae8066ef6" testId="d482489d-15d3-dd21-cdae-f6c5d0de7a4d" testName="Platform.Tests.MigrationRunnerTests.Apply_fails_closed_on_checksum_mismatch" computerName="e2b" duration="00:00:00.0057171" startTime="2026-12-28T17:35:38.0729518+00:00" endTime="2026-12-28T17:35:38.0729519+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7fafcf6e-3b58-4323-a531-779ae8066ef6" />
+    <UnitTestResult executionId="87b408f6-4904-4dbd-9c58-102c9ba5ff03" testId="ac76fd5a-92cf-c551-c897-01612ce0d684" testName="Platform.Tests.MigrationSafetyTests.JournalFailure_RollsBackAllBatches" computerName="e2b" duration="00:00:00.0007143" startTime="2026-12-28T17:35:38.0875196+00:00" endTime="2026-12-28T17:35:38.0875197+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="87b408f6-4904-4dbd-9c58-102c9ba5ff03" />
+    <UnitTestResult executionId="d54a54dc-244c-43dd-9cac-904fccc9b7a7" testId="b38dd3e4-db77-86c3-aa0b-83704357ce6a" testName="Platform.Tests.MigrationSafetyTests.RollbackFailure_PreservesJournalAndPreviousState" computerName="e2b" duration="00:00:00.0038011" startTime="2026-12-28T17:35:38.0737419+00:00" endTime="2026-12-28T17:35:38.0737420+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d54a54dc-244c-43dd-9cac-904fccc9b7a7" />
+    <UnitTestResult executionId="28adb964-525d-4e03-9b23-8c989c055238" testId="1325f4d4-0d1a-5a61-872d-af8a2db9dd43" testName="Platform.Tests.MigrationSafetyTests.UnknownJournalVersion_FailsClosed" computerName="e2b" duration="00:00:00.0093011" startTime="2026-12-28T17:35:38.0735764+00:00" endTime="2026-12-28T17:35:38.0735765+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28adb964-525d-4e03-9b23-8c989c055238" />
+    <UnitTestResult executionId="394311b7-2c56-4257-b595-d49cf9eb8278" testId="6f4aa33e-6b9b-e10c-0056-65867a56f68e" testName="Platform.Tests.ContractsTests.SettingSnapshot_is_effective_only_when_values_match" computerName="e2b" duration="00:00:00.0043765" startTime="2026-12-28T17:35:38.0715325+00:00" endTime="2026-12-28T17:35:38.0715325+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="394311b7-2c56-4257-b595-d49cf9eb8278" />
+    <UnitTestResult executionId="37c255f0-a18c-4892-948e-764a57ef902a" testId="7986b3b5-972f-bf09-22e5-39a24b7bb8b3" testName="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;PLAYER-1234&quot;, expected: True)" computerName="e2b" duration="00:00:00.0000085" startTime="2026-12-28T17:35:37.9558857+00:00" endTime="2026-12-28T17:35:37.9558858+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="37c255f0-a18c-4892-948e-764a57ef902a" />
+    <UnitTestResult executionId="35ce1b7a-48f6-4e27-9d78-6403c8ead251" testId="07ee1137-da9d-4d2d-3396-6afee7295bc6" testName="Platform.Tests.SqlBatchTests.Checksum_is_stable_and_sensitive" computerName="e2b" duration="00:00:00.0107800" startTime="2026-12-28T17:35:38.0730223+00:00" endTime="2026-12-28T17:35:38.0730223+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35ce1b7a-48f6-4e27-9d78-6403c8ead251" />
+    <UnitTestResult executionId="50f99dd6-13ed-43a9-aedd-9fb52ec7afef" testId="07987c35-75dd-673c-1f30-039b2760502e" testName="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;net-001&quot;, expected: False)" computerName="e2b" duration="00:00:00.0000215" startTime="2026-12-28T17:35:37.9559197+00:00" endTime="2026-12-28T17:35:37.9559198+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="50f99dd6-13ed-43a9-aedd-9fb52ec7afef" />
+    <UnitTestResult executionId="87865a10-dcbf-4ced-a6b3-8d249d99ec88" testId="2ea402a0-1bb1-cffd-1420-c2217f564ab7" testName="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;NET001&quot;, expected: False)" computerName="e2b" duration="00:00:00.0000024" startTime="2026-12-28T17:35:37.9616479+00:00" endTime="2026-12-28T17:35:37.9616479+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="87865a10-dcbf-4ced-a6b3-8d249d99ec88" />
+    <UnitTestResult executionId="d422fae7-f367-4e37-9888-0acff633df3b" testId="81a8734c-3f8c-6c43-5cd0-61d80c2b4536" testName="Platform.Tests.MigrationSafetyTests.InitialRollback_CoversAllFilterTables_AndPreservesJournal" computerName="e2b" duration="00:00:00.0482720" startTime="2026-12-28T17:35:38.0870940+00:00" endTime="2026-12-28T17:35:38.0870941+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d422fae7-f367-4e37-9888-0acff633df3b" />
+    <UnitTestResult executionId="5c385c65-531b-4630-af97-2f93b7c56822" testId="f69ef43c-dc00-921a-7e61-1e2c11d4e47d" testName="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;NET-1&quot;, expected: False)" computerName="e2b" duration="00:00:00.0208477" startTime="2026-12-28T17:35:37.9470498+00:00" endTime="2026-12-28T17:35:37.9470813+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c385c65-531b-4630-af97-2f93b7c56822" />
+    <UnitTestResult executionId="34660d30-ff74-453a-bde4-14d5175cff76" testId="85ceb234-4a69-81dc-ec5f-b26ad4951da4" testName="Platform.Tests.MigrationSafetyTests.SettingNullEquality_DoesNotPretendRuntimeWasAcknowledged" computerName="e2b" duration="00:00:00.0001600" startTime="2026-12-28T17:35:38.0875500+00:00" endTime="2026-12-28T17:35:38.0875501+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="34660d30-ff74-453a-bde4-14d5175cff76" />
+    <UnitTestResult executionId="d461a0f5-90da-44d3-b76a-52fc30ccd9f6" testId="726d8043-3035-c630-1f2d-fc89d4e0eb4e" testName="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;SEC-123&quot;, expected: True)" computerName="e2b" duration="00:00:00.0035249" startTime="2026-12-28T17:35:37.9558327+00:00" endTime="2026-12-28T17:35:37.9558327+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d461a0f5-90da-44d3-b76a-52fc30ccd9f6" />
+    <UnitTestResult executionId="4f8f3ae8-4d04-4e4c-8ed1-d0d5eb8f4bef" testId="84eabcdc-18ea-c179-de06-d6610e42d606" testName="Platform.Tests.MigrationRunnerTests.Apply_rejects_duplicate_ids" computerName="e2b" duration="00:00:00.0091399" startTime="2026-12-28T17:35:38.0713646+00:00" endTime="2026-12-28T17:35:38.0713646+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f8f3ae8-4d04-4e4c-8ed1-d0d5eb8f4bef" />
+    <UnitTestResult executionId="1dd40d23-dfd9-47ed-b104-6cee3bc4c462" testId="7bde2ae3-02c3-852f-62af-c2aafa97a51a" testName="Platform.Tests.MigrationSafetyTests.InvalidVersion_IsRejected(id: 10000)" computerName="e2b" duration="00:00:00.0002701" startTime="2026-12-28T17:35:38.0731935+00:00" endTime="2026-12-28T17:35:38.0731936+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1dd40d23-dfd9-47ed-b104-6cee3bc4c462" />
+    <UnitTestResult executionId="8b0ed331-f4ba-41b9-a0c1-b41ac2e55f2f" testId="7e0bf6ce-34fd-a758-42b4-434fe19d47f8" testName="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;FOO-001&quot;, expected: False)" computerName="e2b" duration="00:00:00.0001522" startTime="2026-12-28T17:35:37.9558601+00:00" endTime="2026-12-28T17:35:37.9558601+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8b0ed331-f4ba-41b9-a0c1-b41ac2e55f2f" />
+    <UnitTestResult executionId="ac888acb-d437-4ae8-a26b-daa9bca426d0" testId="5ee92def-b068-a1e8-b1af-710f28ebe757" testName="Platform.Tests.SqlBatchTests.SplitBatches_splits_on_GO_lines_and_drops_empty" computerName="e2b" duration="00:00:00.0001357" startTime="2026-12-28T17:35:38.0730847+00:00" endTime="2026-12-28T17:35:38.0730847+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac888acb-d437-4ae8-a26b-daa9bca426d0" />
+    <UnitTestResult executionId="b7b6da74-0dea-4720-88ce-df6d344dc576" testId="7c0f4f55-4c71-7b5e-9743-b3f0b27728f1" testName="Platform.Tests.SqlBatchTests.SplitBatches_keeps_go_inside_string_literal_single_line" computerName="e2b" duration="00:00:00.0001851" startTime="2026-12-28T17:35:38.0730578+00:00" endTime="2026-12-28T17:35:38.0730579+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b7b6da74-0dea-4720-88ce-df6d344dc576" />
+    <UnitTestResult executionId="f21b61ab-c35d-43a2-8e1f-06d5c4eaadfa" testId="00455135-0066-4e29-4af7-7bdca9f03b52" testName="Platform.Tests.MigrationSafetyTests.InvalidVersion_IsRejected(id: 0)" computerName="e2b" duration="00:00:00.0014886" startTime="2026-12-28T17:35:38.0731683+00:00" endTime="2026-12-28T17:35:38.0731684+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f21b61ab-c35d-43a2-8e1f-06d5c4eaadfa" />
+    <UnitTestResult executionId="0ddbe722-dddf-44a9-b04f-c2a75fd2e4b0" testId="5cd20e6b-462a-5be3-663d-489ab6f8be5d" testName="Platform.Tests.MigrationCatalogTests.LoadFromDirectory_missing_directory_throws" computerName="e2b" duration="00:00:00.0009001" startTime="2026-12-28T17:35:38.0737088+00:00" endTime="2026-12-28T17:35:38.0737088+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0ddbe722-dddf-44a9-b04f-c2a75fd2e4b0" />
+    <UnitTestResult executionId="4d39a3ff-fd80-4814-b8df-433d6955fae7" testId="b74bdb45-a389-b8c5-583d-f61da1aa0d66" testName="Platform.Tests.MigrationSafetyTests.Plan_NeverEnsuresJournal_OrBeginsWrites" computerName="e2b" duration="00:00:00.0007559" startTime="2026-12-28T17:35:38.0874826+00:00" endTime="2026-12-28T17:35:38.0874827+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d39a3ff-fd80-4814-b8df-433d6955fae7" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Platform.Tests.MigrationRunnerTests.Plan_reports_applied_flags_without_changes" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="747fc55d-8825-e4a6-0e00-6d30e0638a0c">
+      <Execution id="903a40da-8ff5-4a31-8492-71a71eefce5f" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationRunnerTests" name="Plan_reports_applied_flags_without_changes" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationRunnerTests.Apply_fails_closed_on_checksum_mismatch" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="d482489d-15d3-dd21-cdae-f6c5d0de7a4d">
+      <Execution id="7fafcf6e-3b58-4323-a531-779ae8066ef6" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationRunnerTests" name="Apply_fails_closed_on_checksum_mismatch" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;&quot;, expected: False)" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="2b07fd8e-6e97-fec4-30aa-a0e2efce8c8b">
+      <Execution id="f18adb5b-fcbd-4895-8e18-87133b458dcd" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="FeatureId_validation_enforces_agent_md_format" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.SqlBatchTests.SplitBatches_keeps_go_inside_string_literal_single_line" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="7c0f4f55-4c71-7b5e-9743-b3f0b27728f1">
+      <Execution id="b7b6da74-0dea-4720-88ce-df6d344dc576" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.SqlBatchTests" name="SplitBatches_keeps_go_inside_string_literal_single_line" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.ActivationMode_covers_all_twelve_modes_from_agent_md" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="ee80b3bb-df99-517d-8ca7-9afa6cc253e1">
+      <Execution id="57353159-dd09-4800-a1dd-a68c007d19df" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="ActivationMode_covers_all_twelve_modes_from_agent_md" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;NET001&quot;, expected: False)" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="2ea402a0-1bb1-cffd-1420-c2217f564ab7">
+      <Execution id="87865a10-dcbf-4ced-a6b3-8d249d99ec88" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="FeatureId_validation_enforces_agent_md_format" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.CommitFailure_DoesNotPublishAppliedState" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="006155de-f980-2c20-829b-d7ccaa5f9034">
+      <Execution id="3dd1a5fb-5c1e-4aa1-ac7d-4358c4068d4b" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="CommitFailure_DoesNotPublishAppliedState" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.TamperedDeclaredChecksum_IsRejectedBeforeWrites" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="6c859746-7532-3a7e-5e0e-3e916692ec81">
+      <Execution id="94cd7771-efb7-4b5e-8bcc-d5b3a59dada7" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="TamperedDeclaredChecksum_IsRejectedBeforeWrites" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.RollbackFailure_PreservesJournalAndPreviousState" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="b38dd3e4-db77-86c3-aa0b-83704357ce6a">
+      <Execution id="d54a54dc-244c-43dd-9cac-904fccc9b7a7" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="RollbackFailure_PreservesJournalAndPreviousState" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.Plan_RejectsEditedAppliedScript" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="b50003a7-b6b0-af36-86ef-88d7624326d9">
+      <Execution id="bc59356d-8513-4fe0-bc25-14a19342dcba" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="Plan_RejectsEditedAppliedScript" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.SqlBatchTests.Checksum_is_stable_and_sensitive" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="07ee1137-da9d-4d2d-3396-6afee7295bc6">
+      <Execution id="35ce1b7a-48f6-4e27-9d78-6403c8ead251" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.SqlBatchTests" name="Checksum_is_stable_and_sensitive" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;NET-1&quot;, expected: False)" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="f69ef43c-dc00-921a-7e61-1e2c11d4e47d">
+      <Execution id="5c385c65-531b-4630-af97-2f93b7c56822" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="FeatureId_validation_enforces_agent_md_format" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationRunnerTests.Apply_is_idempotent_on_second_run" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="b64e305c-bcf3-ac41-6a13-76010f2888aa">
+      <Execution id="e0430ef7-2def-41b8-8974-880b8fe20aeb" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationRunnerTests" name="Apply_is_idempotent_on_second_run" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationRunnerTests.Apply_rejects_duplicate_ids" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="84eabcdc-18ea-c179-de06-d6610e42d606">
+      <Execution id="4f8f3ae8-4d04-4e4c-8ed1-d0d5eb8f4bef" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationRunnerTests" name="Apply_rejects_duplicate_ids" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.SqlBatchTests.SplitBatches_splits_on_GO_lines_and_drops_empty" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="5ee92def-b068-a1e8-b1af-710f28ebe757">
+      <Execution id="ac888acb-d437-4ae8-a26b-daa9bca426d0" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.SqlBatchTests" name="SplitBatches_splits_on_GO_lines_and_drops_empty" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.Plan_NeverEnsuresJournal_OrBeginsWrites" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="b74bdb45-a389-b8c5-583d-f61da1aa0d66">
+      <Execution id="4d39a3ff-fd80-4814-b8df-433d6955fae7" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="Plan_NeverEnsuresJournal_OrBeginsWrites" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationRunnerTests.Apply_applies_pending_in_order_and_journals" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="b4749649-d245-db99-bd7c-69547bd4b3c4">
+      <Execution id="8fc6f2bc-8f60-49df-b1e2-89f8f6127507" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationRunnerTests" name="Apply_applies_pending_in_order_and_journals" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationRunnerTests.RollbackTo_runs_rollback_scripts_in_reverse_and_updates_journal" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="31fdf68c-c73a-a30e-c4cc-90bbbe024a3a">
+      <Execution id="d4277413-02a3-45a1-9b17-42eef4cb28b8" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationRunnerTests" name="RollbackTo_runs_rollback_scripts_in_reverse_and_updates_journal" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationCatalogTests.LoadFromDirectory_missing_directory_throws" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="5cd20e6b-462a-5be3-663d-489ab6f8be5d">
+      <Execution id="0ddbe722-dddf-44a9-b04f-c2a75fd2e4b0" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationCatalogTests" name="LoadFromDirectory_missing_directory_throws" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.SettingSnapshot_is_effective_only_when_values_match" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="6f4aa33e-6b9b-e10c-0056-65867a56f68e">
+      <Execution id="394311b7-2c56-4257-b595-d49cf9eb8278" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="SettingSnapshot_is_effective_only_when_values_match" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.FailedSecondBatch_RollsBackFirstBatch_AndJournal" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="65b1679a-7f9b-9d25-d1b2-72595bcfd1ac">
+      <Execution id="a3422f14-dd64-4e52-bd29-d16828378f59" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="FailedSecondBatch_RollsBackFirstBatch_AndJournal" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;PLAYER-1234&quot;, expected: True)" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="7986b3b5-972f-bf09-22e5-39a24b7bb8b3">
+      <Execution id="37c255f0-a18c-4892-948e-764a57ef902a" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="FeatureId_validation_enforces_agent_md_format" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;SEC-123&quot;, expected: True)" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="726d8043-3035-c630-1f2d-fc89d4e0eb4e">
+      <Execution id="d461a0f5-90da-44d3-b76a-52fc30ccd9f6" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="FeatureId_validation_enforces_agent_md_format" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.InvalidVersion_IsRejected(id: 10000)" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="7bde2ae3-02c3-852f-62af-c2aafa97a51a">
+      <Execution id="1dd40d23-dfd9-47ed-b104-6cee3bc4c462" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="InvalidVersion_IsRejected" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.InitialRollback_CoversAllFilterTables_AndPreservesJournal" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="81a8734c-3f8c-6c43-5cd0-61d80c2b4536">
+      <Execution id="d422fae7-f367-4e37-9888-0acff633df3b" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="InitialRollback_CoversAllFilterTables_AndPreservesJournal" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.SqlBatchTests.SplitBatches_is_case_insensitive_and_tolerates_semicolon" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="5e4a85ec-755a-a5bd-be15-6c0657afb4a8">
+      <Execution id="a6fab737-a515-4049-848d-5aedbb9755fc" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.SqlBatchTests" name="SplitBatches_is_case_insensitive_and_tolerates_semicolon" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationRunnerTests.RollbackTo_throws_when_rollback_script_missing" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="f429d729-423a-85ce-7679-d28b9e0f52ba">
+      <Execution id="8bdc9985-093d-4aca-aa2f-97a4217ce724" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationRunnerTests" name="RollbackTo_throws_when_rollback_script_missing" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;NET-001&quot;, expected: True)" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="dd8468bb-408d-d8c4-f5ef-165447511f5a">
+      <Execution id="4382780b-79b0-4ee6-a6e7-1bb18033e38b" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="FeatureId_validation_enforces_agent_md_format" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;net-001&quot;, expected: False)" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="07987c35-75dd-673c-1f30-039b2760502e">
+      <Execution id="50f99dd6-13ed-43a9-aedd-9fb52ec7afef" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="FeatureId_validation_enforces_agent_md_format" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.FeatureId_validation_enforces_agent_md_format(id: &quot;FOO-001&quot;, expected: False)" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="7e0bf6ce-34fd-a758-42b4-434fe19d47f8">
+      <Execution id="8b0ed331-f4ba-41b9-a0c1-b41ac2e55f2f" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="FeatureId_validation_enforces_agent_md_format" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.InvalidVersion_IsRejected(id: 0)" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="00455135-0066-4e29-4af7-7bdca9f03b52">
+      <Execution id="f21b61ab-c35d-43a2-8e1f-06d5c4eaadfa" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="InvalidVersion_IsRejected" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationCatalogTests.LoadFromDirectory_discovers_forward_and_rollback" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="22f7099b-c74b-86d1-3e68-b0e52a62aeea">
+      <Execution id="3f652336-bdef-458c-a89f-137c4097c8bf" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationCatalogTests" name="LoadFromDirectory_discovers_forward_and_rollback" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.ContractsTests.FeatureId_build_produces_padded_ids" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="527175f5-3ecb-1c94-0594-8efdd7f32a7e">
+      <Execution id="ef140020-a949-4b54-8f94-fff6d12ca189" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.ContractsTests" name="FeatureId_build_produces_padded_ids" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.UnknownJournalVersion_FailsClosed" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="1325f4d4-0d1a-5a61-872d-af8a2db9dd43">
+      <Execution id="28adb964-525d-4e03-9b23-8c989c055238" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="UnknownJournalVersion_FailsClosed" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.JournalFailure_RollsBackAllBatches" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="ac76fd5a-92cf-c551-c897-01612ce0d684">
+      <Execution id="87b408f6-4904-4dbd-9c58-102c9ba5ff03" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="JournalFailure_RollsBackAllBatches" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.Rollback_PreflightsAllScriptsBeforeRemovingAny" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="dc5ba533-5337-fced-e4e2-3b11dc3d39a5">
+      <Execution id="7b29d60f-49da-4b5e-a52d-a261575924e2" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="Rollback_PreflightsAllScriptsBeforeRemovingAny" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationSafetyTests.SettingNullEquality_DoesNotPretendRuntimeWasAcknowledged" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="85ceb234-4a69-81dc-ec5f-b26ad4951da4">
+      <Execution id="34660d30-ff74-453a-bde4-14d5175cff76" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationSafetyTests" name="SettingNullEquality_DoesNotPretendRuntimeWasAcknowledged" />
+    </UnitTest>
+    <UnitTest name="Platform.Tests.MigrationRunnerTests.Apply_stops_on_failure_leaving_earlier_migrations_applied" storage="/home/user/repo/platform/tests/platform.tests/bin/release/net10.0/platform.tests.dll" id="2147df9e-1be9-f95c-24c7-eaa0afa22589">
+      <Execution id="4d276fdd-d1ea-4591-a0ba-1cc8c420ed9b" />
+      <TestMethod codeBase="/home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Platform.Tests.MigrationRunnerTests" name="Apply_stops_on_failure_leaving_earlier_migrations_applied" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="dd8468bb-408d-d8c4-f5ef-165447511f5a" executionId="4382780b-79b0-4ee6-a6e7-1bb18033e38b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e4a85ec-755a-a5bd-be15-6c0657afb4a8" executionId="a6fab737-a515-4049-848d-5aedbb9755fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2b07fd8e-6e97-fec4-30aa-a0e2efce8c8b" executionId="f18adb5b-fcbd-4895-8e18-87133b458dcd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f429d729-423a-85ce-7679-d28b9e0f52ba" executionId="8bdc9985-093d-4aca-aa2f-97a4217ce724" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc5ba533-5337-fced-e4e2-3b11dc3d39a5" executionId="7b29d60f-49da-4b5e-a52d-a261575924e2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2147df9e-1be9-f95c-24c7-eaa0afa22589" executionId="4d276fdd-d1ea-4591-a0ba-1cc8c420ed9b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="527175f5-3ecb-1c94-0594-8efdd7f32a7e" executionId="ef140020-a949-4b54-8f94-fff6d12ca189" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b4749649-d245-db99-bd7c-69547bd4b3c4" executionId="8fc6f2bc-8f60-49df-b1e2-89f8f6127507" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="747fc55d-8825-e4a6-0e00-6d30e0638a0c" executionId="903a40da-8ff5-4a31-8492-71a71eefce5f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31fdf68c-c73a-a30e-c4cc-90bbbe024a3a" executionId="d4277413-02a3-45a1-9b17-42eef4cb28b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="22f7099b-c74b-86d1-3e68-b0e52a62aeea" executionId="3f652336-bdef-458c-a89f-137c4097c8bf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="006155de-f980-2c20-829b-d7ccaa5f9034" executionId="3dd1a5fb-5c1e-4aa1-ac7d-4358c4068d4b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65b1679a-7f9b-9d25-d1b2-72595bcfd1ac" executionId="a3422f14-dd64-4e52-bd29-d16828378f59" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee80b3bb-df99-517d-8ca7-9afa6cc253e1" executionId="57353159-dd09-4800-a1dd-a68c007d19df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c859746-7532-3a7e-5e0e-3e916692ec81" executionId="94cd7771-efb7-4b5e-8bcc-d5b3a59dada7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b50003a7-b6b0-af36-86ef-88d7624326d9" executionId="bc59356d-8513-4fe0-bc25-14a19342dcba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b64e305c-bcf3-ac41-6a13-76010f2888aa" executionId="e0430ef7-2def-41b8-8974-880b8fe20aeb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d482489d-15d3-dd21-cdae-f6c5d0de7a4d" executionId="7fafcf6e-3b58-4323-a531-779ae8066ef6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac76fd5a-92cf-c551-c897-01612ce0d684" executionId="87b408f6-4904-4dbd-9c58-102c9ba5ff03" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b38dd3e4-db77-86c3-aa0b-83704357ce6a" executionId="d54a54dc-244c-43dd-9cac-904fccc9b7a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1325f4d4-0d1a-5a61-872d-af8a2db9dd43" executionId="28adb964-525d-4e03-9b23-8c989c055238" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6f4aa33e-6b9b-e10c-0056-65867a56f68e" executionId="394311b7-2c56-4257-b595-d49cf9eb8278" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7986b3b5-972f-bf09-22e5-39a24b7bb8b3" executionId="37c255f0-a18c-4892-948e-764a57ef902a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="07ee1137-da9d-4d2d-3396-6afee7295bc6" executionId="35ce1b7a-48f6-4e27-9d78-6403c8ead251" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="07987c35-75dd-673c-1f30-039b2760502e" executionId="50f99dd6-13ed-43a9-aedd-9fb52ec7afef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2ea402a0-1bb1-cffd-1420-c2217f564ab7" executionId="87865a10-dcbf-4ced-a6b3-8d249d99ec88" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="81a8734c-3f8c-6c43-5cd0-61d80c2b4536" executionId="d422fae7-f367-4e37-9888-0acff633df3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f69ef43c-dc00-921a-7e61-1e2c11d4e47d" executionId="5c385c65-531b-4630-af97-2f93b7c56822" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="85ceb234-4a69-81dc-ec5f-b26ad4951da4" executionId="34660d30-ff74-453a-bde4-14d5175cff76" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="726d8043-3035-c630-1f2d-fc89d4e0eb4e" executionId="d461a0f5-90da-44d3-b76a-52fc30ccd9f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="84eabcdc-18ea-c179-de06-d6610e42d606" executionId="4f8f3ae8-4d04-4e4c-8ed1-d0d5eb8f4bef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7bde2ae3-02c3-852f-62af-c2aafa97a51a" executionId="1dd40d23-dfd9-47ed-b104-6cee3bc4c462" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7e0bf6ce-34fd-a758-42b4-434fe19d47f8" executionId="8b0ed331-f4ba-41b9-a0c1-b41ac2e55f2f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ee92def-b068-a1e8-b1af-710f28ebe757" executionId="ac888acb-d437-4ae8-a26b-daa9bca426d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7c0f4f55-4c71-7b5e-9743-b3f0b27728f1" executionId="b7b6da74-0dea-4720-88ce-df6d344dc576" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00455135-0066-4e29-4af7-7bdca9f03b52" executionId="f21b61ab-c35d-43a2-8e1f-06d5c4eaadfa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5cd20e6b-462a-5be3-663d-489ab6f8be5d" executionId="0ddbe722-dddf-44a9-b04f-c2a75fd2e4b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b74bdb45-a389-b8c5-583d-f61da1aa0d66" executionId="4d39a3ff-fd80-4814-b8df-433d6955fae7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="38" executed="38" passed="38" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.11]   Discovering: Platform.Tests
+[xUnit.net 00:00:00.22]   Discovered:  Platform.Tests
+[xUnit.net 00:00:00.23]   Starting:    Platform.Tests
+[xUnit.net 00:00:00.51]   Finished:    Platform.Tests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

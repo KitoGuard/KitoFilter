@@ -15,7 +15,7 @@ The product is one system with explicit, versioned integration contracts — nev
 | Native client integration | `sro_devkit/` (devel @ 3766fcf, DBAD) | Client UI (menu, extra icons, windows), packet composition, assets | C++ (x86 ABI, `.clang-format`) |
 | Shared contracts + integration tree | `platform/` (product-owned, local history only) | `Platform.Contracts` (feature IDs, activation modes, actions, persistence snapshots), `Platform.Database` (Filter DB), `Platform.DuckSoup` (lifecycle wiring), modules, local feed | .NET 10 |
 
-Vendored read-only snapshots of all of the above live under `vendored/` (pins and licenses in `vendored/VENDORED.md`); upstream histories stay with upstream — the GitHub export (`KitoFilter.git`) carries `vendored/` snapshots only.
+Current export carries the source trees at repository root (`ducksoup/`, `plugins/`, `sro_devkit/`, `vSRO-ServerAddon/`, `platform/`), not nested `vendored/` archives. `vendored/VENDORED.md` records baseline provenance. Local product overlays are tracked in this root repository; upstream histories/pins are not silently changed or pushed.
 
 ## 2. Trust and data boundaries
 
@@ -66,3 +66,7 @@ Blockers B-1..B-7 with current status: `Documentation/Engineering/REPOSITORY_AUD
 ## 5. Update log
 
 - 2026-12-27: created; per-layer states cite commits and test runs executed on 2026-12-27.
+
+## 6. Current dependency-ordered source work (2026-12-28)
+
+Atomic Filter DB migration seams + runtime owner/revision truth + local action concurrency were completed/tested first (105 tests). Then authenticated control contracts/RBAC/session/tenant/audit/licensing, 0003 DAO, core shared-contract bootstrap/hydration, CMP in-process adapter and CAP isolated backend/UI were built/tested (175 tests). Product libraries/contracts now 0.2.0-alpha1 (control-v1.1); old feed is historical and untouched. Both operator panels are real implementations at source/test level, **not live DB/game accepted**. No arbitrary player SQL/packet endpoint was added; raw ServerAddon grant queue remains unsafe/unexposed. Native build/ABI/client/resource acceptance requires B-1/B-3. Staging guide and source verification evidence are linked in panel boundaries §7.

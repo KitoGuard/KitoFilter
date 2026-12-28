@@ -55,3 +55,16 @@ No commits or pushes made before this refresh. Upstream foundation licenses/ABI 
 | Full suite | **105/105**, 0 failures/skips | milestone1 logs/TRX |
 | B-7 crypto/XML/build-tool servicing | CURRENT SOURCE AUDIT 0 findings; old output/feed remains historical; release recheck | dated vulnerability JSON and security build logs |
 | ADMIN-009/016 and CMP/CAP operations | NEXT unblocked work, not yet implemented | separate contracts and authenticated runtime boundaries required |
+
+## Tested source milestone 2 — control-v1.1
+
+| Work | Honest current status | Evidence |
+|---|---|---|
+| ADMIN-009 session/RBAC/tenant primitives | BUILT / UNIT+LOCAL HTTP TESTED; full feature/live SQL IN_PROGRESS | `Platform.ControlPlane`, 70 control tests |
+| ADMIN-016 customer/installation/license/entitlement slice | static SQL DAO BUILT, boundary/one-time-secret/unit/local-HTTP tested; SQL execution B-2 | `SqlControlStore`, 0003, CAP host/UI |
+| CMP real loaded-module controls + separate CAP product operations | BUILT / IN_PROGRESS (no fake runtime or player mutations) | `ManagementPanel`, `CentralAdminPanel`, shared web host/UI |
+| Core shared-contract/bootstrap/hydration/failed-init seam | BUILT; real contract load test, full live core B-2 | core plugin manager/bootstrap, module exports |
+| Clean source verification | **175/175**, 0 failures/skips; 3 clean builds; audit 0 findings | `reports/evidence/source-verification-2026-12-28/` |
+| Operator tooling/permission scripts/staging docs | source BUILT / documented, SQL permissions/rollback NOT executed | `Platform.Tools`, installation SQL, staging guide |
+| Native/GS mutation/PK2/full runtime | B-1/B-2/B-3 blocked, not silently replaced | source/binary prerequisites still unavailable |
+| CAP releases/rollout/package tiers/general installer | NOT IMPLEMENTED | no placeholder screen counted as complete |

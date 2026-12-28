@@ -1,0 +1,43 @@
+ M ducksoup/DuckSoup/DuckSoup.csproj
+ M ducksoup/DuckSoup/Library/Commands/Plugin/PluginLoadCommand.cs
+ M ducksoup/DuckSoup/Library/Plugins/PluginManager.cs
+ M platform/Directory.Build.props
+ M platform/README.md
+ M platform/platform.slnx
+ M platform/src/Modules/NoticeModule/NoticeModule.cs
+ M platform/src/Platform.Contracts/Persistence.cs
+ M platform/src/Platform.Database/FilterDbPersistence.cs
+ M platform/src/Platform.Database/SqlServerMigrationExecutor.cs
+ M platform/src/Platform.DuckSoup/ActionRequestTracker.cs
+ M platform/src/Platform.DuckSoup/FeatureModuleBase.cs
+ M platform/src/Platform.DuckSoup/FeatureRegistry.cs
+ M platform/src/Platform.DuckSoup/SettingResolver.cs
+?? Documentation/Release/CONTROL_PLANE_STAGING_GUIDE.md
+?? ducksoup/DuckSoup/Library/Plugins/ProductModuleBootstrap.cs
+?? platform/installation/
+?? platform/migrations/0003_control_plane_identity_licensing.rollback.sql
+?? platform/migrations/0003_control_plane_identity_licensing.sql
+?? platform/scripts/
+?? platform/src/CentralAdminPanel/
+?? platform/src/ManagementPanel/
+?? platform/src/Platform.Contracts/ControlPlane.cs
+?? platform/src/Platform.ControlPlane.Web/
+?? platform/src/Platform.ControlPlane/
+?? platform/src/Platform.Database/FilterDatabaseConnection.cs
+?? platform/src/Platform.Database/InstallationPersistence.cs
+?? platform/src/Platform.Database/SqlControlStore.cs
+?? platform/src/Platform.DuckSoup/DuckSoupInstallationRuntime.cs
+?? platform/src/Platform.Tools/
+?? platform/tests/Platform.ControlPlane.Tests/
+?? reports/evidence/2026-12-28-control-contract-build.log
+?? reports/evidence/2026-12-28-control-store-build.log
+?? reports/evidence/2026-12-28-control-tests-final.log
+?? reports/evidence/2026-12-28-control-tests-first.log
+?? reports/evidence/2026-12-28-control-web-build.log
+?? reports/evidence/2026-12-28-ducksoup-control-integration.log
+?? reports/evidence/2026-12-28-panels-build-first.log
+?? reports/evidence/2026-12-28-panels-build.log
+?? reports/evidence/2026-12-28-source-verification.log
+?? reports/evidence/control-final-tests/
+?? reports/evidence/control-tests/
+?? reports/evidence/source-verification-2026-12-28/

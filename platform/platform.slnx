@@ -1,5 +1,10 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/ManagementPanel/ManagementPanel.csproj" />
+    <Project Path="src/CentralAdminPanel/CentralAdminPanel.csproj" />
+    <Project Path="src/Platform.Tools/Platform.Tools.csproj" />
+    <Project Path="src/Platform.ControlPlane.Web/Platform.ControlPlane.Web.csproj" />
+    <Project Path="src/Platform.ControlPlane/Platform.ControlPlane.csproj" />
     <Project Path="src/Platform.Contracts/Platform.Contracts.csproj" />
     <Project Path="src/Platform.Database/Platform.Database.csproj" />
     <Project Path="src/Platform.DuckSoup/Platform.DuckSoup.csproj" />
@@ -8,6 +13,7 @@
     <Project Path="src/Modules/NoticeModule/NoticeModule.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Platform.ControlPlane.Tests/Platform.ControlPlane.Tests.csproj" />
     <Project Path="tests/Platform.DuckSoup.Tests/Platform.DuckSoup.Tests.csproj" />
     <Project Path="tests/Platform.Tests/Platform.Tests.csproj" />
   </Folder>

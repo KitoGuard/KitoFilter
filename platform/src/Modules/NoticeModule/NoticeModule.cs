@@ -33,6 +33,7 @@ public sealed class NoticeModule : FeatureModuleBase
     public NoticeScheduler Scheduler => _scheduler!;
 
     public override string Name => "NoticeModule";
+    public override bool ControlHostAvailable => _serverManager is not null && _sharedObjects is not null;
 
     public override string Version => "0.1.0-alpha3";
 
@@ -94,8 +95,6 @@ public sealed class NoticeModule : FeatureModuleBase
 
         Settings.ValueSaved -= AcknowledgeNoticeText;
         Settings.ValueSaved += AcknowledgeNoticeText;
-        AcknowledgeNoticeText(new SettingChange(Settings.FindDescriptor(FeatureId, "NoticeText")!,
-            Settings.Resolve(FeatureId, "NoticeText")!.SavedValue, Settings.Resolve(FeatureId, "NoticeText")!.SavedRevision));
         // One local value provider consumes NoticeText; acknowledgment is not packet delivery.
         // Interval is acknowledged only after an actual scheduler startup/disable boundary.
         _scheduler ??= new NoticeScheduler(
@@ -112,6 +111,12 @@ public sealed class NoticeModule : FeatureModuleBase
                 : 0,
             // one dispatch path for scheduler + actions + command: the swappable delegate
             text => DispatchBroadcastAsync(text));
+    }
+
+    protected override void OnSettingsRestored()
+    {
+        var state = Settings.Resolve(FeatureId, "NoticeText")!;
+        AcknowledgeNoticeText(new SettingChange(Settings.FindDescriptor(FeatureId, "NoticeText")!, state.SavedValue, state.SavedRevision));
     }
 
     protected override void OnEnabled()
@@ -240,6 +245,20 @@ public sealed class NoticeModule : FeatureModuleBase
         Log.Information("[{0}] NOTICE-SEND executed: \"{1}\" delivered to {2} session(s)", Name, text, delivered);
         // Success means a notice packet was submitted to at least one session, not rendered by a client.
         return delivered > 0;
+    }
+
+    public override async Task<RuntimeResult> SendControlNoticeAsync(string text, string scope, string key, string principalId, CancellationToken ct)
+    {
+        if (IsDisposed || !ControlHostAvailable || !Persistence.IsAvailable)
+            return new RuntimeResult(ControlOperationState.Rejected, "notice-runtime-or-persistence-unavailable");
+        if (string.IsNullOrWhiteSpace(text) || text.Length > 512 || text.Any(char.IsControl))
+            return new RuntimeResult(ControlOperationState.Rejected, "invalid-notice");
+        var record = Actions.SubmitScoped(scope, principalId, key, "NOTICE-SEND", new[] { text });
+        if (record.Status == ActionRequestStatus.Pending) Actions.TryAuthorize(record.Id);
+        if (record.Status == ActionRequestStatus.Authorized) await Actions.TryExecuteAsync(record.Id, ct);
+        await Actions.WhenSavesCompleteAsync();
+        return new RuntimeResult(record.Status == ActionRequestStatus.Succeeded ? ControlOperationState.Succeeded : ControlOperationState.Failed,
+            record.Status == ActionRequestStatus.Succeeded ? "packet-submitted-to-sessions" : "notice-not-delivered");
     }
 
     public override List<Command> RegisterCommands()

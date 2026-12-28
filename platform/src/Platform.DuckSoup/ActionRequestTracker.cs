@@ -140,7 +140,7 @@ public sealed class ActionRequestTracker
     public ActionRequestRecord? Find(string id)
     { lock (_gate) return _requests.TryGetValue(id, out var record) ? record : null; }
     public IReadOnlyCollection<ActionRequestRecord> All { get { lock (_gate) return _requests.Values.ToArray(); } }
-    internal Task WhenSavesCompleteAsync() { lock (_gate) return _saveTail; }
+    public Task WhenSavesCompleteAsync() { lock (_gate) return _saveTail; }
 
     private void Notify(ActionRequestRecord record)
     {

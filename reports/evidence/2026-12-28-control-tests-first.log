@@ -1,0 +1,30 @@
+  Determining projects to restore...
+  Restored /home/user/repo/platform/tests/Platform.ControlPlane.Tests/Platform.ControlPlane.Tests.csproj (in 315 ms).
+  11 of 12 projects are up-to-date for restore.
+  Platform.Contracts -> /home/user/repo/platform/src/Platform.Contracts/bin/Release/net10.0/Platform.Contracts.dll
+  Platform.DuckSoup -> /home/user/repo/platform/src/Platform.DuckSoup/bin/Release/net10.0/Platform.DuckSoup.dll
+  NoticeModule -> /home/user/repo/platform/src/Modules/NoticeModule/bin/Release/net10.0/NoticeModule.dll
+  Platform.Database -> /home/user/repo/platform/src/Platform.Database/bin/Release/net10.0/Platform.Database.dll
+  Platform.ControlPlane -> /home/user/repo/platform/src/Platform.ControlPlane/bin/Release/net10.0/Platform.ControlPlane.dll
+  Platform.DuckSoup.Tests -> /home/user/repo/platform/tests/Platform.DuckSoup.Tests/bin/Release/net10.0/Platform.DuckSoup.Tests.dll
+  Platform.ControlPlane.Web -> /home/user/repo/platform/src/Platform.ControlPlane.Web/bin/Release/net10.0/Platform.ControlPlane.Web.dll
+Test run for /home/user/repo/platform/tests/Platform.DuckSoup.Tests/bin/Release/net10.0/Platform.DuckSoup.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/control-tests/control_net10.0_20261228173536.trx
+
+Passed!  - Failed:     0, Passed:    67, Skipped:     0, Total:    67, Duration: 199 ms - Platform.DuckSoup.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Platform.Tests -> /home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.Tests/bin/Release/net10.0/Platform.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/control-tests/control_net10.0_20261228173538.trx
+
+Passed!  - Failed:     0, Passed:    38, Skipped:     0, Total:    38, Duration: 172 ms - Platform.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Platform.ControlPlane.Tests -> /home/user/repo/platform/tests/Platform.ControlPlane.Tests/bin/Release/net10.0/Platform.ControlPlane.Tests.dll
+Test run for /home/user/repo/platform/tests/Platform.ControlPlane.Tests/bin/Release/net10.0/Platform.ControlPlane.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/user/repo/reports/evidence/control-tests/control_net10.0_20261228173543.trx
+
+Passed!  - Failed:     0, Passed:    62, Skipped:     0, Total:    62, Duration: 3 s - Platform.ControlPlane.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

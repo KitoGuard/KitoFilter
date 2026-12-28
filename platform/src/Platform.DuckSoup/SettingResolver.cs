@@ -119,11 +119,29 @@ public sealed class SettingResolver
         }
     }
 
+    /// <summary>Startup only, before owner activation. Does not trust previous-process effective/ack state.</summary>
+    public bool RestoreSavedSnapshot(string featureId, SettingSnapshot snapshot)
+    {
+        lock (_gate)
+        {
+            if (!_entries.TryGetValue(Key(featureId, snapshot.SettingKey), out var entry) || !ValidateValue(entry.Descriptor, snapshot.SavedValue)
+                || snapshot.SavedRevision < 0) return false;
+            entry.Saved = snapshot.SavedValue;
+            entry.SavedRevision = Math.Max(1, snapshot.SavedRevision);
+            entry.Effective = null; entry.EffectiveRevision = 0; entry.Acknowledged = false;
+            entry.Pending = entry.Descriptor.ActivationMode; entry.Result = null; entry.AppliedAt = null;
+            return true;
+        }
+    }
+
     public SettingDescriptor? FindDescriptor(string featureId, string settingKey)
     { lock (_gate) return _entries.TryGetValue(Key(featureId, settingKey), out var entry) ? entry.Descriptor : null; }
 
     public SettingSnapshot? Resolve(string featureId, string settingKey)
     { lock (_gate) return _entries.TryGetValue(Key(featureId, settingKey), out var entry) ? Snapshot(entry) : null; }
+
+    public IReadOnlyList<SettingDescriptor> DescribeFeature(string featureId)
+    { lock (_gate) return _entries.Values.Where(e => e.Descriptor.FeatureId == featureId).Select(e => e.Descriptor).ToArray(); }
 
     public IReadOnlyList<SettingSnapshot> ResolveFeature(string featureId)
     { lock (_gate) return _entries.Values.Where(e => e.Descriptor.FeatureId == featureId).Select(Snapshot).ToArray(); }

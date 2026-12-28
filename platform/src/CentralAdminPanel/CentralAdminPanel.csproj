@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup><Version>0.1.0-alpha1</Version><Description>Separate CAP host for customer/installation/license administration. No game-runtime dependency.</Description></PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Platform.ControlPlane.Web\Platform.ControlPlane.Web.csproj"/>
+        <ProjectReference Include="..\Platform.Database\Platform.Database.csproj"/>
+    </ItemGroup>
+</Project>

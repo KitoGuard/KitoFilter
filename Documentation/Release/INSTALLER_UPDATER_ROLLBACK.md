@@ -46,3 +46,7 @@ Required artifact: AGENT.md §15. Normative source: AGENT.md §13 (steps 9–10)
 ## 6. Update log
 
 - 2026-12-27: created; design decisions aligned with the existing deploy/feed/migration layout; not-built list is normative.
+
+## 7. Source tooling update (2026-12-28)
+
+The old "nothing implemented" statement is historical: offline `Platform.Tools` migration/provisioning and reproducible `scripts/verify-source.sh` now exist, plus `CONTROL_PLANE_STAGING_GUIDE.md` and restricted SQL-role script. Both panel source/UI hosts now exist; CAP release/channel rollout and a general installer/updater/signed manifest are still NOT implemented. No DB rollback rehearsal or native/client installation has been executed. Source test evidence cannot waive B-1/B-2/B-3/B-6 or authorize a production release.

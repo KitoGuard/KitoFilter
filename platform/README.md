@@ -15,15 +15,14 @@ Contents:
   (SettingSnapshot truth semantics), `ActionRequestTracker` (status machine + idempotency),
   `PlatformModuleCommand` (operator command group `platform <status|features|settings|actions>`).
 - `src/Modules/NoticeModule` — first product feature module (catalog AUTO-011 / EVT-017):
-  contract registration, truthful settings, authorized `NOTICE-SEND` action. Broadcast to live
-  sessions is deferred (typed packet path pending) — the module logs and tracks, it does not pretend.
+  contract registration, truthful settings, authorized `NOTICE-SEND` action. Real typed notice broadcast, periodic scheduler and gateway injection are implemented; live-host/client acceptance remains B-2/B-3.
 - `migrations/` — versioned T-SQL migrations (forward + rollback scripts).
 - `feed/` — product-owned local NuGet feed: DuckSoup.* 2.2.0-RELEASE (packed from the audited
   checkout) + `Platform.Contracts.0.1.0-alpha1`. Resolves blocker **B-4 for product modules**:
   everything pins the core version; the legacy plugins keep their historical pins (documented drift).
 - `nuget.config` — local feed + nuget.org.
-- `tests/Platform.Tests` — unit tests for the migration framework and contracts (25).
-- `tests/Platform.DuckSoup.Tests` — lifecycle/registry/resolver/tracker/command/module tests (29).
+- `tests/Platform.Tests` — unit tests for the migration framework and contracts (38 at the current milestone).
+- `tests/Platform.DuckSoup.Tests` — lifecycle/registry/resolver/tracker/command/module tests (67 at the current milestone).
 
 Build: `dotnet build platform.slnx -c Release` — Test: `dotnet test platform.slnx -c Release`.
 (The solution is **platform.slnx** — the XML solution format produced by the .NET 10 SDK;
@@ -61,3 +60,11 @@ first real `OnEnable` inside a running core happens on the Windows/MSSQL staging
 against a live SQL Server instance yet (cloud blocker B-2 in Documentation/Engineering/REPOSITORY_AUDIT.md).
 Unit tests cover the orchestration logic with a fake executor; DB integration testing is pending a staging MSSQL.
 The same applies to `Platform.DuckSoup` runtime loading (B-2) and to DevKit/ServerAddon builds (B-1).
+
+## Current control-plane milestone (2026-12-28)
+
+`Platform.ControlPlane` and `Platform.ControlPlane.Web` supply server-owned opaque sessions, scoped RBAC, explicit CMP/CAP audiences, CSRF/rate limits, durable operation/audit contracts and real self-contained UI. `ManagementPanel` is a DuckSoup plugin with an in-process runtime adapter; `CentralAdminPanel` is a separate CAP executable with **no game runtime**. `Platform.Tools` provides offline migration/provisioning; no default account or public bootstrap. See `Documentation/Release/CONTROL_PLANE_STAGING_GUIDE.md` for all config/security/deployment/recovery gates.
+
+Current contract/product library version **0.2.0-alpha1**, control-v1.1; old feed archives are retained as historical baseline and are **not overwritten**. All product core/modules must share current contracts. `SettingSnapshot` includes independent saved/effective revisions and runtime acknowledgment; saves alone do not apply settings. Startup restores installation-scoped saved data before owner apply. Test-only stores exist **only under tests/** and are never deployed by either panel.
+
+Full current managed suite: **175** tests (38 + 67 + 70), including local real Kestrel/cookie/CSRF HTTP tests. Actual SQL Server, permissions and game/native runtime acceptance remain B-1/B-2/B-3. Licensing/release gates remain; this is not a production release. `scripts/verify-source.sh` records repeatable clean-build/test/security evidence.

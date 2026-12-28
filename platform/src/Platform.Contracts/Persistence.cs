@@ -38,3 +38,9 @@ public sealed record ActionRequestSnapshot(
     DateTimeOffset CreatedAtUtc,
     DateTimeOffset? ProcessedAtUtc,
     string? DeadLetterReason);
+
+/// <summary>Loads saved values for startup; persisted acknowledgment is historical, never current-process authority.</summary>
+public interface ISettingPersistenceReader
+{
+    Task<IReadOnlyList<SettingSnapshot>> LoadSettingSnapshotsAsync(string featureId, string scopeType, string scopeId, CancellationToken ct);
+}

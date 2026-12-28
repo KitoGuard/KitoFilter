@@ -1,0 +1,7 @@
+{
+  "tests": 175,
+  "failed": 0,
+  "skipped": 0,
+  "vulnerability_findings": 0,
+  "native_sql_game_runtime": "BLOCKED / not executed"
+}

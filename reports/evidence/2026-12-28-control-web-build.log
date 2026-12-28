@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /home/user/repo/platform/src/Platform.ControlPlane.Web/Platform.ControlPlane.Web.csproj (in 72 ms).
+  2 of 3 projects are up-to-date for restore.
+  Platform.Contracts -> /home/user/repo/platform/src/Platform.Contracts/bin/Release/net10.0/Platform.Contracts.dll
+  Platform.ControlPlane -> /home/user/repo/platform/src/Platform.ControlPlane/bin/Release/net10.0/Platform.ControlPlane.dll
+  Platform.ControlPlane.Web -> /home/user/repo/platform/src/Platform.ControlPlane.Web/bin/Release/net10.0/Platform.ControlPlane.Web.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.58

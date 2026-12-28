@@ -8,11 +8,11 @@ the upstream projects only.**
 
 | Snapshot | Upstream (source of truth) | Pinned state (branch @ commit) | License |
 |---|---|---|---|
-| `vendored/ducksoup/` | https://github.com/ducksoup-sro/ducksoup.git | main @ 0919317 | DBAD (`LICENSE.txt` included) |
-| `vendored/plugins/` | https://github.com/ducksoup-sro/plugins.git | main @ c4fd142 | **no license file detected in-tree** — usage governed by upstream repo state; flagged for review |
-| `vendored/vSRO-ServerAddon/` | https://github.com/JellyBitz/vSRO-ServerAddon.git | master @ 5474aa6 (tags 1.0.0.0–1.0.5.0) | MIT (`LICENSE` included) |
-| `vendored/sro_devkit/` | https://gitlab.com/florian0/sro_devkit.git | devel @ 3766fcf | DBAD (`LICENSE.txt` included) |
-| `vendored/platform/` | none — product-owned (local history only, branch main @ 88763d8) | main @ 88763d8 | product-owned |
+| `ducksoup/` | https://github.com/ducksoup-sro/ducksoup.git | main @ 0919317 | DBAD (`LICENSE.txt` included) |
+| `plugins/` | https://github.com/ducksoup-sro/plugins.git | main @ c4fd142 | **no license file detected in-tree** — usage governed by upstream repo state; flagged for review |
+| `vSRO-ServerAddon/` | https://github.com/JellyBitz/vSRO-ServerAddon.git | master @ 5474aa6 (tags 1.0.0.0–1.0.5.0) | MIT (`LICENSE` included) |
+| `sro_devkit/` | https://gitlab.com/florian0/sro_devkit.git | devel @ 3766fcf | DBAD (`LICENSE.txt` included) |
+| `platform/` | none — product-owned (local history only, branch main @ 88763d8) | main @ 88763d8 | product-owned |
 
 Snapshot date: 2026-12-27.
 
@@ -25,3 +25,7 @@ Snapshot date: 2026-12-27.
 - The four live clones (`ducksoup/`, `plugins/`, `vSRO-ServerAddon/`, `sro_devkit/`) and the
   local `platform/` git repository with their full histories — represented here by the snapshots
   above; histories live in the workspace and at the upstreams.
+
+## Current root export overlays (2026-12-28)
+
+The source snapshots are at root, not under this `vendored/` directory. The pins above identify the imported foundation baseline, not a claim that current tracked source is byte-identical: current local product overlays service vulnerable dependency versions and add narrow core contract/persistence/failed-init integration. All changes live on the Arena root branch; no upstream pushes/history rewrites. Product `platform/` now includes real control-plane source/migrations/tests; contracts 0.2.0-alpha1. The original local feed archives remain historical, are not overwritten and must not be shipped as patched output. Native source snapshots and excluded OpenVSRO remain unchanged.

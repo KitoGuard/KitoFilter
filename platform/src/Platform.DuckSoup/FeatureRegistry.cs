@@ -9,24 +9,23 @@ namespace Platform.DuckSoup;
 /// </summary>
 public sealed class FeatureRegistry
 {
+    private readonly object _gate = new();
     private readonly Dictionary<string, FeatureRegistration> _features = new(StringComparer.Ordinal);
 
-    public int Count => _features.Count;
+    public int Count { get { lock (_gate) return _features.Count; } }
 
     public bool TryRegister(string featureId, string displayName, ActivationMode defaultActivation)
     {
         if (!FeatureId.IsValid(featureId)) return false;
-        if (_features.ContainsKey(featureId)) return false;
-        _features[featureId] = new FeatureRegistration(featureId, displayName, defaultActivation, DateTimeOffset.UtcNow);
-        return true;
+        lock (_gate) return _features.TryAdd(featureId, new FeatureRegistration(featureId, displayName, defaultActivation, DateTimeOffset.UtcNow));
     }
 
     public FeatureRegistration? Find(string featureId)
     {
-        return _features.TryGetValue(featureId, out FeatureRegistration? registration) ? registration : null;
+        lock (_gate) return _features.TryGetValue(featureId, out FeatureRegistration? registration) ? registration : null;
     }
 
-    public IReadOnlyCollection<FeatureRegistration> All => _features.Values;
+    public IReadOnlyCollection<FeatureRegistration> All { get { lock (_gate) return _features.Values.ToArray(); } }
 }
 
 public sealed record FeatureRegistration(

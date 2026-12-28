@@ -12,6 +12,10 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <!-- Product CMP plugin requires the ASP.NET shared framework; foundation plugin lifecycle is unchanged. -->
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+        <ProjectReference Include="..\..\platform\src\Platform.Database\Platform.Database.csproj"/>
+        <ProjectReference Include="..\..\platform\src\Platform.Contracts\Platform.Contracts.csproj"/>
         <ProjectReference Include="..\API\API.csproj"/>
         <ProjectReference Include="..\PacketLibrary\PacketLibrary.csproj"/>
         <ProjectReference Include="..\SilkroadSecurityAPI\SilkroadSecurityAPI.csproj"/>

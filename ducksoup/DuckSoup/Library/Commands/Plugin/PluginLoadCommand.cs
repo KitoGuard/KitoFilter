@@ -21,7 +21,7 @@ public class PluginLoadCommand : Command
     {
         _pluginManager ??= ServiceFactory.Load<IPluginManager>(typeof(IPluginManager));
 
-        if (args.Length == 0 || args[0].Replace(" ", "") == "" || _pluginManager.IsLoaded(args[0])) return;
+        if (args == null || args.Length == 0 || args[0].Replace(" ", "") == "" || _pluginManager.IsLoaded(args[0])) return;
 
         string? pluginList = _pluginManager.SearchPluginDirectory("plugins", args[0]);
         if (pluginList == null)
@@ -40,8 +40,12 @@ public class PluginLoadCommand : Command
 
         IPlugin? plugin = _pluginManager.StartPlugin(pluginLoader);
 
-        Log.Information(
-            plugin != null ? "Plugin: {0} ({1}) by [{2}] started." : "Error while loading plugin {0}.", plugin.Name,
-            plugin.Version, plugin.Author);
+        if (plugin == null)
+        {
+            pluginLoader.Dispose();
+            Log.Warning("Error while loading plugin {0}; core continues.", args[0]);
+            return;
+        }
+        Log.Information("Plugin: {0} ({1}) by [{2}] started.", plugin.Name, plugin.Version, plugin.Author);
     }
 }

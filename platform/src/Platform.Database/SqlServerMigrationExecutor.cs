@@ -23,7 +23,7 @@ public sealed class SqlServerMigrationExecutor : IMigrationExecutor
 
     public SqlServerMigrationExecutor(string connectionString, string? appliedBy = null)
     {
-        _connectionString = connectionString ?? throw new ArgumentNullException(nameof(connectionString));
+        _connectionString = FilterDatabaseConnection.Validate(connectionString);
         _appliedBy = string.IsNullOrWhiteSpace(appliedBy) ? "platform-migration-runner" : appliedBy;
         if (_appliedBy.Length > 128) throw new ArgumentException("AppliedBy is too long.", nameof(appliedBy));
     }

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup><Version>0.1.0-alpha1</Version><Description>Customer Management Panel hosted in DuckSoup's existing plugin lifecycle.</Description></PropertyGroup>
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+        <ProjectReference Include="..\Platform.ControlPlane.Web\Platform.ControlPlane.Web.csproj"/>
+        <ProjectReference Include="..\Platform.Database\Platform.Database.csproj"/>
+        <ProjectReference Include="..\Platform.DuckSoup\Platform.DuckSoup.csproj"/>
+    </ItemGroup>
+    <ItemGroup><None Include="deploy\plugin.json" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+</Project>

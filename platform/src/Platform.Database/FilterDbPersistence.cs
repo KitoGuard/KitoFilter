@@ -8,13 +8,13 @@ using Platform.Contracts;
 
 namespace Platform.Database;
 
-public sealed class FilterDbPersistence : IPersistence
+public sealed class FilterDbPersistence : IPersistence, ISettingPersistenceReader
 {
     private readonly string _connectionString;
 
     public FilterDbPersistence(string connectionString)
     {
-        _connectionString = connectionString ?? throw new ArgumentNullException(nameof(connectionString));
+        _connectionString = FilterDatabaseConnection.Validate(connectionString);
     }
 
     public bool IsAvailable => true;
@@ -162,6 +162,24 @@ public sealed class FilterDbPersistence : IPersistence
         {
             return PersistenceOutcome.Fail(ex.Message);
         }
+    }
+
+    public async Task<IReadOnlyList<SettingSnapshot>> LoadSettingSnapshotsAsync(string featureId, string scopeType, string scopeId, CancellationToken ct)
+    {
+        await using var c = new SqlConnection(_connectionString);
+        await c.OpenAsync(ct);
+        await using var command = new SqlCommand("""
+            SELECT d.SettingKey,v.SavedValue,v.SavedRevision FROM filter.SettingValue v
+            JOIN filter.SettingDefinition d ON d.SettingId=v.SettingId
+            WHERE d.FeatureId=@feature AND v.ScopeType=@type AND v.ScopeId=@scope;
+            """, c);
+        command.Parameters.AddWithValue("@feature", featureId);
+        command.Parameters.AddWithValue("@type", scopeType);
+        command.Parameters.AddWithValue("@scope", scopeId);
+        await using var r = await command.ExecuteReaderAsync(ct);
+        var result = new List<SettingSnapshot>();
+        while (await r.ReadAsync(ct)) result.Add(new SettingSnapshot { SettingKey = r.GetString(0), SavedValue = r.IsDBNull(1) ? null : r.GetString(1), SavedRevision = r.GetInt64(2) });
+        return result;
     }
 
     private static string DomainOf(string featureId)
