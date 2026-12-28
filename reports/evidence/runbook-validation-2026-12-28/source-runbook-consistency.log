@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/repo/reports/evidence/runbook-validation-2026-12-28/verify_runbook.py", line 26, in <module>
+    assert len((root/'AGENT.md').read_text().splitlines()) == 4729
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

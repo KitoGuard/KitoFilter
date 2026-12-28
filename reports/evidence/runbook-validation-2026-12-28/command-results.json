@@ -1,0 +1,208 @@
+{
+  "final_checks": [
+    {
+      "step": "runner-prerequisites",
+      "command": [
+        "python3",
+        "Documentation/Testing/runbooks/probe_current_runner.py",
+        "--output",
+        "/home/user/repo/reports/evidence/runbook-validation-2026-12-28/runner-prerequisites.json"
+      ],
+      "exit_code": 2,
+      "expected_exit": 2,
+      "expectation_met": true,
+      "seconds": 0.152
+    },
+    {
+      "step": "devkit-presets",
+      "command": [
+        "cmake",
+        "--list-presets",
+        "-S",
+        "sro_devkit"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 0.011
+    },
+    {
+      "step": "probe-python-syntax",
+      "command": [
+        "python3",
+        "-c",
+        "from pathlib import Path; p=Path('Documentation/Testing/runbooks/probe_current_runner.py');compile(p.read_text(),str(p),'exec');print('Python syntax: PASS')"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 0.03
+    },
+    {
+      "step": "tools-build",
+      "command": [
+        "dotnet",
+        "build",
+        "platform/src/Platform.Tools/Platform.Tools.csproj",
+        "-c",
+        "Release",
+        "--no-restore"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 4.979
+    },
+    {
+      "step": "tool-plan-no-db",
+      "command": [
+        "dotnet",
+        "platform/src/Platform.Tools/bin/Release/net10.0/Platform.Tools.dll",
+        "plan",
+        "platform/migrations"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expectation_met": true,
+      "seconds": 0.029
+    },
+    {
+      "step": "resource-tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "platform/tools/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 0.107
+    },
+    {
+      "step": "managed-tests",
+      "command": [
+        "dotnet",
+        "test",
+        "platform/platform.slnx",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--logger",
+        "trx;LogFilePrefix=runbook-validation",
+        "--results-directory",
+        "/home/user/repo/reports/evidence/runbook-validation-2026-12-28/tests"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 8.88
+    },
+    {
+      "step": "grammar-validator-final-build",
+      "command": [
+        "dotnet",
+        "build",
+        "runbook-validator/RunbookValidator.csproj",
+        "-c",
+        "Release",
+        "--no-restore"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 2.722
+    },
+    {
+      "step": "grammar-final",
+      "command": [
+        "dotnet",
+        "runbook-validator/bin/Release/net10.0/RunbookValidator.dll",
+        "/home/user/repo"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 0.468
+    },
+    {
+      "step": "source-runbook-consistency-final",
+      "command": [
+        "python3",
+        "reports/evidence/runbook-validation-2026-12-28/verify_runbook.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 2.435
+    },
+    {
+      "step": "working-diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 0.006
+    },
+    {
+      "step": "ui-syntax-unchanged",
+      "command": [
+        "node",
+        "--check",
+        "platform/src/Platform.ControlPlane.Web/ui/panel.js"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 0.05
+    }
+  ],
+  "earlier_diagnostics": [
+    {
+      "step": "grammar-validator-build",
+      "command": [
+        "dotnet",
+        "build",
+        "runbook-validator/RunbookValidator.csproj",
+        "-c",
+        "Release"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 6.198
+    },
+    {
+      "step": "grammar-first",
+      "command": [
+        "dotnet",
+        "runbook-validator/bin/Release/net10.0/RunbookValidator.dll",
+        "/home/user/repo"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expectation_met": true,
+      "seconds": 0.426
+    },
+    {
+      "step": "source-runbook-consistency",
+      "command": [
+        "python3",
+        "reports/evidence/runbook-validation-2026-12-28/verify_runbook.py"
+      ],
+      "exit_code": 1,
+      "expected_exit": 0,
+      "expectation_met": false,
+      "seconds": 2.448
+    }
+  ],
+  "note": "Expected refusal codes 1/2 are not SQL/native PASS. Earlier line-metric diagnostic is retained, not counted as a managed/resource failure."
+}

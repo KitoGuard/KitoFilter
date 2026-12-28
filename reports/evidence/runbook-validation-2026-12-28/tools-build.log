@@ -1,0 +1,10 @@
+  Platform.Contracts -> /home/user/repo/platform/src/Platform.Contracts/bin/Release/net10.0/Platform.Contracts.dll
+  Platform.ControlPlane -> /home/user/repo/platform/src/Platform.ControlPlane/bin/Release/net10.0/Platform.ControlPlane.dll
+  Platform.Database -> /home/user/repo/platform/src/Platform.Database/bin/Release/net10.0/Platform.Database.dll
+  Platform.Tools -> /home/user/repo/platform/src/Platform.Tools/bin/Release/net10.0/Platform.Tools.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.78

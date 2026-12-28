@@ -1,0 +1,156 @@
+{
+  "purpose": "OFFLINE GRAMMAR PARSING ONLY. No PowerShell script execution, SQL connection, DDL/DML or Windows native build.",
+  "powershell_package": "7.6.11",
+  "scriptdom_package": "180.154.0",
+  "tsql_dialect": "SQL Server 2022 / 160",
+  "powershell_blocks": 10,
+  "sql_blocks": 1,
+  "sql_files": 8,
+  "embedded_sql_literals": 8,
+  "parse_errors": 0,
+  "checks": [
+    {
+      "language": "powershell",
+      "block": 1,
+      "errors": []
+    },
+    {
+      "language": "powershell",
+      "block": 2,
+      "errors": []
+    },
+    {
+      "language": "powershell",
+      "block": 3,
+      "errors": []
+    },
+    {
+      "language": "sql160-embedded-literal-no-evaluation",
+      "block": 3,
+      "snippet": 1,
+      "errors": []
+    },
+    {
+      "language": "sql160-embedded-literal-no-evaluation",
+      "block": 3,
+      "snippet": 2,
+      "errors": []
+    },
+    {
+      "language": "powershell",
+      "block": 4,
+      "errors": []
+    },
+    {
+      "language": "sql160-embedded-literal-no-evaluation",
+      "block": 4,
+      "snippet": 3,
+      "errors": []
+    },
+    {
+      "language": "sql160-embedded-literal-no-evaluation",
+      "block": 4,
+      "snippet": 4,
+      "errors": []
+    },
+    {
+      "language": "powershell",
+      "block": 5,
+      "errors": []
+    },
+    {
+      "language": "sql160-embedded-literal-no-evaluation",
+      "block": 5,
+      "snippet": 5,
+      "errors": []
+    },
+    {
+      "language": "powershell",
+      "block": 6,
+      "errors": []
+    },
+    {
+      "language": "sql160-embedded-literal-no-evaluation",
+      "block": 6,
+      "snippet": 6,
+      "errors": []
+    },
+    {
+      "language": "sql160-embedded-literal-no-evaluation",
+      "block": 6,
+      "snippet": 7,
+      "errors": []
+    },
+    {
+      "language": "sql160-embedded-literal-no-evaluation",
+      "block": 6,
+      "snippet": 8,
+      "errors": []
+    },
+    {
+      "language": "sql",
+      "block": 1,
+      "errors": []
+    },
+    {
+      "language": "powershell",
+      "block": 7,
+      "errors": []
+    },
+    {
+      "language": "powershell",
+      "block": 8,
+      "errors": []
+    },
+    {
+      "language": "powershell",
+      "block": 9,
+      "errors": []
+    },
+    {
+      "language": "powershell",
+      "block": 10,
+      "errors": []
+    },
+    {
+      "language": "sql160",
+      "file": "Documentation/Testing/runbooks/sql/001_create_isolated_test_databases.sql",
+      "errors": []
+    },
+    {
+      "language": "sql160",
+      "file": "Documentation/Testing/runbooks/sql/002_snapshot_isolation.sql",
+      "errors": []
+    },
+    {
+      "language": "sql160",
+      "file": "Documentation/Testing/runbooks/sql/003_verify_phase.sql",
+      "errors": []
+    },
+    {
+      "language": "sql160",
+      "file": "Documentation/Testing/runbooks/sql/004_seed_product_fixture.sql",
+      "errors": []
+    },
+    {
+      "language": "sql160",
+      "file": "Documentation/Testing/runbooks/sql/005_verify_product_fixture.sql",
+      "errors": []
+    },
+    {
+      "language": "sql160",
+      "file": "Documentation/Testing/runbooks/sql/006_verify_permissions.sql",
+      "errors": []
+    },
+    {
+      "language": "sql160",
+      "file": "Documentation/Testing/runbooks/sql/007_create_filter_for_restored_game_dbs.sql",
+      "errors": []
+    },
+    {
+      "language": "sql160",
+      "file": "Documentation/Testing/runbooks/sql/008_snapshot_restored_game_schema.readonly.sql",
+      "errors": []
+    }
+  ]
+}

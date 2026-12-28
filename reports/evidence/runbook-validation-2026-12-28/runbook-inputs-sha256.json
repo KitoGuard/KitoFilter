@@ -1,0 +1,69 @@
+{
+  "scope": "Final documentation/runbook/parser inputs; implementation source separately verified at all 1619 pinned inputs.",
+  "files": [
+    {
+      "path": "AGENT_STATUS.md",
+      "sha256": "d669d5dce152a4944228cc04f9d07d231de4a8538af2449ae6bfdd0b015e2c6b"
+    },
+    {
+      "path": "Documentation/Engineering/EXECUTION_REPORT_2026-12-28.md",
+      "sha256": "c61a5997e8a640913d5ddbcefdfe62c2e1a3ff2d70f533523460e901d2d44ed4"
+    },
+    {
+      "path": "docs/audit/SRO_DEVKIT_BUILD_AND_TOOLCHAIN.md",
+      "sha256": "2d596addcc59c7fbba639757afd4092475996842f00bbb220f6d2a07a9cf0f7e"
+    },
+    {
+      "path": "Documentation/Testing/runbooks/README.md",
+      "sha256": "97070e4a3588f9b6ebb191bddb7d27a18fc111cb6d6437d8847f63ae712f8a1c"
+    },
+    {
+      "path": "Documentation/Testing/runbooks/probe_current_runner.py",
+      "sha256": "dca1262499242eb91a367c35ded6147067e49e4f29c215551f3cbdec4e65437c"
+    },
+    {
+      "path": "Documentation/Testing/runbooks/sql/001_create_isolated_test_databases.sql",
+      "sha256": "c0f6ae12fd7b490bb90703ed6746a03b4fb3855f4b5ce3ac41e3984ab3a51c4f"
+    },
+    {
+      "path": "Documentation/Testing/runbooks/sql/002_snapshot_isolation.sql",
+      "sha256": "2475ae760e0e231f5066f73ce9f8d83fbb6180e02456e941b53f8564744c8f04"
+    },
+    {
+      "path": "Documentation/Testing/runbooks/sql/003_verify_phase.sql",
+      "sha256": "8441825127be3babca6cb0a8198e318eb8cfdb13295dae31f4c5acb5e4587bc5"
+    },
+    {
+      "path": "Documentation/Testing/runbooks/sql/004_seed_product_fixture.sql",
+      "sha256": "801be18d6266af37b8c2d33ae260e6aea97954e3f3ef20ff6ebfb5e52e8f8c2d"
+    },
+    {
+      "path": "Documentation/Testing/runbooks/sql/005_verify_product_fixture.sql",
+      "sha256": "db2ff02211a369efacad86308bb09e113e1c47250e1088efea2e2e0975196826"
+    },
+    {
+      "path": "Documentation/Testing/runbooks/sql/006_verify_permissions.sql",
+      "sha256": "91ff05984626207fde17850c4d96ebcc57e265e5ce9ba1f4ebd35866b89a0e90"
+    },
+    {
+      "path": "Documentation/Testing/runbooks/sql/007_create_filter_for_restored_game_dbs.sql",
+      "sha256": "d59f45148b31826fcaa9d24cb70a222bafedfa04e8055356a1f61d2f339fd63e"
+    },
+    {
+      "path": "Documentation/Testing/runbooks/sql/008_snapshot_restored_game_schema.readonly.sql",
+      "sha256": "50e08cda607174b33571136ebce31bbed0c977b46523f0f26d92135e58b7e312"
+    },
+    {
+      "path": "reports/evidence/runbook-validation-2026-12-28/validator-source/Program.cs",
+      "sha256": "44b393b3abdf3659827d845dced2a84fb93aa66f7b1794222ac425d7df4eda53"
+    },
+    {
+      "path": "reports/evidence/runbook-validation-2026-12-28/validator-source/RunbookValidator.csproj",
+      "sha256": "bdb9d240a0009847668f72a8054b3705b4e0543a909bbbb07e25d7601ae10895"
+    },
+    {
+      "path": "reports/evidence/runbook-validation-2026-12-28/verify_runbook.py",
+      "sha256": "45e6d6c152cab5ad57e706661662bfb501153d447b8411917ce6ecb5765abe18"
+    }
+  ]
+}

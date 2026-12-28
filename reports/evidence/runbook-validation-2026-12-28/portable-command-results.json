@@ -1,0 +1,104 @@
+[
+  {
+    "step": "runner-prerequisites",
+    "command": [
+      "python3",
+      "Documentation/Testing/runbooks/probe_current_runner.py",
+      "--output",
+      "/home/user/repo/reports/evidence/runbook-validation-2026-12-28/runner-prerequisites.json"
+    ],
+    "exit_code": 2,
+    "expected_exit": 2,
+    "expectation_met": true,
+    "seconds": 0.152
+  },
+  {
+    "step": "devkit-presets",
+    "command": [
+      "cmake",
+      "--list-presets",
+      "-S",
+      "sro_devkit"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expectation_met": true,
+    "seconds": 0.011
+  },
+  {
+    "step": "probe-python-syntax",
+    "command": [
+      "python3",
+      "-c",
+      "from pathlib import Path; p=Path('Documentation/Testing/runbooks/probe_current_runner.py');compile(p.read_text(),str(p),'exec');print('Python syntax: PASS')"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expectation_met": true,
+    "seconds": 0.03
+  },
+  {
+    "step": "tools-build",
+    "command": [
+      "dotnet",
+      "build",
+      "platform/src/Platform.Tools/Platform.Tools.csproj",
+      "-c",
+      "Release",
+      "--no-restore"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expectation_met": true,
+    "seconds": 4.979
+  },
+  {
+    "step": "tool-plan-no-db",
+    "command": [
+      "dotnet",
+      "platform/src/Platform.Tools/bin/Release/net10.0/Platform.Tools.dll",
+      "plan",
+      "platform/migrations"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1,
+    "expectation_met": true,
+    "seconds": 0.029
+  },
+  {
+    "step": "resource-tests",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "platform/tools/tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expectation_met": true,
+    "seconds": 0.107
+  },
+  {
+    "step": "managed-tests",
+    "command": [
+      "dotnet",
+      "test",
+      "platform/platform.slnx",
+      "-c",
+      "Release",
+      "--no-build",
+      "--no-restore",
+      "--logger",
+      "trx;LogFilePrefix=runbook-validation",
+      "--results-directory",
+      "/home/user/repo/reports/evidence/runbook-validation-2026-12-28/tests"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expectation_met": true,
+    "seconds": 8.88
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "check": "OFFLINE source/spec/runbook consistency",
+  "branch": "arena/aec9fceaf2cf4841b8d6082f540f8f99-A",
+  "tested_source_commit": "687391edf12f70c0742379fefe7d975f6bc8d371",
+  "verified_source_inputs": 1619,
+  "source_mismatches": 0,
+  "spec_and_0001": "unchanged",
+  "managed_test_suites": [
+    {
+      "file": "runbook-validation_net10.0_20261228185901.trx",
+      "total": 73,
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "runbook-validation_net10.0_20261228185904.trx",
+      "total": 53,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "runbook-validation_net10.0_20261228185906.trx",
+      "total": 38,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "runbook-validation_net10.0_20261228185907.trx",
+      "total": 82,
+      "passed": 82,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "resource_tests": 41,
+  "powershell_blocks": 10,
+  "sql_files": 8,
+  "embedded_sql_literals": 8,
+  "parse_errors": 0,
+  "product_foundation_source_changes": "NONE",
+  "live_sql": "NOT_EXECUTED",
+  "windows_native": "NOT_EXECUTED"
+}

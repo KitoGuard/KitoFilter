@@ -1,0 +1,33 @@
+{
+  "branch": "arena/aec9fceaf2cf4841b8d6082f540f8f99-A",
+  "tested_source": "687391edf12f70c0742379fefe7d975f6bc8d371",
+  "current_runner": "Debian 13 / Linux",
+  "action_owner": "External authorized SQL/native staging operator",
+  "B_1": {
+    "status": "BLOCKED",
+    "reasons": [
+      "runner-is-not-Windows; no approved Wine+VC80 route configured",
+      "MSVC-cl-not-on-PATH",
+      "MSBuild-not-on-PATH",
+      "verified-VC80-toolchain-unavailable",
+      "Ninja-not-on-PATH",
+      "PE-x86-inspector-unavailable"
+    ]
+  },
+  "B_2": {
+    "status": "BLOCKED",
+    "reasons": [
+      "classic-ODBC-sqlcmd-not-installed",
+      "authorized-isolated-Filter-DB-connection-not-configured"
+    ]
+  },
+  "windows_native_builds": "NOT_EXECUTED",
+  "live_sql_migrations_and_rollback": "NOT_EXECUTED",
+  "required_inputs": [
+    "authorized disposable SQL2022 Developer named instance KITOFILTER_STAGING + trusted TLS + classic ODBC sqlcmd",
+    "legally supplied sanitized original vSRO ACCOUNT/SHARD backups for original-schema profile",
+    "Windows VC80/v142/Windows SDK/DirectX/Ninja builder",
+    "pinned 1.188 binaries/assets for separate B-3 acceptance"
+  ],
+  "narrow_closure": "Runbook source/AST checked only. All live SQL/native closure evidence remains pending; no game-effect replay or production permission."
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "step": "source-runbook-consistency",
+    "command": [
+      "python3",
+      "reports/evidence/runbook-validation-2026-12-28/verify_runbook.py"
+    ],
+    "exit_code": 1,
+    "expected_exit": 0,
+    "expectation_met": false,
+    "seconds": 2.448
+  }
+]

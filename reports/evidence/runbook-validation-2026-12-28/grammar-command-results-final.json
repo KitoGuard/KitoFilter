@@ -1,0 +1,29 @@
+[
+  {
+    "step": "grammar-validator-final-build",
+    "command": [
+      "dotnet",
+      "build",
+      "runbook-validator/RunbookValidator.csproj",
+      "-c",
+      "Release",
+      "--no-restore"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expectation_met": true,
+    "seconds": 2.722
+  },
+  {
+    "step": "grammar-final",
+    "command": [
+      "dotnet",
+      "runbook-validator/bin/Release/net10.0/RunbookValidator.dll",
+      "/home/user/repo"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expectation_met": true,
+    "seconds": 0.468
+  }
+]

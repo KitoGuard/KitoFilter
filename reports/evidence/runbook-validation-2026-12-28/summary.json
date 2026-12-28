@@ -1,0 +1,46 @@
+{
+  "base_documentation_head": "512b6bce4d87f5b7e704b34336a0f18ea27a28fe",
+  "tested_implementation_source": "687391edf12f70c0742379fefe7d975f6bc8d371",
+  "branch": "arena/aec9fceaf2cf4841b8d6082f540f8f99-A",
+  "managed_tests": 246,
+  "resource_tests": 41,
+  "failed_managed_or_resource": 0,
+  "skipped_managed_or_resource": 0,
+  "tools_build": {
+    "exit_code": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "preset_parse_exit": 0,
+  "missing_db_plan": {
+    "exit_code": 1,
+    "expected": true,
+    "sql_execution": "NOT_EXECUTED"
+  },
+  "runner_preflight": {
+    "exit_code": 2,
+    "expected": true,
+    "status": "BLOCKED"
+  },
+  "verified_source_inputs": 1619,
+  "source_mismatches": 0,
+  "spec_sha256": "22b6e2d19513502535e3a604bd8a23f6392d142541a09eca7ffb2d2d0040174a",
+  "spec_lf_lines": 4728,
+  "spec_viewer_rows_including_terminal_empty": 4729,
+  "immutable0001_sha256": "18443c3612acbc6543b0e2c8498d8fb93e29cd815baa540e7b01a006fd957167",
+  "powershell_blocks": 10,
+  "sql_files": 8,
+  "embedded_sql_literals": 8,
+  "grammar_errors": 0,
+  "live_sql_migrations_rollback": "NOT_EXECUTED / BLOCKED",
+  "windows_native_builds": "NOT_EXECUTED / BLOCKED",
+  "product_foundation_implementation": "UNCHANGED",
+  "previous_clean_build_warnings": {
+    "platform": 465,
+    "ducksoup": 613,
+    "plugins": 8
+  },
+  "vulnerability_findings_in_frozen_unchanged_product_graphs": 0,
+  "upstream_push": "NOT_PERFORMED",
+  "limitations": "No Windows/native/SQL runtime acceptance; source/AST/test fixtures are not production completion."
+}
