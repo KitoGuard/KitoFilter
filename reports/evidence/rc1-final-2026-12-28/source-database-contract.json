@@ -1,0 +1,1781 @@
+{
+  "conflicts": [
+    "legacy GlobalSetting is global and writes defaults on read; do not map to scoped product settings",
+    "legacy User uses HMACSHA512, not product PBKDF2 sessions/RBAC; no automatic import",
+    "202308 legacy migration drops Blacklist/Whitelist; manual isolated review required",
+    "WebAPI pins API2.4/Database2.3 and expects CorsOrigins absent from checked-out API2.2; B-4 BLOCKED",
+    "WebApiContext has a snapshot but no migration implementation in this checkout; cannot claim AuditEntry migration works",
+    "existing separate product DB data move is NOT implemented; reject mismatch, no silent empty switch"
+  ],
+  "connection": {
+    "contexts": [
+      "ProxyDb",
+      "SRO_VT_ACCOUNT",
+      "SRO_VT_SHARD",
+      "optional SRO_VT_LOG"
+    ],
+    "core_setting": "ISettings.ProxyDb",
+    "credentials": "Settings Username/Password have unsafe defaults; VALUES INTENTIONALLY REDACTED; never release those config defaults",
+    "default_catalog": "DuckSoup",
+    "legacy_tls": "Encrypt=False in source; product override requires verified encrypted SQL",
+    "registry": "DuckContext.ConnectionStrings[typeof(API.Database.Context.DuckSoup)]"
+  },
+  "core_api": "2.2.0-RELEASE",
+  "core_history": "dbo.__EFMigrationsHistory",
+  "core_tables": [
+    "dbo.Event",
+    "dbo.GlobalSetting",
+    "dbo.Machine",
+    "dbo.Service",
+    "dbo.User"
+  ],
+  "game_mappings": [
+    {
+      "database": "SRO_VT_ACCOUNT",
+      "entity_files": 49,
+      "status": "SOURCE_MAPPING_ONLY; customer schema NOT verified"
+    },
+    {
+      "database": "SRO_VT_SHARD",
+      "entity_files": 211,
+      "status": "SOURCE_MAPPING_ONLY; customer schema NOT verified"
+    },
+    {
+      "database": "SRO_VT_LOG",
+      "entity_files": 6,
+      "status": "SOURCE_MAPPING_ONLY; customer schema NOT verified"
+    }
+  ],
+  "legacy_migrations": [
+    {
+      "destructive_up": false,
+      "migration_id": "20230113152954_initial",
+      "operations": [
+        "CreateTable",
+        "CreateTable",
+        "CreateTable",
+        "CreateTable",
+        "CreateTable",
+        "CreateTable",
+        "CreateIndex",
+        "CreateIndex",
+        "CreateIndex"
+      ],
+      "path": "ducksoup/API/Database/Migrations/20230113152954_initial.cs",
+      "sha256": "470aa6fcd128e5eb3b6380fa98d528b8975cc9496018a88f689d05e2e8e5af3a"
+    },
+    {
+      "destructive_up": false,
+      "migration_id": "20230113154739_2023_01_13_1",
+      "operations": [
+        "CreateTable"
+      ],
+      "path": "ducksoup/API/Database/Migrations/20230113154739_2023_01_13_1.cs",
+      "sha256": "3cac054ebaf868f04240cbb327ee3f994c8eac66bc41af833d510aa822968c20"
+    },
+    {
+      "destructive_up": false,
+      "migration_id": "20230130080820_2023_01_30_1",
+      "operations": [
+        "AddColumn"
+      ],
+      "path": "ducksoup/API/Database/Migrations/20230130080820_2023_01_30_1.cs",
+      "sha256": "8e6f4c1f3193b208864c527a213cc718110ac331cc9c934c5a5add526b8059eb"
+    },
+    {
+      "destructive_up": true,
+      "migration_id": "20230802152022_2023_08_02_1",
+      "operations": [
+        "DropTable",
+        "DropTable",
+        "AddColumn"
+      ],
+      "path": "ducksoup/API/Database/Migrations/20230802152022_2023_08_02_1.cs",
+      "sha256": "5e7cc183fe8a5cc9596779447c4847b6c99db1ca2f76dd0eb8c4d6fbbbc0faba"
+    }
+  ],
+  "plugin_package_references": [
+    {
+      "package": "DuckSoup.API",
+      "project": "plugins/AutoNotice/AutoNotice.csproj",
+      "version": "2.4.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.Database",
+      "project": "plugins/AutoNotice/AutoNotice.csproj",
+      "version": "2.3.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.PacketLibrary",
+      "project": "plugins/AutoNotice/AutoNotice.csproj",
+      "version": "2.2.2-RELEASE"
+    },
+    {
+      "package": "DuckSoup.API",
+      "project": "plugins/ClientlessLogin/ClientlessLogin.csproj",
+      "version": "2.4.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.Database",
+      "project": "plugins/ClientlessLogin/ClientlessLogin.csproj",
+      "version": "2.3.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.PacketLibrary",
+      "project": "plugins/ClientlessLogin/ClientlessLogin.csproj",
+      "version": "2.2.2-RELEASE"
+    },
+    {
+      "package": "DuckSoup.API",
+      "project": "plugins/DatabaseCommands/DatabaseCommands.csproj",
+      "version": "2.4.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.Database",
+      "project": "plugins/DatabaseCommands/DatabaseCommands.csproj",
+      "version": "2.3.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.PacketLibrary",
+      "project": "plugins/DatabaseCommands/DatabaseCommands.csproj",
+      "version": "2.2.2-RELEASE"
+    },
+    {
+      "package": "DuckSoup.API",
+      "project": "plugins/ExampleEvent/ExampleEvent.csproj",
+      "version": "2.4.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.Database",
+      "project": "plugins/ExampleEvent/ExampleEvent.csproj",
+      "version": "2.3.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.API",
+      "project": "plugins/ExampleWebPlugin/ExampleWebPlugin.csproj",
+      "version": "2.4.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.Database",
+      "project": "plugins/ExampleWebPlugin/ExampleWebPlugin.csproj",
+      "version": "2.3.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.PacketLibrary",
+      "project": "plugins/ExampleWebPlugin/ExampleWebPlugin.csproj",
+      "version": "2.2.2-RELEASE"
+    },
+    {
+      "package": "DuckSoup.API",
+      "project": "plugins/IPLimit/IPLimit.csproj",
+      "version": "2.4.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.Database",
+      "project": "plugins/IPLimit/IPLimit.csproj",
+      "version": "2.3.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.PacketLibrary",
+      "project": "plugins/IPLimit/IPLimit.csproj",
+      "version": "2.2.2-RELEASE"
+    },
+    {
+      "package": "DuckSoup.API",
+      "project": "plugins/ReplaceCaptcha/ReplaceCaptcha.csproj",
+      "version": "2.4.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.Database",
+      "project": "plugins/ReplaceCaptcha/ReplaceCaptcha.csproj",
+      "version": "2.3.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.PacketLibrary",
+      "project": "plugins/ReplaceCaptcha/ReplaceCaptcha.csproj",
+      "version": "2.2.2-RELEASE"
+    },
+    {
+      "package": "DuckSoup.API",
+      "project": "plugins/Web/WebAPI/WebAPI.csproj",
+      "version": "2.4.0-RELEASE"
+    },
+    {
+      "package": "DuckSoup.Database",
+      "project": "plugins/Web/WebAPI/WebAPI.csproj",
+      "version": "2.3.0-RELEASE"
+    }
+  ],
+  "query_callsites": [
+    {
+      "kind": "legacy-settings",
+      "line": 5,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "ducksoup/API/Database/DatabaseHelper.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 10,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "ducksoup/API/Database/DatabaseHelper.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 14,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "ducksoup/API/Database/DatabaseHelper.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 19,
+      "markers": [
+        "context.SaveChanges"
+      ],
+      "path": "ducksoup/API/Database/DatabaseHelper.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 1,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/API/Services/IAuthPayload.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 3,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/API/Services/IAuthService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 1,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/API/Services/IService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 3,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/API/Services/IUserService.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 7,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "ducksoup/Database/DuckContext.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 15,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "ducksoup/Database/DuckContext.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 20,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "ducksoup/Database/DuckContext.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 30,
+      "markers": [
+        "db.Database"
+      ],
+      "path": "ducksoup/Database/DuckContext.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 61,
+      "markers": [
+        "db._RefObjCommons"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 78,
+      "markers": [
+        "db._RefObjCommons"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 96,
+      "markers": [
+        "db._RefObjItems"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 113,
+      "markers": [
+        "db._RefObjItems"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 130,
+      "markers": [
+        "db._RefObjChars"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 147,
+      "markers": [
+        "db._RefObjChars"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 164,
+      "markers": [
+        "db._RefSkills"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 181,
+      "markers": [
+        "db._RefSkills"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 198,
+      "markers": [
+        "db._RefRegions"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 215,
+      "markers": [
+        "db._RefRegions"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 233,
+      "markers": [
+        "db._RefQuests"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 249,
+      "markers": [
+        "db._RefQuests"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 266,
+      "markers": [
+        "db._RefQuestRewards"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 282,
+      "markers": [
+        "db._RefQuestRewards"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 299,
+      "markers": [
+        "db._RefQuestRewardItems"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 316,
+      "markers": [
+        "db._RefQuestRewardItems"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 333,
+      "markers": [
+        "db._RefLevels"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 350,
+      "markers": [
+        "db._RefLevels"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 367,
+      "markers": [
+        "db._Notices"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 383,
+      "markers": [
+        "db._Notices"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 395,
+      "markers": [
+        "db._Chars"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 401,
+      "markers": [
+        "db._Chars"
+      ],
+      "path": "ducksoup/Database/VSRO188/Cache.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 19,
+      "markers": [
+        "db._Items"
+      ],
+      "path": "ducksoup/Database/VSRO188/SRO_VT_SHARD/_Inventory.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 28,
+      "markers": [
+        "db._Chars"
+      ],
+      "path": "ducksoup/Database/VSRO188/SRO_VT_SHARD/_Inventory.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 53,
+      "markers": [
+        "db._RefObjCommons"
+      ],
+      "path": "ducksoup/Database/VSRO188/SRO_VT_SHARD/_Item.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 248,
+      "markers": [
+        "new SRO_VT_"
+      ],
+      "path": "ducksoup/DuckSoup/Agent/Vsro/ExploitHandler.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 249,
+      "markers": [
+        "db._Chars"
+      ],
+      "path": "ducksoup/DuckSoup/Agent/Vsro/ExploitHandler.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 250,
+      "markers": [
+        "db._Users"
+      ],
+      "path": "ducksoup/DuckSoup/Agent/Vsro/ExploitHandler.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 4,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Commands/Auth/AuthChangePasswordCommand.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 6,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Commands/Auth/AuthChangeRoleCommand.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 4,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Commands/Auth/AuthDeleteCommand.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 4,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Commands/Auth/AuthInvalidateCommand.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 4,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Commands/Auth/AuthRegisterCommand.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 27,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Commands/Server/ServerListCommand.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 28,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Commands/Server/ServerListCommand.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 53,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Commands/Server/ServerStartCommand.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 54,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Commands/Server/ServerStartCommand.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 4,
+      "markers": [
+        ".Events"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Commands/Utils/LogLevelCommand.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 20,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Database/DatabaseManager.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 22,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Database/DatabaseManager.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 24,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Database/DatabaseManager.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 26,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Database/DatabaseManager.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 36,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Database/DatabaseManager.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 47,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Database/DatabaseManager.cs"
+    },
+    {
+      "kind": "migration",
+      "line": 48,
+      "markers": [
+        "context.Database"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Database/DatabaseManager.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 11,
+      "markers": [
+        "context.JobDetail"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Event/EventJob.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 59,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Event/EventManager.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 60,
+      "markers": [
+        "context.Events"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Event/EventManager.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 19,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Plugins/ProductModuleBootstrap.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 38,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Server/ServerManager.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 39,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Server/ServerManager.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 2,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/AuthPayload.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 4,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/AuthPayload.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 5,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/AuthService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 10,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/AuthService.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 16,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/AuthService.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 17,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/AuthService.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 18,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/AuthService.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 21,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/AuthService.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 22,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/AuthService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 2,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/Service.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 4,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/Service.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 7,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 9,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 15,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 16,
+      "markers": [
+        "db.Users"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 21,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 22,
+      "markers": [
+        "db.Users"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 27,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 28,
+      "markers": [
+        "db.Users"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 33,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 36,
+      "markers": [
+        "db.Users"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 38,
+      "markers": [
+        "db.Users"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 39,
+      "markers": [
+        "db.SaveChanges"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 44,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 45,
+      "markers": [
+        "db.Users"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 46,
+      "markers": [
+        "db.SaveChanges"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Services/UserService.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 7,
+      "markers": [
+        ".Events"
+      ],
+      "path": "ducksoup/DuckSoup/Library/SharedObjects.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 20,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "ducksoup/DuckSoup/Library/SharedObjects.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 23,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "ducksoup/DuckSoup/Library/SharedObjects.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 6,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Webserver/AuthRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 9,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Webserver/WebserverManager.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 29,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Webserver/WebserverManager.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 30,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "ducksoup/DuckSoup/Library/Webserver/WebserverManager.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 18,
+      "markers": [
+        ".Services"
+      ],
+      "path": "ducksoup/DuckSoup/Program.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 22,
+      "markers": [
+        ".Events"
+      ],
+      "path": "ducksoup/DuckSoup/Program.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 29,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 30,
+      "markers": [
+        "context.Events"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 33,
+      "markers": [
+        "context.Events"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 39,
+      "markers": [
+        "context.SaveChanges"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 61,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 62,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 82,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 83,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 85,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 88,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 105,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 106,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRoutes.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 20,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "plugins/ExampleEvent/ExampleEventRunning.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 79,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "plugins/ExampleWebPlugin/ExampleWebPlugin.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 35,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/ExampleWebPlugin/ExampleWebPluginRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 36,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/ExampleWebPlugin/ExampleWebPluginRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 56,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/ExampleWebPlugin/ExampleWebPluginRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 57,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/ExampleWebPlugin/ExampleWebPluginRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 59,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/ExampleWebPlugin/ExampleWebPluginRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 62,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/ExampleWebPlugin/ExampleWebPluginRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 79,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/ExampleWebPlugin/ExampleWebPluginRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 80,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/ExampleWebPlugin/ExampleWebPluginRoutes.cs"
+    },
+    {
+      "kind": "legacy-settings",
+      "line": 29,
+      "markers": [
+        "DatabaseHelper"
+      ],
+      "path": "plugins/IPLimit/IPLimit.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 13,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "plugins/Web/WebAPI/AuditLog.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 26,
+      "markers": [
+        "context.AuditEntry"
+      ],
+      "path": "plugins/Web/WebAPI/AuditLog.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 27,
+      "markers": [
+        "context.SaveChanges"
+      ],
+      "path": "plugins/Web/WebAPI/AuditLog.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 40,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "plugins/Web/WebAPI/AuditLog.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 44,
+      "markers": [
+        "context.AuditEntry"
+      ],
+      "path": "plugins/Web/WebAPI/AuditLog.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 10,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "plugins/Web/WebAPI/Database/WebApiContext.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 19,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "plugins/Web/WebAPI/Database/WebApiDatabaseInit.cs"
+    },
+    {
+      "kind": "migration",
+      "line": 23,
+      "markers": [
+        "context.Database"
+      ],
+      "path": "plugins/Web/WebAPI/Database/WebApiDatabaseInit.cs"
+    },
+    {
+      "kind": "connection-registration",
+      "line": 38,
+      "markers": [
+        "ConnectionStrings"
+      ],
+      "path": "plugins/Web/WebAPI/Database/WebApiDatabaseInit.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 41,
+      "markers": [
+        "new API.Database.Context.DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Database/WebApiDatabaseInit.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 42,
+      "markers": [
+        "context.CorsOrigins"
+      ],
+      "path": "plugins/Web/WebAPI/Database/WebApiDatabaseInit.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 2,
+      "markers": [
+        ".Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/AuthRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 68,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/CorsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 70,
+      "markers": [
+        "db.CorsOrigins"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/CorsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 76,
+      "markers": [
+        "db.CorsOrigins"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/CorsRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 77,
+      "markers": [
+        "db.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/CorsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 117,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/CorsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 119,
+      "markers": [
+        "db.CorsOrigins"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/CorsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 122,
+      "markers": [
+        "db.CorsOrigins"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/CorsRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 123,
+      "markers": [
+        "db.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/CorsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 24,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/EventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 25,
+      "markers": [
+        "context.Events"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/EventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 390,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/EventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 392,
+      "markers": [
+        "context.Events"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/EventRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 398,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/EventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 436,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/EventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 438,
+      "markers": [
+        "context.Events"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/EventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 447,
+      "markers": [
+        "context.Events"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/EventRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 448,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/EventRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 18,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 19,
+      "markers": [
+        "context.Machines"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 47,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 49,
+      "markers": [
+        "context.Machines"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 50,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 84,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 85,
+      "markers": [
+        "context.Machines"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 94,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 120,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 121,
+      "markers": [
+        "context.Machines"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 128,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 135,
+      "markers": [
+        "context.Machines"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 136,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/MachineRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 29,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 30,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 81,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 83,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 91,
+      "markers": [
+        "context.Machines"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 92,
+      "markers": [
+        "context.Machines"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 133,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 134,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 137,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 184,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 185,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 188,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 189,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 217,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 218,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 314,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 315,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 350,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 360,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 366,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/ServiceRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 18,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SettingsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 19,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SettingsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 48,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SettingsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 49,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SettingsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 52,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SettingsRoutes.cs"
+    },
+    {
+      "kind": "mutation",
+      "line": 58,
+      "markers": [
+        "context.SaveChangesAsync"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SettingsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 88,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SettingsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 90,
+      "markers": [
+        "context.GlobalSettings"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SettingsRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 40,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SummaryRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 42,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SummaryRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 43,
+      "markers": [
+        "context.Machines"
+      ],
+      "path": "plugins/Web/WebAPI/Routes/SummaryRoutes.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 21,
+      "markers": [
+        "new DuckSoup"
+      ],
+      "path": "plugins/Web/WebAPI/ServiceValidation.cs"
+    },
+    {
+      "kind": "query-or-context",
+      "line": 22,
+      "markers": [
+        "context.Services"
+      ],
+      "path": "plugins/Web/WebAPI/ServiceValidation.cs"
+    }
+  ],
+  "scope": "SOURCE_ONLY; no SQL/credential values/guessed schema",
+  "status": "SOURCE_AUDITED / LIVE_SQL_BLOCKED"
+}

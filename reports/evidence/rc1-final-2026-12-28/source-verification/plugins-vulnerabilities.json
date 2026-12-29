@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "parameters": "--vulnerable --include-transitive",
+  "sources": [
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "projects": [
+    {
+      "path": "/home/user/repo/plugins/ClientlessLogin/ClientlessLogin.csproj"
+    },
+    {
+      "path": "/home/user/repo/plugins/ReplaceCaptcha/ReplaceCaptcha.csproj"
+    },
+    {
+      "path": "/home/user/repo/plugins/DatabaseCommands/DatabaseCommands.csproj"
+    },
+    {
+      "path": "/home/user/repo/plugins/AutoNotice/AutoNotice.csproj"
+    },
+    {
+      "path": "/home/user/repo/plugins/IPLimit/IPLimit.csproj"
+    },
+    {
+      "path": "/home/user/repo/plugins/ExampleWebPlugin/ExampleWebPlugin.csproj"
+    },
+    {
+      "path": "/home/user/repo/plugins/Web/WebAPI/WebAPI.csproj"
+    },
+    {
+      "path": "/home/user/repo/plugins/ExampleEvent/ExampleEvent.csproj"
+    }
+  ]
+}

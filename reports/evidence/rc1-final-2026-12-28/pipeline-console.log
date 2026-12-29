@@ -1,0 +1,57 @@
+{
+  "managed_tests": 265,
+  "managed_suites": [
+    {
+      "assembly": "platform.packetintegration.tests.dll",
+      "total": 53,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "trx": "source-verification_net10.0_20261228200440.trx"
+    },
+    {
+      "assembly": "platform.controlplane.tests.dll",
+      "total": 82,
+      "passed": 82,
+      "failed": 0,
+      "skipped": 0,
+      "trx": "source-verification_net10.0_20261228200443.trx"
+    },
+    {
+      "assembly": "platform.tests.dll",
+      "total": 57,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0,
+      "trx": "source-verification_net10.0_20261228200442.trx"
+    },
+    {
+      "assembly": "platform.ducksoup.tests.dll",
+      "total": 73,
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0,
+      "trx": "source-verification_net10.0_20261228200438.trx"
+    }
+  ],
+  "resource_tests": 41,
+  "release_tool_tests": 15,
+  "failed": 0,
+  "skipped": 0,
+  "vulnerability_findings": 0,
+  "sql_grammar_inputs": 29,
+  "sql_grammar_errors": 0,
+  "powershell_grammar_fences": 2,
+  "powershell_grammar_errors": 0,
+  "native_sql_game_runtime": "BLOCKED / not executed"
+}
+{
+  "version": "0.3.0-rc.1",
+  "source_commit": "149165819f810af4efd50225a64e2c534a88d4b1",
+  "entries": 458,
+  "distribution_status": "NOT_RELEASED",
+  "production_status": "BLOCKED",
+  "archive_sha256": "51e9c7042236ab255c84c7418fb36b75f1c92f187fc2cae5e234d80b57dee6cf",
+  "status": "INTEGRITY_VERIFIED_ONLY_NOT_RUNTIME_ACCEPTED"
+}
+Internal candidate created at /home/user/repo/releases/0.3.0-rc.1 — NOT_RELEASED / SQL+native+legal gates BLOCKED. No push.

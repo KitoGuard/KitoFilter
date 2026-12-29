@@ -1,0 +1,9 @@
+{
+  "version": "0.3.0-rc.1",
+  "source_commit": "149165819f810af4efd50225a64e2c534a88d4b1",
+  "entries": 458,
+  "distribution_status": "NOT_RELEASED",
+  "production_status": "BLOCKED",
+  "archive_sha256": "51e9c7042236ab255c84c7418fb36b75f1c92f187fc2cae5e234d80b57dee6cf",
+  "status": "INTEGRITY_VERIFIED_ONLY_NOT_RUNTIME_ACCEPTED"
+}

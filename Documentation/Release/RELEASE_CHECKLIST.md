@@ -71,3 +71,13 @@ Internal candidate version **0.3.0-rc.1**, managed-only review/staging **NOT_REL
 - [ ] Signed customer installer/updater, CAP release-channel rollout, full feature completion, production rollback/load/security/acceptance. **NOT_IMPLEMENTED / NOT_RELEASED**.
 
 Before handing off the candidate: verify outer ZIP SHA256 and every archive entry; compare exact source commit/build-output fingerprints; inspect warnings/inherited debt, exclusions and ledger; keep private/quarantined. Report **managed/resource/release-tool counts separately**, not combined as managed. No upstream push or customer SQL credentials/data in artifacts or evidence. Subsequent milestones use new versions/output/notes/fresh proof; cannot promote this RC by editing status fields.
+
+## Completed RC-1 receipt — 2026-12-28
+
+Source **149165819f810af4efd50225a64e2c534a88d4b1**, clean source pipeline successful. Artifact: `releases/0.3.0-rc.1/KitoFilter-0.3.0-rc.1-RC1-INTERNAL-NOT_RELEASED.zip` — **458entries /53,032,542bytes**, SHA256 `51e9c7042236ab255c84c7418fb36b75f1c92f187fc2cae5e234d80b57dee6cf`; all entries verified and complete payload reconstructed byte-identically. Six managed publishes, all three plugin AutoStart=false;24shared-copy checks/12differing cached foundation DLLs replaced with fresh core.
+
+Fresh managed **265=57+73+82+53**, resource **41**, release-tool **15**;0fail/skip. Clean Release builds0errors, inherited warnings platform465/core613/plugins8. Current transitive findings0;29SQL inputs +2PowerShell fences grammar0errors, not execution;1695source/309built-file fingerprints.89dependency entries/9available package license texts, all legal compatibility unapproved;4unknown foundation-package metadata entries BLOCKED. No SQL/native/game/legal/production acceptance or feature promotion. Full report: `Documentation/Engineering/DB_UNIFICATION_RC1_REPORT_2026-12-28.md`; exact final logs/TRX/manifest/determinism/receipt validator: `reports/evidence/rc1-final-2026-12-28/`. Internal quarantined **NOT_RELEASED / NOT_SIGNED / PRODUCTION BLOCKED**, automatic commit/push to the current GitHub branch now authorized; no production release or main merge.
+
+- [x] Matching clean committed-source RC pipeline executed; exact265managed/41resource/15release-tool and clean build/audit/grammar/hash receipts retained.
+- [x] RC-1 archive generated locally,458entries checked and byte-identical reconstruction proven; secret-free templates/paired migrations/license blockers/notes/manifest/SHA256 present.
+- [ ] All listed SQL/native/client/legal/signing/install/update/production gates remain OPEN/BLOCKED. Internal artifact does not change them.

@@ -1,0 +1,44 @@
+[
+  {
+    "unit": "core",
+    "project": "ducksoup/DuckSoup/DuckSoup.csproj",
+    "exit_code": 0,
+    "output": "core",
+    "framework_dependent": true
+  },
+  {
+    "unit": "cap",
+    "project": "platform/src/CentralAdminPanel/CentralAdminPanel.csproj",
+    "exit_code": 0,
+    "output": "cap",
+    "framework_dependent": true
+  },
+  {
+    "unit": "tools",
+    "project": "platform/src/Platform.Tools/Platform.Tools.csproj",
+    "exit_code": 0,
+    "output": "tools",
+    "framework_dependent": true
+  },
+  {
+    "unit": "ManagementPanel",
+    "project": "platform/src/ManagementPanel/ManagementPanel.csproj",
+    "exit_code": 0,
+    "output": "ManagementPanel",
+    "framework_dependent": true
+  },
+  {
+    "unit": "NoticeModule",
+    "project": "platform/src/Modules/NoticeModule/NoticeModule.csproj",
+    "exit_code": 0,
+    "output": "NoticeModule",
+    "framework_dependent": true
+  },
+  {
+    "unit": "ChatFloodModule",
+    "project": "platform/src/Modules/ChatFloodModule/ChatFloodModule.csproj",
+    "exit_code": 0,
+    "output": "ChatFloodModule",
+    "framework_dependent": true
+  }
+]

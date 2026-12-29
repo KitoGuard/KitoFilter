@@ -1,0 +1,51 @@
+{
+  "probe": "OFFLINE_PREREQUISITES_ONLY",
+  "source_head": {
+    "exit_code": 0,
+    "first_line": "149165819f810af4efd50225a64e2c534a88d4b1"
+  },
+  "os": "Linux",
+  "release": "6.1.190+",
+  "tools": {
+    "cmake": "/usr/bin/cmake",
+    "ninja": null,
+    "cl": null,
+    "msbuild": null,
+    "MSBuild.exe": null,
+    "dumpbin": null,
+    "sqlcmd": null,
+    "pwsh": null,
+    "wine": null,
+    "docker": null,
+    "dotnet": "/home/user/.dotnet/dotnet"
+  },
+  "dotnet": {
+    "exit_code": 0,
+    "first_line": "10.0.405"
+  },
+  "cmake": {
+    "exit_code": 0,
+    "first_line": "cmake version 3.31.6"
+  },
+  "B-1": {
+    "status": "BLOCKED",
+    "reasons": [
+      "runner-is-not-Windows; no approved Wine+VC80 route configured",
+      "MSVC-cl-not-on-PATH",
+      "MSBuild-not-on-PATH",
+      "verified-VC80-toolchain-unavailable",
+      "Ninja-not-on-PATH",
+      "PE-x86-inspector-unavailable"
+    ]
+  },
+  "B-2": {
+    "status": "BLOCKED",
+    "reasons": [
+      "classic-ODBC-sqlcmd-not-installed",
+      "authorized-isolated-Filter-DB-connection-not-configured"
+    ]
+  },
+  "live_sql_commands": "NOT EXECUTED",
+  "windows_native_builds": "NOT EXECUTED",
+  "secrets": "Connection/password environment values are never recorded."
+}

@@ -1,0 +1,47 @@
+{
+  "managed_tests": 265,
+  "managed_suites": [
+    {
+      "assembly": "platform.packetintegration.tests.dll",
+      "total": 53,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "trx": "source-verification_net10.0_20261228200440.trx"
+    },
+    {
+      "assembly": "platform.controlplane.tests.dll",
+      "total": 82,
+      "passed": 82,
+      "failed": 0,
+      "skipped": 0,
+      "trx": "source-verification_net10.0_20261228200443.trx"
+    },
+    {
+      "assembly": "platform.tests.dll",
+      "total": 57,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0,
+      "trx": "source-verification_net10.0_20261228200442.trx"
+    },
+    {
+      "assembly": "platform.ducksoup.tests.dll",
+      "total": 73,
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0,
+      "trx": "source-verification_net10.0_20261228200438.trx"
+    }
+  ],
+  "resource_tests": 41,
+  "release_tool_tests": 15,
+  "failed": 0,
+  "skipped": 0,
+  "vulnerability_findings": 0,
+  "sql_grammar_inputs": 29,
+  "sql_grammar_errors": 0,
+  "powershell_grammar_fences": 2,
+  "powershell_grammar_errors": 0,
+  "native_sql_game_runtime": "BLOCKED / not executed"
+}

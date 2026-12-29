@@ -1,0 +1,7 @@
+{
+  "original_sha256": "51e9c7042236ab255c84c7418fb36b75f1c92f187fc2cae5e234d80b57dee6cf",
+  "reconstructed_sha256": "51e9c7042236ab255c84c7418fb36b75f1c92f187fc2cae5e234d80b57dee6cf",
+  "bytes_identical": true,
+  "entries": 458,
+  "method": "Reconstruct archive from its complete payload with the committed deterministic archive writer; no source/SQL/native acceptance inferred"
+}
