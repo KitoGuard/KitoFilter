@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-28",
+  "status": "PAYLOAD_HISTORY_MAIN_AND_WORKING_BRANCH_PUSHED_AND_REMOTE_VERIFIED",
+  "repository": "https://github.com/KitoGuard/KitoFilter.git",
+  "working_branch": "arena/aec9fceaf2cf4841b8d6082f540f8f99-A",
+  "main_before": "200b47df0ee31791a1bcb15d41492f9480a03a0e",
+  "source_commit": "149165819f810af4efd50225a64e2c534a88d4b1",
+  "artifact_publication_commit": "037e4cae3ee5343e0689176fc8d6f041d305771d",
+  "synchronized_payload_commit": "de8d19952613c8f9b2cec5bc6eac150c2337afae",
+  "observed_remote_heads_after_payload_push": {
+    "refs/heads/arena/aec9fceaf2cf4841b8d6082f540f8f99-A": "de8d19952613c8f9b2cec5bc6eac150c2337afae",
+    "refs/heads/main": "de8d19952613c8f9b2cec5bc6eac150c2337afae"
+  },
+  "local_main_and_working_branch_after_payload_sync": "de8d19952613c8f9b2cec5bc6eac150c2337afae",
+  "commits_added_to_main": 9,
+  "remote_main_divergent_commits_at_preflight": 0,
+  "method": "ordinary atomic fast-forward push to main and current working branch; no force/history rewrite",
+  "working_tree_after_payload_sync": "CLEAN",
+  "standing_instruction": "At each completed verified secret-free milestone while operating on this repo, commit and synchronize both main and current working branch; fetch/preserve remote changes and verify heads. No unattended service is installed.",
+  "safety": "No force push, unrelated branch overwrite, protection bypass, GitHub production release, live deployment or release acceptance. Original game/customer data and secret material are not uploaded.",
+  "acceptance": "Exact source/RC package receipts unchanged. RC INTERNAL/NOT_RELEASED/NOT_SIGNED/PRODUCTION BLOCKED; SQL/native/game/legal gates unchanged.",
+  "note": "This metadata/policy receipt is committed after the verified payload push and then pushed to BOTH refs. Final current tip is verified/reported after that later commit; fields here deliberately record the observed payload head."
+}
