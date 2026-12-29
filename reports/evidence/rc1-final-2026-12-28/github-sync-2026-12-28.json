@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-28",
+  "status": "PAYLOAD_COMMIT_PUSHED_AND_REMOTE_VERIFIED",
+  "repository": "https://github.com/KitoGuard/KitoFilter.git",
+  "branch": "arena/aec9fceaf2cf4841b8d6082f540f8f99-A",
+  "source_commit": "149165819f810af4efd50225a64e2c534a88d4b1",
+  "artifact_and_evidence_publication_commit": "037e4cae3ee5343e0689176fc8d6f041d305771d",
+  "observed_remote_head_after_payload_push": "037e4cae3ee5343e0689176fc8d6f041d305771d",
+  "upstream": "origin/arena/aec9fceaf2cf4841b8d6082f540f8f99-A",
+  "push_mode": "normal_non_force; created current arena branch",
+  "working_tree_after_payload_push": "CLEAN",
+  "github_warning": "RC ZIP 50.58 MB exceeds recommended 50 MB, accepted; no history rewrite or LFS conversion performed",
+  "scope": "Current branch synchronization only. No main merge, pull request, GitHub production release or deployment.",
+  "acceptance": "RC INTERNAL / NOT_RELEASED / NOT_SIGNED / PRODUCTION BLOCKED. SQL/native/game/license gates unchanged.",
+  "note": "This receipt is committed afterward as metadata; final current branch HEAD is reported after pushing that receipt. Raw source/build/package artifacts stay unchanged."
+}

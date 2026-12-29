@@ -1,6 +1,6 @@
 # DuckSoup DB unification + immediate RC-1 — execution receipt
 
-**2026-12-28 · implemented source and locally built candidate · INTERNAL / NOT_RELEASED / PRODUCTION BLOCKED / NOT SIGNED.** No SQL Server, Windows-native, authorized game/client or commercial-license acceptance is claimed. The source/build phase ran locally. The user subsequently authorized automatic commit/push to the current GitHub branch; this handoff is being synchronized without a main merge or GitHub production release.
+**2026-12-28 · implemented source and locally built candidate · INTERNAL / NOT_RELEASED / PRODUCTION BLOCKED / NOT SIGNED.** No SQL Server, Windows-native, authorized game/client or commercial-license acceptance is claimed. The source/build phase ran locally. The user subsequently authorized automatic commit/push to the current GitHub branch; artifact/evidence commit **037e4cae3ee5343e0689176fc8d6f041d305771d** was pushed and independently verified as the remote branch HEAD. No main merge or GitHub production release.
 
 ## 1. Delivered
 
@@ -97,3 +97,9 @@ Retained initial issue: first full precommit aggregate failed on **case-sensitiv
 **Not provided:** automatic separate-Filter DB data transfer, legacy users/passwords/roles/settings/audit import, raw client SQL, original game-DB consolidation or native exactly-once grants; full SEC-019/client/native feature acceptance; signed installer/updater/CAP release-channel rollout; production install/update/rollback or commercial acceptance.
 
 Use `Documentation/Database/SHARED_DATABASE_STAGING.md` for current isolated prerequisites/commands. Generated legacy EF SQL includes historical Blacklist/Whitelist drops: explicitly review **only for new isolated ProxyDb**, never blindly apply to existing data. Product0004/rollback never edits legacy tables/history; restored host marker names need separately authorized identity handling, not automatic rebind. Complete actual SQL/native/client/legal gates before any live deployment; future milestones use new versions/fresh source/evidence/exclusive output, never overwrite RC-1.
+
+## 7. Confirmed GitHub synchronization (user instruction revised)
+
+The user authorized automatic commit/push to the working branch after the local source-build snapshot. Source **149165819f810af4efd50225a64e2c534a88d4b1** and artifact/evidence publication **037e4cae3ee5343e0689176fc8d6f041d305771d** are now on `origin/arena/aec9fceaf2cf4841b8d6082f540f8f99-A`; `git ls-remote` independently matched the publication hash and the working tree was clean. The later synchronization-receipt commit contains only metadata/docs; final tip is reported after its normal push. Persistent instruction: AGENT_STATUS.md §10. Receipt: reports/evidence/rc1-final-2026-12-28/github-sync-2026-12-28.json.
+
+GitHub accepted the53,032,542byte RC ZIP with a50.58MB/recommended50MB warning. No force push, main merge, pull request, GitHub production release, deployment, history rewrite or LFS conversion was performed. Future completed verified secret-free milestones are committed/pushed automatically to this working branch; failures/authentication conflicts are reported rather than hidden. Synchronization changes no SQL/native/game/legal/production blocker or exact source/package checksum/test receipt.
