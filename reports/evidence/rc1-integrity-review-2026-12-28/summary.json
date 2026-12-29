@@ -1,0 +1,80 @@
+{
+  "milestone": "RC-1 package integrity / release documentation follow-up",
+  "session_date_label": "2026-12-28",
+  "baseline_head": "a0c966d31a4558bad58076c67be358b031b775bf",
+  "package_source_commit": "149165819f810af4efd50225a64e2c534a88d4b1",
+  "status": "PASS_INTEGRITY_ONLY_PRODUCTION_BLOCKED",
+  "archive_sha256": "51e9c7042236ab255c84c7418fb36b75f1c92f187fc2cae5e234d80b57dee6cf",
+  "archive_bytes": 53032542,
+  "archive_entries": 458,
+  "checksum_rows": 457,
+  "manifest_payload_files": 456,
+  "uncompressed_bytes": 169675795,
+  "crc_verified_entries": 458,
+  "reconstruction_byte_identical": true,
+  "managed_tests_fresh_no_build": 265,
+  "managed_suites": [
+    {
+      "assembly": "platform.ducksoup.tests.dll",
+      "trx": "rc1-integrity-review_net10.0_20261229180338.trx",
+      "total": 73,
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "assembly": "platform.packetintegration.tests.dll",
+      "trx": "rc1-integrity-review_net10.0_20261229180341.trx",
+      "total": 53,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "assembly": "platform.tests.dll",
+      "trx": "rc1-integrity-review_net10.0_20261229180342.trx",
+      "total": 57,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "assembly": "platform.controlplane.tests.dll",
+      "trx": "rc1-integrity-review_net10.0_20261229180343.trx",
+      "total": 82,
+      "passed": 82,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "resource_tests_fresh": 41,
+  "existing_release_tool_tests_fresh": 15,
+  "independent_verifier_tests_fresh": 24,
+  "failed": 0,
+  "skipped": 0,
+  "original_source_receipt_assertions": 42,
+  "source_inputs_match": 1695,
+  "original_build_outputs_unchanged": 309,
+  "sql_grammar_inputs_fresh": 29,
+  "sql_grammar_errors": 0,
+  "powershell_grammar_fences_fresh": 2,
+  "powershell_grammar_errors": 0,
+  "expected_refusals": {
+    "altered_copy": 1,
+    "evidence_reuse": 1,
+    "reconstruction_reuse": 1,
+    "runner_prerequisites": 2
+  },
+  "command_records": 13,
+  "command_scope": "13base package/source/test/refusal receipts; later documentation checks have separate command JSON/logs",
+  "original_rc1_release_files_unchanged": 6,
+  "fresh_clean_builds": "NOT_RUN; product code unchanged,309retained compiled-file hashes checked; managed suite uses --no-build",
+  "vulnerability_audit": "ORIGINAL_RC_SOURCE_SNAPSHOTS_MATCHED; no fresh advisory scan claimed",
+  "signature_and_legal_acceptance": "NOT_SIGNED / NOT_RELEASED / BLOCKED",
+  "sql_native_game_execution": "NOT_RUN / BLOCKED",
+  "raw_runner_dates_observed": [
+    "2026-12-29"
+  ],
+  "raw_clock_note": "Directory/session label follows2026-12-28 session date. Raw runner timestamps are preserved verbatim even when they differ; no backdating or combination with historical runs.",
+  "retained_diagnostic": "Initial aggregate used incorrect hardcoded12command count;13genuine base-command receipts exist. Fixed expected-label set, no test/package/log modification."
+}

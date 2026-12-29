@@ -1,0 +1,14 @@
+{
+  "label": "original-source-receipt",
+  "command": [
+    "python3",
+    "reports/evidence/rc1-final-2026-12-28/verify_receipt.py"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:03:11.151267+00:00",
+  "end_utc": "2026-12-29T18:03:12.286125+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "expected_result_observed": true,
+  "log": "original-source-receipt.log"
+}

@@ -1,0 +1,20 @@
+{
+  "label": "reconstruction-reuse-refusal",
+  "command": [
+    "python3",
+    "reports/evidence/rc1-integrity-review-2026-12-28/verify_rc1_integrity.py",
+    "--root",
+    "/home/user/repo",
+    "--output",
+    "reports/evidence/rc1-integrity-review-2026-12-28/reconstruction-unexpected.json",
+    "--reconstruct-to",
+    "/home/user/rc1-integrity-review-2026-12-28/reconstructed-rc1.zip"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:05:32.483487+00:00",
+  "end_utc": "2026-12-29T18:05:34.272769+00:00",
+  "exit_code": 1,
+  "expected_exit_code": 1,
+  "expected_result_observed": true,
+  "log": "reconstruction-reuse-refusal.log"
+}

@@ -1,0 +1,16 @@
+{
+  "label": "original-verifier",
+  "command": [
+    "python3",
+    "platform/tools/build_release_candidate.py",
+    "verify",
+    "releases/0.3.0-rc.1/KitoFilter-0.3.0-rc.1-RC1-INTERNAL-NOT_RELEASED.zip"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:03:10.135657+00:00",
+  "end_utc": "2026-12-29T18:03:11.117661+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "expected_result_observed": true,
+  "log": "original-verifier.log"
+}

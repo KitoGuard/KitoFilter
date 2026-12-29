@@ -1,0 +1,20 @@
+{
+  "label": "independent-integrity",
+  "command": [
+    "python3",
+    "reports/evidence/rc1-integrity-review-2026-12-28/verify_rc1_integrity.py",
+    "--root",
+    "/home/user/repo",
+    "--output",
+    "reports/evidence/rc1-integrity-review-2026-12-28/integrity.json",
+    "--reconstruct-to",
+    "/home/user/rc1-integrity-review-2026-12-28/reconstructed-rc1.zip"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:03:12.320006+00:00",
+  "end_utc": "2026-12-29T18:03:35.433601+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "expected_result_observed": true,
+  "log": "independent-integrity.log"
+}

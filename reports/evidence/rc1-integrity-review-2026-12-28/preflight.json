@@ -1,0 +1,55 @@
+{
+  "status": "PASS_BASELINE_INTEGRITY_PREFLIGHT",
+  "baseline_head": "a0c966d31a4558bad58076c67be358b031b775bf",
+  "package_source_commit": "149165819f810af4efd50225a64e2c534a88d4b1",
+  "source_inputs_match": 1695,
+  "unchanged_built_files": 309,
+  "foundation_import_pins": {
+    "DuckSoup": "0919317",
+    "Plugins": "c4fd142",
+    "SRO_DevKit": "3766fcf",
+    "vSRO-ServerAddon": "5474aa6"
+  },
+  "foundation_provenance_path": "vendored/VENDORED.md",
+  "foundation_provenance_sha256": "2f61470aa0b99d36f1cce0604933a55b30074dde2f161a15803b436fcefd2a29",
+  "AGENT_sha256": "22b6e2d19513502535e3a604bd8a23f6392d142541a09eca7ffb2d2d0040174a",
+  "AGENT_bytes": 189821,
+  "remote_pinned_spec_copy_equal": true,
+  "immutable_0001_sha256": "18443c3612acbc6543b0e2c8498d8fb93e29cd815baa540e7b01a006fd957167",
+  "release_files_before": [
+    {
+      "path": "releases/0.3.0-rc.1/KitoFilter-0.3.0-rc.1-RC1-INTERNAL-NOT_RELEASED.zip",
+      "bytes": 53032542,
+      "sha256": "51e9c7042236ab255c84c7418fb36b75f1c92f187fc2cae5e234d80b57dee6cf"
+    },
+    {
+      "path": "releases/0.3.0-rc.1/KitoFilter-0.3.0-rc.1-RC1-INTERNAL-NOT_RELEASED.zip.sha256",
+      "bytes": 118,
+      "sha256": "9e5595bba3112a10f1f944260eaf0fea6f4f7298c351eb6697a354b3389694fb"
+    },
+    {
+      "path": "releases/0.3.0-rc.1/RELEASE_NOTES.md",
+      "bytes": 3421,
+      "sha256": "c316f1af2ba4d41fa3f5fdcc354a87f1ff3bae6c8d895e90bb9276b5dbfe63d6"
+    },
+    {
+      "path": "releases/0.3.0-rc.1/SHA256SUMS",
+      "bytes": 58160,
+      "sha256": "f721e7b11f59d2af6c9ebbc3a5f6620e9b58c27a7e96e45b073b5ce679ac2474"
+    },
+    {
+      "path": "releases/0.3.0-rc.1/build-manifest.json",
+      "bytes": 101490,
+      "sha256": "c53da3d378e6a491fcc1d8c6a84ee62d239cdb32b993e31b4136c3404ac74f92"
+    },
+    {
+      "path": "releases/0.3.0-rc.1/verification.json",
+      "bytes": 334,
+      "sha256": "d93c7523c5a389d8b9eb57a68157d7eb308271905f9aac4070c892f2c21f694a"
+    }
+  ],
+  "python": "3.13.18 (main, Dec 19 2026, 05:34:05) [GCC 14.2.0]",
+  "zlib_build": "1.3.1",
+  "zlib_runtime": "1.3.1",
+  "scope": "Verification/documentation only. No product source/package changes or SQL/native/game execution."
+}

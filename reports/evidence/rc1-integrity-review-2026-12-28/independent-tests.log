@@ -1,0 +1,29 @@
+test_added_archive_payload_is_not_allowed_outside_manifest (test_verify_rc1_integrity.IndependentIntegrityTests.test_added_archive_payload_is_not_allowed_outside_manifest) ... ok
+test_archive_expansion_budget_checked_before_payload_reads (test_verify_rc1_integrity.IndependentIntegrityTests.test_archive_expansion_budget_checked_before_payload_reads) ... ok
+test_archive_symlink_input_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_archive_symlink_input_refused) ... ok
+test_boolean_is_not_an_integer_byte_count (test_verify_rc1_integrity.IndependentIntegrityTests.test_boolean_is_not_an_integer_byte_count) ... ok
+test_case_colliding_archive_paths_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_case_colliding_archive_paths_refused) ... ok
+test_cli_existing_json_output_is_not_overwritten (test_verify_rc1_integrity.IndependentIntegrityTests.test_cli_existing_json_output_is_not_overwritten) ... ok
+test_declared_bytes_checked_even_if_sha256_is_correct (test_verify_rc1_integrity.IndependentIntegrityTests.test_declared_bytes_checked_even_if_sha256_is_correct) ... ok
+test_duplicate_checksum_row_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_duplicate_checksum_row_refused) ... ok
+test_duplicate_json_keys_cannot_hide_a_promotion (test_verify_rc1_integrity.IndependentIntegrityTests.test_duplicate_json_keys_cannot_hide_a_promotion) ... ok
+test_duplicate_manifest_paths_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_duplicate_manifest_paths_refused) ... ok
+test_entry_count_budget_checked (test_verify_rc1_integrity.IndependentIntegrityTests.test_entry_count_budget_checked) ... ok
+test_extra_checksum_row_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_extra_checksum_row_refused) ... ok
+test_file_expansion_budget_checked_before_payload_reads (test_verify_rc1_integrity.IndependentIntegrityTests.test_file_expansion_budget_checked_before_payload_reads) ... ok
+test_fresh_reconstruction_is_byte_identical_and_never_overwrites (test_verify_rc1_integrity.IndependentIntegrityTests.test_fresh_reconstruction_is_byte_identical_and_never_overwrites) ... ok
+test_manifest_omission_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_manifest_omission_refused) ... ok
+test_missing_checksum_row_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_missing_checksum_row_refused) ... ok
+test_mutated_payload_with_stale_checksum_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_mutated_payload_with_stale_checksum_refused) ... ok
+test_roundtrip_checks_crc_hashes_manifest_bytes_and_counts (test_verify_rc1_integrity.IndependentIntegrityTests.test_roundtrip_checks_crc_hashes_manifest_bytes_and_counts) ... ok
+test_symlink_zip_entry_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_symlink_zip_entry_refused) ... ok
+test_traversal_and_windows_device_paths_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_traversal_and_windows_device_paths_refused) ... ok
+test_truncated_zip_is_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_truncated_zip_is_refused) ... ok
+test_unapproved_artifact_cannot_promote_itself (test_verify_rc1_integrity.IndependentIntegrityTests.test_unapproved_artifact_cannot_promote_itself) ... ok
+test_wrong_manifest_hash_with_fresh_checksums_refused (test_verify_rc1_integrity.IndependentIntegrityTests.test_wrong_manifest_hash_with_fresh_checksums_refused) ... ok
+test_wrong_trusted_outer_hash_refused_before_archive_content_trust (test_verify_rc1_integrity.IndependentIntegrityTests.test_wrong_trusted_outer_hash_refused_before_archive_content_trust) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.065s
+
+OK

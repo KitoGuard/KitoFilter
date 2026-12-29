@@ -1,0 +1,22 @@
+{
+  "label": "managed-no-build",
+  "command": [
+    "dotnet",
+    "test",
+    "platform/platform.slnx",
+    "-c",
+    "Release",
+    "--no-build",
+    "--logger",
+    "trx;LogFilePrefix=rc1-integrity-review",
+    "--results-directory",
+    "/home/user/repo/reports/evidence/rc1-integrity-review-2026-12-28/tests"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:03:35.493694+00:00",
+  "end_utc": "2026-12-29T18:03:43.373655+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "expected_result_observed": true,
+  "log": "managed-no-build.log"
+}

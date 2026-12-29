@@ -1,0 +1,21 @@
+{
+  "label": "independent-tests",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "reports/evidence/rc1-integrity-review-2026-12-28",
+    "-p",
+    "test_verify_rc1_integrity.py",
+    "-v"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:03:09.223226+00:00",
+  "end_utc": "2026-12-29T18:03:09.425631+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "expected_result_observed": true,
+  "log": "independent-tests.log"
+}

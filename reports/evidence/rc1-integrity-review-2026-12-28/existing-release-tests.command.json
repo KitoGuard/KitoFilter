@@ -1,0 +1,19 @@
+{
+  "label": "existing-release-tests",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "platform/release/tests",
+    "-v"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:03:09.460166+00:00",
+  "end_utc": "2026-12-29T18:03:09.776828+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "expected_result_observed": true,
+  "log": "existing-release-tests.log"
+}

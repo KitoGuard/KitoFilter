@@ -1,0 +1,15 @@
+{
+  "label": "outer-checksum",
+  "command": [
+    "bash",
+    "-c",
+    "cd releases/0.3.0-rc.1 && sha256sum -c KitoFilter-0.3.0-rc.1-RC1-INTERNAL-NOT_RELEASED.zip.sha256"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:03:10.047301+00:00",
+  "end_utc": "2026-12-29T18:03:10.102351+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "expected_result_observed": true,
+  "log": "outer-checksum.log"
+}

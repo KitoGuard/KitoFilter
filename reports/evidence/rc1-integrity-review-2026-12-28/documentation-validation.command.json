@@ -1,0 +1,14 @@
+{
+  "label": "documentation-validation",
+  "command": [
+    "python3",
+    "reports/evidence/rc1-integrity-review-2026-12-28/validate_documentation.py"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:13:47.041260+00:00",
+  "end_utc": "2026-12-29T18:13:47.267293+00:00",
+  "exit_code": 0,
+  "expected_exit_code": 0,
+  "expected_result_observed": true,
+  "log": "documentation-validation.log"
+}

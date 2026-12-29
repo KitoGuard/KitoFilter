@@ -1,0 +1,18 @@
+{
+  "label": "evidence-reuse-refusal",
+  "command": [
+    "python3",
+    "reports/evidence/rc1-integrity-review-2026-12-28/verify_rc1_integrity.py",
+    "--root",
+    "/home/user/repo",
+    "--output",
+    "reports/evidence/rc1-integrity-review-2026-12-28/integrity.json"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:05:32.408425+00:00",
+  "end_utc": "2026-12-29T18:05:32.452866+00:00",
+  "exit_code": 1,
+  "expected_exit_code": 1,
+  "expected_result_observed": true,
+  "log": "evidence-reuse-refusal.log"
+}

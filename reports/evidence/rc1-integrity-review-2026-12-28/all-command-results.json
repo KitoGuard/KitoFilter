@@ -1,0 +1,250 @@
+[
+  {
+    "label": "altered-copy-refusal",
+    "command": [
+      "python3",
+      "reports/evidence/rc1-integrity-review-2026-12-28/verify_rc1_integrity.py",
+      "--root",
+      "/home/user/rc1-integrity-review-2026-12-28/tampered-layout",
+      "--output",
+      "reports/evidence/rc1-integrity-review-2026-12-28/altered-copy-unexpected.json"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:05:32.255996+00:00",
+    "end_utc": "2026-12-29T18:05:32.375836+00:00",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "expected_result_observed": true,
+    "log": "altered-copy-refusal.log"
+  },
+  {
+    "label": "compiled-sql-and-staging-grammar",
+    "command": [
+      "dotnet",
+      "platform/tools/SqlGrammarVerifier/bin/Release/net10.0/SqlGrammarVerifier.dll",
+      "/home/user/repo",
+      "/home/user/repo/reports/evidence/rc1-final-2026-12-28/source-verification/ducksoup-source-generated.sql"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:05:34.328568+00:00",
+    "end_utc": "2026-12-29T18:05:34.738834+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "expected_result_observed": true,
+    "log": "compiled-sql-and-staging-grammar.log"
+  },
+  {
+    "label": "current-runner-refusal",
+    "command": [
+      "python3",
+      "Documentation/Testing/runbooks/probe_current_runner.py",
+      "--output",
+      "reports/evidence/rc1-integrity-review-2026-12-28/current-runner.json"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:06:37.080025+00:00",
+    "end_utc": "2026-12-29T18:06:37.236072+00:00",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "expected_result_observed": true,
+    "log": "current-runner-refusal.log"
+  },
+  {
+    "label": "documentation-validation",
+    "command": [
+      "python3",
+      "reports/evidence/rc1-integrity-review-2026-12-28/validate_documentation.py"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:13:47.041260+00:00",
+    "end_utc": "2026-12-29T18:13:47.267293+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "expected_result_observed": true,
+    "log": "documentation-validation.log"
+  },
+  {
+    "label": "evidence-reuse-refusal",
+    "command": [
+      "python3",
+      "reports/evidence/rc1-integrity-review-2026-12-28/verify_rc1_integrity.py",
+      "--root",
+      "/home/user/repo",
+      "--output",
+      "reports/evidence/rc1-integrity-review-2026-12-28/integrity.json"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:05:32.408425+00:00",
+    "end_utc": "2026-12-29T18:05:32.452866+00:00",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "expected_result_observed": true,
+    "log": "evidence-reuse-refusal.log"
+  },
+  {
+    "label": "existing-release-tests",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "platform/release/tests",
+      "-v"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:03:09.460166+00:00",
+    "end_utc": "2026-12-29T18:03:09.776828+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "expected_result_observed": true,
+    "log": "existing-release-tests.log"
+  },
+  {
+    "label": "independent-integrity",
+    "command": [
+      "python3",
+      "reports/evidence/rc1-integrity-review-2026-12-28/verify_rc1_integrity.py",
+      "--root",
+      "/home/user/repo",
+      "--output",
+      "reports/evidence/rc1-integrity-review-2026-12-28/integrity.json",
+      "--reconstruct-to",
+      "/home/user/rc1-integrity-review-2026-12-28/reconstructed-rc1.zip"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:03:12.320006+00:00",
+    "end_utc": "2026-12-29T18:03:35.433601+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "expected_result_observed": true,
+    "log": "independent-integrity.log"
+  },
+  {
+    "label": "independent-tests",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "reports/evidence/rc1-integrity-review-2026-12-28",
+      "-p",
+      "test_verify_rc1_integrity.py",
+      "-v"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:03:09.223226+00:00",
+    "end_utc": "2026-12-29T18:03:09.425631+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "expected_result_observed": true,
+    "log": "independent-tests.log"
+  },
+  {
+    "label": "managed-no-build",
+    "command": [
+      "dotnet",
+      "test",
+      "platform/platform.slnx",
+      "-c",
+      "Release",
+      "--no-build",
+      "--logger",
+      "trx;LogFilePrefix=rc1-integrity-review",
+      "--results-directory",
+      "/home/user/repo/reports/evidence/rc1-integrity-review-2026-12-28/tests"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:03:35.493694+00:00",
+    "end_utc": "2026-12-29T18:03:43.373655+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "expected_result_observed": true,
+    "log": "managed-no-build.log"
+  },
+  {
+    "label": "original-source-receipt",
+    "command": [
+      "python3",
+      "reports/evidence/rc1-final-2026-12-28/verify_receipt.py"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:03:11.151267+00:00",
+    "end_utc": "2026-12-29T18:03:12.286125+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "expected_result_observed": true,
+    "log": "original-source-receipt.log"
+  },
+  {
+    "label": "original-verifier",
+    "command": [
+      "python3",
+      "platform/tools/build_release_candidate.py",
+      "verify",
+      "releases/0.3.0-rc.1/KitoFilter-0.3.0-rc.1-RC1-INTERNAL-NOT_RELEASED.zip"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:03:10.135657+00:00",
+    "end_utc": "2026-12-29T18:03:11.117661+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "expected_result_observed": true,
+    "log": "original-verifier.log"
+  },
+  {
+    "label": "outer-checksum",
+    "command": [
+      "bash",
+      "-c",
+      "cd releases/0.3.0-rc.1 && sha256sum -c KitoFilter-0.3.0-rc.1-RC1-INTERNAL-NOT_RELEASED.zip.sha256"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:03:10.047301+00:00",
+    "end_utc": "2026-12-29T18:03:10.102351+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "expected_result_observed": true,
+    "log": "outer-checksum.log"
+  },
+  {
+    "label": "reconstruction-reuse-refusal",
+    "command": [
+      "python3",
+      "reports/evidence/rc1-integrity-review-2026-12-28/verify_rc1_integrity.py",
+      "--root",
+      "/home/user/repo",
+      "--output",
+      "reports/evidence/rc1-integrity-review-2026-12-28/reconstruction-unexpected.json",
+      "--reconstruct-to",
+      "/home/user/rc1-integrity-review-2026-12-28/reconstructed-rc1.zip"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:05:32.483487+00:00",
+    "end_utc": "2026-12-29T18:05:34.272769+00:00",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "expected_result_observed": true,
+    "log": "reconstruction-reuse-refusal.log"
+  },
+  {
+    "label": "resource-tests",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "platform/tools/tests",
+      "-v"
+    ],
+    "cwd": "/home/user/repo",
+    "start_utc": "2026-12-29T18:03:09.810635+00:00",
+    "end_utc": "2026-12-29T18:03:09.928490+00:00",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "expected_result_observed": true,
+    "log": "resource-tests.log"
+  }
+]

@@ -1,0 +1,8 @@
+Initial inline summary aggregate exited 1 after the successful runner prerequisite refusal:
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError
+
+Cause: the new aggregate incorrectly asserted 12 command records. There are 13 genuine base-command receipts: 3 Python suites, 4 package/source verification commands, 1 managed suite invocation, 3 integrity/no-overwrite refusals, 1 compiled SQL/staging grammar command and 1 runner prerequisite refusal.
+
+This is an aggregate/checker bookkeeping failure, NOT a managed/Python test or package failure. Original logs and command JSON are retained unchanged. compile_summary.py now checks the required unique label set rather than the incorrect hardcoded count and refuses overwriting prior summary outputs. Fresh corrected aggregation is separate; no test counts from different runs are combined.

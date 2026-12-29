@@ -1,0 +1,18 @@
+{
+  "label": "altered-copy-refusal",
+  "command": [
+    "python3",
+    "reports/evidence/rc1-integrity-review-2026-12-28/verify_rc1_integrity.py",
+    "--root",
+    "/home/user/rc1-integrity-review-2026-12-28/tampered-layout",
+    "--output",
+    "reports/evidence/rc1-integrity-review-2026-12-28/altered-copy-unexpected.json"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:05:32.255996+00:00",
+  "end_utc": "2026-12-29T18:05:32.375836+00:00",
+  "exit_code": 1,
+  "expected_exit_code": 1,
+  "expected_result_observed": true,
+  "log": "altered-copy-refusal.log"
+}

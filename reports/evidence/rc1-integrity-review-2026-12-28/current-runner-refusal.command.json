@@ -1,0 +1,16 @@
+{
+  "label": "current-runner-refusal",
+  "command": [
+    "python3",
+    "Documentation/Testing/runbooks/probe_current_runner.py",
+    "--output",
+    "reports/evidence/rc1-integrity-review-2026-12-28/current-runner.json"
+  ],
+  "cwd": "/home/user/repo",
+  "start_utc": "2026-12-29T18:06:37.080025+00:00",
+  "end_utc": "2026-12-29T18:06:37.236072+00:00",
+  "exit_code": 2,
+  "expected_exit_code": 2,
+  "expected_result_observed": true,
+  "log": "current-runner-refusal.log"
+}

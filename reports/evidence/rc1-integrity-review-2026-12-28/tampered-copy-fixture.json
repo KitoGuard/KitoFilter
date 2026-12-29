@@ -1,0 +1,7 @@
+{
+  "fixture": "Scratch COPY with one final byte flipped; original ZIP unchanged",
+  "original_sha256": "51e9c7042236ab255c84c7418fb36b75f1c92f187fc2cae5e234d80b57dee6cf",
+  "altered_copy_sha256": "3ec32bbb1ab1a48531934063f4f1ba1179e663d7ce2c1e5dec76c55b6881ad7d",
+  "copy_bytes": 53032542,
+  "purpose": "Require independent trusted-outer-hash rejection BEFORE archive content is trusted; no package overwrite/extraction/execution."
+}

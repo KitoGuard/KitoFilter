@@ -1,0 +1,43 @@
+{
+  "status": "PASS_RC1_PACKAGE_INTEGRITY_ONLY",
+  "version": "0.3.0-rc.1",
+  "verification_head": "a0c966d31a4558bad58076c67be358b031b775bf",
+  "package_source_commit": "149165819f810af4efd50225a64e2c534a88d4b1",
+  "archive_sha256": "51e9c7042236ab255c84c7418fb36b75f1c92f187fc2cae5e234d80b57dee6cf",
+  "archive_bytes": 53032542,
+  "entries": 458,
+  "checksum_rows": 457,
+  "manifest_payload_files": 456,
+  "uncompressed_bytes": 169675795,
+  "crc_verified_entries": 458,
+  "migration_forward": 4,
+  "migration_rollback": 4,
+  "managed_units": 6,
+  "dependency_entries": 89,
+  "license_text_files": 9,
+  "unknown_license_metadata": 4,
+  "source_inputs": 1695,
+  "original_built_file_receipt_count": 309,
+  "checks": [
+    "Trusted outer SHA256",
+    "All458ZIP entries CRC/SHA256/safe-path/budget checks",
+    "All457checksum rows exact coverage",
+    "All456manifest payload SHA256 AND byte lengths",
+    "Exact source/version/channel/shared-DB/migration identity",
+    "Adjacent manifest/checksums/notes byte-identical; original receipt matches",
+    "Eightpaired migration/rollback scripts and all threepermission/inspection scripts unchanged",
+    "Fiveembedded documents match1491658 source snapshot; living docs may evolve separately",
+    "1695source fingerprints;6primary DLL provenance;24shared DLL copies;3AutoStart=false descriptors",
+    "89unapproved dependency entries/9license texts/4unknown metadata;2placeholder templates; exclusions",
+    "Current product/foundation/spec unchanged from packaged source; no release status promotion"
+  ],
+  "reconstruction": {
+    "sha256": "51e9c7042236ab255c84c7418fb36b75f1c92f187fc2cae5e234d80b57dee6cf",
+    "bytes_identical": true,
+    "method": "Fresh complete-payload re-archive; NOT a source rebuild or runtime acceptance"
+  },
+  "distribution_status": "NOT_RELEASED",
+  "signature_status": "NOT_SIGNED",
+  "production_status": "BLOCKED",
+  "scope": "Read-only package/source integrity. No fresh compiled-source rebuild, SQL/native/game/license/signature/deployment acceptance."
+}

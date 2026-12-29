@@ -1,0 +1,276 @@
+{
+  "scope": "This documentation/evidence milestone only; excludes this self-referential inventory; original1695product input proof separate",
+  "baseline_head": "a0c966d31a4558bad58076c67be358b031b775bf",
+  "files": [
+    {
+      "path": "AGENT_STATUS.md",
+      "bytes": 19370,
+      "sha256": "7ff7b5318f7ee9ba07d6bc6e3431c5cf5816465997740dff8307c455308bf63a"
+    },
+    {
+      "path": "Documentation/Engineering/DB_UNIFICATION_RC1_REPORT_2026-12-28.md",
+      "bytes": 16081,
+      "sha256": "ca5621ee4f83603506a92832911bd9959a156e6b89f5dc656502955df1fd4202"
+    },
+    {
+      "path": "Documentation/Release/INSTALLER_UPDATER_ROLLBACK.md",
+      "bytes": 16313,
+      "sha256": "9811550327f0a3a40d2dd900b61e3a6d6296706099fb6323dc9fff396354d18e"
+    },
+    {
+      "path": "Documentation/Release/RC1_PACKAGE_VERIFICATION.md",
+      "bytes": 11560,
+      "sha256": "a76aca48ace235e7c06ef7abc46a40d6fcdad7068b4ae192901224fce44949a3"
+    },
+    {
+      "path": "Documentation/Release/RELEASE_CHECKLIST.md",
+      "bytes": 13717,
+      "sha256": "8accd363e00beff882d0425d1846fe711ea6c4895dfc1743c4d18297abca75c9"
+    },
+    {
+      "path": "reports/IMPLEMENTATION_TRACKER.md",
+      "bytes": 15608,
+      "sha256": "39cc05b3740c756c24a5bd702e4ed184d36719202a034502bbf4ff4d8a7c8e72"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/README.md",
+      "bytes": 4705,
+      "sha256": "faa5659b25d44f6a04b95934f26056ba504d0b24621abcf30564570402425a59"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/all-command-results.json",
+      "bytes": 7437,
+      "sha256": "f2ee6386f71cde719f709b8146dff019a8f772d5858e50a2e2345bb651c29fbf"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/altered-copy-refusal.command.json",
+      "bytes": 579,
+      "sha256": "1db3f863cc3a550ac7cf23de25bda7015369d06d47fa6f00dda07a17e3dc3362"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/altered-copy-refusal.log",
+      "bytes": 80,
+      "sha256": "ad06962803381c9081204fd331f1c1a5fff96566504d13a71d4396d39b7befad"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/baseline-head.txt",
+      "bytes": 41,
+      "sha256": "c665e2aea7099ba3f80b557ac2e25ca1ca68a5cb55bdb70afe10d92c89a72aea"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/command-results.json",
+      "bytes": 7000,
+      "sha256": "1fa95215b74c77ced208abeb4fa3806ce87eaf8d7496f66e203941f016d15b23"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/compile_summary.py",
+      "bytes": 6306,
+      "sha256": "978605de8c35b36dc0f95aa7a315d285f79217e38449992ca795d9602e0f708b"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/compiled-sql-and-staging-grammar.command.json",
+      "bytes": 559,
+      "sha256": "82777bd05a6e1d5b0894862b4e4edef8bf2ebed8900762af377230608b2666d7"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/compiled-sql-and-staging-grammar.log",
+      "bytes": 3447,
+      "sha256": "e4cb7264aef1644e899d3e2248166b42b1552261f7190d140efcafc57ffd4b27"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/current-runner-refusal.command.json",
+      "bytes": 476,
+      "sha256": "229492622147aadcc02f050d8cd97bceac713a373679f06f5e7bf4434ca78e8b"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/current-runner-refusal.log",
+      "bytes": 1214,
+      "sha256": "aa5948b038b437b8c1c679efaba1ff8e5da14f9e085bcc2ebaed43747a5d0348"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/current-runner.json",
+      "bytes": 1214,
+      "sha256": "aa5948b038b437b8c1c679efaba1ff8e5da14f9e085bcc2ebaed43747a5d0348"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/documentation-validation.command.json",
+      "bytes": 408,
+      "sha256": "5c3812a15abbbfc8324992392de339e907d1a52ad5b6f55f2e122474c3d39fda"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/documentation-validation.log",
+      "bytes": 4673,
+      "sha256": "a7c3d2b773e87b878b4534e7fa9e39e38f2a2c761088662a09711fcbc849ab3a"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/evidence-reuse-refusal.command.json",
+      "bytes": 526,
+      "sha256": "dab50ef564b1728a1e33c04435a36ca0c6ab6fa317caec4c3e625b6bfadfb830"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/evidence-reuse-refusal.log",
+      "bytes": 75,
+      "sha256": "c7216d11c37dc71a030e84515c42c5f01e74de8e96c993b42eaa669a78b02f9f"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/existing-release-tests.command.json",
+      "bytes": 414,
+      "sha256": "bf8b31581de749e7bc90a3c978f5048795435a225de0494a138b14ec6a680846"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/existing-release-tests.log",
+      "bytes": 2201,
+      "sha256": "4a4f0611a949c3f466d2b5116493bce76bdac5c0a471bae51cdb876af5d9619c"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/independent-integrity.command.json",
+      "bytes": 620,
+      "sha256": "e07948dd2520b718559fddc23e3516f98120b7af8a2a5f10d29d907fd445818a"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/independent-integrity.log",
+      "bytes": 1189,
+      "sha256": "748e48d7677be9fb6035cf6e646ab516c6ce17c4ef40d51e59836e9f45d0e9f7"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/independent-tests.command.json",
+      "bytes": 476,
+      "sha256": "bae2597569a5842c5e5b0d71562af9ea63b1b2199e2b3f0f0748984ce82d93a8"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/independent-tests.log",
+      "bytes": 3759,
+      "sha256": "37907fcee1f0bf7c9cfb3de62e144b50d9a049dbe4ae4ec3e59d024d229da36b"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/initial-aggregation-diagnostic.log",
+      "bytes": 876,
+      "sha256": "9a0edfb5fe81967df713f5b01d1978e31ebaed6b41637a79068512aac3376f1c"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/integrity.json",
+      "bytes": 2041,
+      "sha256": "e1e34d84dc69a741df1234f7200524c69fa54d54484b5965af798abd596ff347"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/managed-no-build.command.json",
+      "bytes": 561,
+      "sha256": "d516f27e0083f58f3faa7c293c810becfef94e90b71a931574cc713605e6f815"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/managed-no-build.log",
+      "bytes": 2729,
+      "sha256": "1f93f6803e429522b2c498c88b5c22fc72667327e4c41ac23e101f1d2b60b026"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/original-source-receipt.command.json",
+      "bytes": 387,
+      "sha256": "2a11d550d4b1336e39245a40fd56df162ecc7ca551f64c4a61a7cbf4e30d175b"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/original-source-receipt.log",
+      "bytes": 2932,
+      "sha256": "73dbf0947b674ed1474f77e659583835df87ff954565a6ed974afce32e5e6e9e"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/original-verifier.command.json",
+      "bytes": 454,
+      "sha256": "f432256aeecfdf6a0a91452ee701f5f3ed434288b50768468fc33fa3a92b2d2d"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/original-verifier.log",
+      "bytes": 334,
+      "sha256": "f13fc52ce00134ed998be40683c35809f020f1b4903c73304a7dfcfa090f9beb"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/outer-checksum.command.json",
+      "bytes": 418,
+      "sha256": "3384a471866fa45fd37e61049a5ea1e490008c47a289a5eb23b99cbb930a6ad5"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/outer-checksum.log",
+      "bytes": 56,
+      "sha256": "9a5ef4cf04d7951b2f35aaebde08d16685a4f29eddc46cdcbe1e5284a0a6b6ce"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/preflight.json",
+      "bytes": 2172,
+      "sha256": "bc3ad24d60cf5d8004e48ce81302dbac069f31eb32874593d04fd63c9e76ecec"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/reconstruction-reuse-refusal.command.json",
+      "bytes": 650,
+      "sha256": "2adf11e50015914e2d829474cdf9903baf2732897d324d4e83a697d18e55c29e"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/reconstruction-reuse-refusal.log",
+      "bytes": 85,
+      "sha256": "369869f0af67cc80a5d87b080833776bb92fb698e14f64f4ac49aa5f33c5f9bb"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/record_command.py",
+      "bytes": 1156,
+      "sha256": "5a9c3ed69359a009d8812548453ad5c5a9f8b0198acd8f4ed34a25f6f34a70e5"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/resource-tests.command.json",
+      "bytes": 396,
+      "sha256": "1a03a83f242290b1a63f5916baf4981434cc8ad148ac80ddc3ccb9ff9c8c17b7"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/resource-tests.log",
+      "bytes": 6525,
+      "sha256": "158c2bd4c1364f2c46830b092ecf5276e16ef3461d9e254a6b89edd6199c6c52"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/summary-before-docs.json",
+      "bytes": 2893,
+      "sha256": "72c57e8a1343f8f285e4f9c20ee15efd058d6f5389548c0ba333530c85795fc4"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/summary.json",
+      "bytes": 3019,
+      "sha256": "16e907992b9a684e7eb4819ff560c6e980fcf6a385ff2c859f06ea96ab56b159"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/tampered-copy-fixture.json",
+      "bytes": 435,
+      "sha256": "3ff04871bded4f29066e2719dfa5f9cbac839fe914c74a85c1f39c8cc2ea2ce6"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/test_verify_rc1_integrity.py",
+      "bytes": 9408,
+      "sha256": "84e2525c454e6c936a574c415b3b948daea34b937e4c7df44b8d319abf7326d1"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/tests/rc1-integrity-review_net10.0_20261229180338.trx",
+      "bytes": 99879,
+      "sha256": "472a3956e402f7e756bf9f9feae211ceb4c8e8cb9074c5de339a6633e361f1be"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/tests/rc1-integrity-review_net10.0_20261229180341.trx",
+      "bytes": 78340,
+      "sha256": "a38ecaacea6a29169597148dfbf1e0a647e638a7fb24cd911770377a51a3c14b"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/tests/rc1-integrity-review_net10.0_20261229180342.trx",
+      "bytes": 77721,
+      "sha256": "81b4caa3512808bb84971d336f5d1b53ab45eb5903c6bc2f2d6051e14ea2cbbf"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/tests/rc1-integrity-review_net10.0_20261229180343.trx",
+      "bytes": 119943,
+      "sha256": "205219257b91d0d35eff85e233b308e41bcc187999d2ba734838744ef7c59f53"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/validate_documentation.py",
+      "bytes": 5386,
+      "sha256": "f9c3fbc730069151240758c049fd5cfe585d7f3569fd79ed90b33a247ef86b96"
+    },
+    {
+      "path": "reports/evidence/rc1-integrity-review-2026-12-28/verify_rc1_integrity.py",
+      "bytes": 15909,
+      "sha256": "a82073bb761d4b7dea6a15c19416b34666751dd5ce2535a22c7635c930b36088"
+    }
+  ]
+}
